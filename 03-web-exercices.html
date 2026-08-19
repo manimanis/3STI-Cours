@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Exercices Web Corrigés | HTML5, CSS3, JS 3STI</title>
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun -->
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> 01. SE & IoT</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 02. Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="03-web.html"><i class="bi bi-code-slash"></i> 03. Web HTML/CSS/JS</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 04. BDR & SQL</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+          
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper" id="web-app">
+    <div class="container">
+      
+      <!-- Fil d'Ariane & En-tête -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item"><a href="03-web.html" class="text-decoration-none">03. Développement Web</a></li>
+          <li class="breadcrumb-item active" aria-current="page">30 Exercices Corrigés</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <span class="badge-domain badge-web mb-2">
+            <i class="bi bi-pencil-square"></i> 30 Exercices Pratiques
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">03. Exercices d'Application & Évaluation Web</h1>
+          <p class="text-muted mb-0">10 exercices HTML5, 10 exercices CSS3 et 10 exercices JavaScript complets avec corrections détaillées.</p>
+        </div>
+
+        <!-- Boutons de Bascule Cours / Exercices -->
+        <div class="btn-group p-1 bg-body-tertiary rounded-pill border">
+          <a href="03-web.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
+            <i class="bi bi-journal-text me-1"></i> Cours Détaillé
+          </a>
+          <a href="03-web-exercices.html" class="btn btn-sm btn-warning text-dark rounded-pill px-3 fw-bold">
+            <i class="bi bi-pencil-square me-1"></i> 30 Exercices Corrigés
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout 2 Colonnes -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire des Exercices
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli automatiquement -->
+            </nav>
+            
+            <hr class="my-3">
+            <div class="p-3 bg-body-tertiary rounded-3 text-center">
+              <div class="small fw-bold text-muted mb-2">Besoin d'un rappel ?</div>
+              <a href="03-web.html" class="btn btn-sm btn-outline-primary w-100 fw-bold">
+                <i class="bi bi-journal-text me-1"></i> Relire le Cours Web
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu des Exercices -->
+        <div class="col-lg-9 course-content">
+          
+          <!-- 10 Exercices HTML5 -->
+          <article class="course-section" id="ex-html5">
+            <h2><i class="bi bi-filetype-html text-danger"></i> 1. 10 Exercices d'Application HTML5 avec Corrigés</h2>
+            
+            <div class="accordion" id="accordionHTML5">
+              
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx1">Exercice 1 (QCM : Bloc dépliable)</button></h3>
+                <div id="hEx1" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p>Quelle balise HTML5 permet d'afficher un bloc dépliable avec titre cliquable ?</p>
+                  <div class="alert alert-success mb-0"><strong>Réponse : B</strong> (<code>&lt;details&gt;</code> et <code>&lt;summary&gt;</code>).</div>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx2">Exercice 2 (Correction de formulaire)</button></h3>
+                <div id="hEx2" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p>Corrigez les 4 erreurs : <code>type="texte"</code>, <code>type="mail"</code>, <code>required="true"</code>, noms de radio distincts.</p>
+                  <div class="alert alert-success mb-0">
+                    <strong>Corrigé :</strong> 1. <code>type="text"</code> &bull; 2. <code>type="email"</code> &bull; 3. <code>required</code> sans valeur &bull; 4. Même <code>name="genre"</code> pour les radios.
+                  </div>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx3">Exercice 3 (Association Balises / Rôles)</button></h3>
+                <div id="hEx3" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p>1. <code>&lt;aside&gt;</code> &bull; 2. <code>&lt;output&gt;</code> &bull; 3. <code>&lt;address&gt;</code> &bull; 4. <code>&lt;main&gt;</code></p>
+                  <div class="alert alert-success mb-0"><strong>Corrigé :</strong> 1 &rarr; b (barre latérale), 2 &rarr; a (résultat calcul), 3 &rarr; d (contact), 4 &rarr; c (contenu principal).</div>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx4">Exercice 4 (Structure de Tableau)</button></h3>
+                <div id="hEx4" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-html">&lt;table border="1"&gt;
+  &lt;caption&gt;Coefficients des matières&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Matière&lt;/th&gt;&lt;th&gt;Coefficient&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;STI&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Algorithmique&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx5">Exercice 5 (Figure et Figcaption)</button></h3>
+                <div id="hEx5" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-html">&lt;figure&gt;
+  &lt;img src="schema.png" alt="Architecture client-serveur"&gt;
+  &lt;figcaption&gt;Figure 1 : Architecture client-serveur&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx6">Exercice 6 (Liste ordonnée personnalisée)</button></h3>
+                <div id="hEx6" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-html">&lt;ol type="I" start="3"&gt;
+  &lt;li&gt;Phase de conception&lt;/li&gt;
+  &lt;li&gt;Phase de développement&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx7">Exercice 7 (Champ de saisie avec contraintes)</button></h3>
+                <div id="hEx7" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-html">&lt;label for="age"&gt;Âge :&lt;/label&gt;
+&lt;input type="number" id="age" name="age" min="15" max="25" value="18" required&gt;</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx8">Exercice 8 (Événements HTML)</button></h3>
+                <div id="hEx8" class="accordion-collapse collapse"><div class="accordion-body">
+                  <ul>
+                    <li><code>onfocus</code> : Réception du focus.</li>
+                    <li><code>onblur</code> : Perte du focus.</li>
+                    <li><code>oninput</code> : Dès modification immédiate de la saisie.</li>
+                    <li><code>onchange</code> : Dès que la valeur validée a changé après perte de focus.</li>
+                  </ul>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx9">Exercice 9 (Intégration d'un iframe)</button></h3>
+                <div id="hEx9" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-html">&lt;iframe src="carte.html" name="fenetre_carte" width="400" height="300"&gt;&lt;/iframe&gt;</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hEx10">Exercice 10 (Squelette complet de page web)</button></h3>
+                <div id="hEx10" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Projet 3SI&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Mon Projet 3SI&lt;/h1&gt;&lt;/header&gt;
+  &lt;nav&gt;&lt;a href="#accueil"&gt;Accueil&lt;/a&gt; | &lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/nav&gt;
+  &lt;main&gt;&lt;section&gt;&lt;h2&gt;Présentation&lt;/h2&gt;&lt;p&gt;Bienvenue sur notre site.&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;&amp;copy; 2026 - Section SI&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div></div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- 10 Exercices CSS3 -->
+          <article class="course-section" id="ex-css3">
+            <h2><i class="bi bi-filetype-css text-primary"></i> 2. 10 Exercices d'Application CSS3 avec Corrigés</h2>
+            
+            <div class="accordion" id="accordionCSS3">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cEx1">Exercice 1 & 2 (QCM & Calcul de Boîte)</button></h3>
+                <div id="cEx1" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Ex 1 :</strong> Fusion de bordures de tableau &rarr; <code>border-collapse: collapse;</code> (Réponse B).</p>
+                  <p><strong>Ex 2 :</strong> <code>width: 300px; padding: 20px; border: 5px; margin: 15px;</code></p>
+                  <div class="alert alert-success mb-0"><strong>Largeur totale = 300 + 2(20) + 2(5) + 2(15) = 380 px</strong></div>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cEx3">Exercice 3 & 4 (Sélecteurs, Coins Arrondis et Ombre)</button></h3>
+                <div id="cEx3" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-css">/* Ex 3 : Sélecteur combiné */
+p#alerte.astuce { color: green; }
+
+/* Ex 4 : Carte avec ombres */
+.carte {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 4px 4px 8px #888888;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cEx5">Exercice 5, 6, 7 (Positionnement, Filtres, Débordement)</button></h3>
+                <div id="cEx5" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-css">/* Ex 5 : Menu fixe */
+nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; }
+
+/* Ex 6 : Niveaux de gris */
+img.noir-et-blanc { filter: grayscale(100%); }
+
+/* Ex 7 : Débordement vertical */
+#texte-long { height: 150px; overflow-y: auto; }</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cEx8">Exercice 8, 9, 10 (Transitions, @keyframes et Menu Horizontal)</button></h3>
+                <div id="cEx8" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-css">/* Ex 8 : Transition au survol */
+.btn { background-color: #007bff; color: white; transition: background-color 0.4s ease; }
+.btn:hover { background-color: #dc3545; }
+
+/* Ex 9 : Animation @keyframes */
+@keyframes agrandir { from { width: 100px; } to { width: 150px; } }
+.zoom { animation: agrandir 3s infinite alternate; }
+
+/* Ex 10 : Liste horizontale */
+ul.menu-horizontal { list-style-type: none; padding: 0; margin: 0; }
+ul.menu-horizontal li { display: inline-block; margin-right: 15px; }</code></pre>
+                </div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10 Exercices JavaScript -->
+          <article class="course-section" id="ex-js">
+            <h2><i class="bi bi-filetype-js text-warning"></i> 3. 10 Exercices d'Application JavaScript avec Corrigés</h2>
+            
+            <div class="accordion" id="accordionJS">
+              
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jEx1">Exercice 1 & 2 (QCM Substring & Calcul de Moyenne DOM)</button></h3>
+                <div id="jEx1" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Ex 1 :</strong> <code>"Informatique".substring(2, 6)</code> &rarr; <strong>"form"</strong> (Réponse A).</p>
+                  <pre><code class="language-javascript">/* Ex 2 : Calcul de moyenne */
+function calculer() {
+  let n1 = Number(document.getElementById("note1").value);
+  let n2 = Number(document.getElementById("note2").value);
+  if (isNaN(n1) || isNaN(n2)) { alert("Nombres invalides !"); return; }
+  let moy = (n1 + n2) / 2;
+  document.getElementById("resultat").innerHTML = "Moyenne : &lt;b&gt;" + moy.toFixed(2) + "&lt;/b&gt;";
+}</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jEx3">Exercice 3 & 4 (Formatage Chaîne & Validation Mot de Passe)</button></h3>
+                <div id="jEx3" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-javascript">/* Ex 3 : Formater Nom */
+function formaterNom(ch) {
+  ch = ch.trim();
+  if (ch.length === 0) return "";
+  return ch.charAt(0).toUpperCase() + ch.substring(1).toLowerCase();
+}
+
+/* Ex 4 : Valider mot de passe */
+function validerMotDePasse() {
+  let p = document.getElementById("pwd");
+  if (p.value.length < 8) {
+    p.style.border = "2px solid red";
+    alert("Le mot de passe doit comporter au moins 8 caractères !");
+    return false;
+  } else {
+    p.style.border = "1px solid green";
+    return true;
+  }
+}</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jEx5">Exercice 5, 6, 7 (Dé Aléatoire, Boucle for & Objet Date)</button></h3>
+                <div id="jEx5" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-javascript">/* Ex 5 : Dé 1 à 6 */
+function tirerDe() { return Math.trunc(Math.random() * 6) + 1; }
+
+/* Ex 6 : Boucle nombres pairs 2 + 4 */
+// Total = 6
+
+/* Ex 7 : Date JJ/MM/AAAA */
+let d = new Date();
+let jour = d.getDate() < 10 ? "0" + d.getDate() : d.getDate();
+let mois = (d.getMonth() + 1) < 10 ? "0" + (d.getMonth() + 1) : (d.getMonth() + 1);
+document.getElementById("dateDuJour").innerHTML = jour + "/" + mois + "/" + d.getFullYear();</code></pre>
+                </div></div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jEx8">Exercice 8, 9, 10 (Thème, Liste Déroulante & Compteur Caractères)</button></h3>
+                <div id="jEx8" class="accordion-collapse collapse"><div class="accordion-body">
+                  <pre><code class="language-javascript">/* Ex 8 : Changer Thème */
+function changerTheme(couleur) {
+  document.body.style.backgroundColor = couleur;
+  document.body.style.color = (couleur === "black") ? "white" : "black";
+}
+
+/* Ex 9 : Vérifier sélection select */
+function verifierSelection() {
+  let sel = document.getElementById("pays");
+  if (sel.selectedIndex === 0 || sel.value === "") {
+    alert("Veuillez sélectionner un pays !");
+    return false;
+  }
+  return true;
+}
+
+/* Ex 10 : Compteur en temps réel */
+function compter() {
+  let txt = document.getElementById("commentaire").value;
+  let cpt = document.getElementById("nbCarac");
+  cpt.innerHTML = txt.length;
+  cpt.style.color = (txt.length > 100) ? "red" : "black";
+}</code></pre>
+                </div></div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- Pagination -->
+          <div class="course-pagination">
+            <a href="03-web.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Revenir au Cours Web</a>
+            <a href="04-bd.html" class="pagination-btn">Chapitre Suivant : 04. Bases de Données & SQL <i class="bi bi-arrow-right"></i></a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content search-modal-content">
+        <div class="search-input-group">
+          <i class="bi bi-search text-muted fs-4"></i>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher une notion...">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton Retour en Haut -->
+  <button id="btn-back-to-top" class="btn-back-to-top" title="Retour en haut"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <p class="small text-muted mb-0">3STI &bull; Développement Web (Exercices) &bull; Programme Officiel 2024-2025</p>
+    </div>
+  </footer>
+
+  <!-- Scripts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/xml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/css.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/javascript.min.js"></script>
+  
+  <!-- Scripts JS Dédiés -->
+  <script src="js/common.js"></script>
+</body>
+</html>

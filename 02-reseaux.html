@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Cours Réseaux Informatiques | Réseaux 3STI</title>
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun & Outil Réseaux -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/network-tool.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> 01. SE & IoT</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 02. Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 03. Web HTML/CSS/JS</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 04. BDR & SQL</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+          
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper" id="reseaux-app">
+    <div class="container">
+      
+      <!-- Fil d'Ariane & En-tête -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item active" aria-current="page">02. Réseaux Informatiques (Cours)</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <span class="badge-domain badge-reseaux mb-2">
+            <i class="bi bi-diagram-3"></i> Domaine 1.C
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">02. Réseaux Informatiques & Adressage IP</h1>
+          <p class="text-muted mb-0">Cours détaillé : architectures, classification, adressage IPv4, masques de sous-réseau, DNS, MAC et sécurité ACL.</p>
+        </div>
+
+        <!-- Boutons de Bascule Cours / Exercices -->
+        <div class="btn-group p-1 bg-body-tertiary rounded-pill border">
+          <a href="02-reseaux.html" class="btn btn-sm btn-info text-dark rounded-pill px-3 fw-bold">
+            <i class="bi bi-journal-text me-1"></i> Cours Détaillé
+          </a>
+          <a href="02-reseaux-exercices.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
+            <i class="bi bi-pencil-square me-1"></i> Exercices & Ateliers
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout 2 Colonnes -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire du cours
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli automatiquement -->
+            </nav>
+            
+            <hr class="my-3">
+            <div class="p-3 bg-body-tertiary rounded-3 text-center">
+              <div class="small fw-bold text-muted mb-2">Prêt pour la pratique ?</div>
+              <a href="02-reseaux-exercices.html" class="btn btn-sm btn-outline-info w-100 fw-bold">
+                <i class="bi bi-pencil-square me-1"></i> Voir les 20 QCM & Calculs IP
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu du Cours -->
+        <div class="col-lg-9 course-content">
+          
+          <!-- Chapitre 1 -->
+          <article class="course-section" id="ch1-notions-reseau">
+            <h2><i class="bi bi-hdd-network text-info"></i> Chapitre 1 : Notions Fondamentales et Composants d'un Réseau</h2>
+            
+            <h3>1. Qu'est-ce qu'un Réseau Informatique ?</h3>
+            <p>
+              Un <strong>réseau informatique</strong> est un ensemble d'équipements matériels (ordinateurs, serveurs, imprimantes, objets connectés ESP32/IoT, etc.) reliés entre eux par des supports de transmission physiques ou sans fil, et échangeant des informations selon des règles de communication strictes appelées <strong>protocoles</strong>.
+            </p>
+
+            <!-- Schéma Réseau Illustré -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-lan.jpg" alt="Topologie et Composants d'un Réseau Local LAN" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-diagram-3 text-info me-1"></i> <strong>Figure 2.1</strong> : Topologie et Composants d'un Réseau Local (LAN) avec Switch, Routeur/Passerelle, Serveur et Périphériques Wi-Fi.
+              </figcaption>
+            </figure>
+
+            <h3 id="ch1-composants-reseau">2. Les Composants Matériels d'un Réseau</h3>
+            <ul>
+              <li><strong>Les Équipements Terminaux (Hôtes / Nodes) :</strong> Postes clients, serveurs, imprimantes, cartes ESP32.</li>
+              <li><strong>La Carte Réseau (NIC) :</strong> Interface matérielle possédant une <strong>adresse MAC physique</strong> unique au monde gravée en usine (48 bits / 6 octets hexadécimaux).</li>
+              <li><strong>Les Supports de Transmission :</strong>
+                <ul>
+                  <li><em>Filaire :</em> Câble à paires torsadées avec connecteur <strong>RJ45</strong> (cuivre), Fibre optique (très haut débit).</li>
+                  <li><em>Sans fil :</em> <strong>Wi-Fi</strong> (WLAN), <strong>Bluetooth</strong> (PAN), 4G/5G.</li>
+                </ul>
+              </li>
+              <li><strong>Les Équipements d'Interconnexion :</strong>
+                <ul>
+                  <li><strong>Commutateur (<em>Switch</em>) :</strong> Relie les équipements dans un même LAN et achemine les trames selon leur adresse MAC.</li>
+                  <li><strong>Routeur (<em>Passerelle</em>) :</strong> Interconnecte des réseaux différents (ex. LAN vers WAN/Internet) en se basant sur les adresses IP.</li>
+                  <li><strong>Point d'accès sans fil (<em>AP</em>) :</strong> Relie les postes Wi-Fi au réseau local filaire.</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Chapitre 2 -->
+          <article class="course-section" id="ch2-typologie-reseau">
+            <h2><i class="bi bi-globe text-primary"></i> Chapitre 2 : Typologie et Architectures Réseau</h2>
+            
+            <h3>1. Classification selon l'étendue géographique</h3>
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Type</th><th>Signification</th><th>Portée</th><th>Exemples</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="badge bg-secondary">PAN</span></td><td>Personal Area Network</td><td>Quelques mètres</td><td>Bluetooth montre / smartphone</td></tr>
+                  <tr><td><span class="badge bg-primary">LAN</span></td><td>Local Area Network</td><td>Salle, bâtiment, lycée</td><td>Salle d'informatique, réseau du lycée (RJ45 / Wi-Fi)</td></tr>
+                  <tr><td><span class="badge bg-warning text-dark">MAN</span></td><td>Metropolitan Area Network</td><td>Échelle d'une ville</td><td>Réseau reliant des campus universitaires d'une ville</td></tr>
+                  <tr><td><span class="badge bg-danger">WAN</span></td><td>Wide Area Network</td><td>Pays, monde</td><td><strong>Internet</strong>, réseau interbancaire</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="ch2-architectures">2. Les Architectures Logiques</h3>
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-primary-subtle">
+                  <h5 class="h6 fw-bold text-primary"><i class="bi bi-hdd-stack"></i> Modèle Client / Serveur</h5>
+                  <p class="small text-muted mb-0">
+                    Des serveurs dédiés puissants centralisent et fournissent des services (Web, DNS, SQL) aux clients qui émettent des requêtes. Données centralisées et sécurité accrue.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-info-subtle">
+                  <h5 class="h6 fw-bold text-info"><i class="bi bi-people"></i> Poste à Poste (P2P / Peer-to-Peer)</h5>
+                  <p class="small text-muted mb-0">
+                    Chaque ordinateur est simultanément client et serveur. Tous les postes ont des privilèges équivalents et partagent directement des ressources sans serveur central.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapitre 3 -->
+          <article class="course-section" id="ch3-adressage-ip">
+            <h2><i class="bi bi-cpu-fill text-info"></i> Chapitre 3 : Adressage et Paramétrage Réseau</h2>
+            
+            <p>Pour communiquer sur un réseau TCP/IP, tout équipement doit posséder 4 paramètres indispensables :</p>
+            <div class="callout callout-info">
+              <ul class="mb-0">
+                <li><strong>1. Adresse IPv4 :</strong> Identifiant logique sur 32 bits (4 octets de 0 à 255, ex. <code>192.168.1.15</code>) avec <strong>Adresse IP = NetID (Réseau) + HostID (Machine)</strong>.</li>
+                <li><strong>2. Masque de sous-réseau :</strong> Délimite la partie Réseau et la partie Hôte (ex. <code>255.255.255.0</code>).</li>
+                <li><strong>3. Passerelle par défaut (Gateway) :</strong> Adresse IP du routeur pour acheminer les paquets hors du réseau local.</li>
+                <li><strong>4. Serveur DNS :</strong> Traduit les noms d'hôtes conviviaux (ex. <code>www.education.tn</code>) en adresses IP numériques.</li>
+              </ul>
+            </div>
+
+            <h3>Adresses Privées (RFC 1918) vs Publiques</h3>
+            <ul>
+              <li><strong>Classe A Privée :</strong> <code>10.0.0.0</code> à <code>10.255.255.255</code> (/8)</li>
+              <li><strong>Classe B Privée :</strong> <code>172.16.0.0</code> à <code>172.31.255.255</code> (/12)</li>
+              <li><strong>Classe C Privée :</strong> <code>192.168.0.0</code> à <code>192.168.255.255</code> (/16 ou /24)</li>
+              <li><strong>Boucle Locale (Loopback) :</strong> <code>127.0.0.1</code> (teste la pile TCP/IP interne de la machine).</li>
+            </ul>
+          </article>
+
+          <!-- OUTIL INTERACTIF : CALCULATEUR IP -->
+          <article class="course-section" id="calculateur-ip">
+            <h2><i class="bi bi-calculator-fill text-info"></i> Atelier Interactif : Calculateur de Sous-Réseau IPv4</h2>
+            <p class="text-muted">Calculez dynamiquement l'adresse réseau, l'adresse de diffusion, le nombre d'hôtes et la vue binaire.</p>
+
+            <div class="ip-tool-card">
+              <div class="row g-3 align-items-end">
+                <div class="col-md-7">
+                  <label class="form-label fw-bold small text-uppercase text-muted">Adresse IPv4</label>
+                  <input type="text" class="form-control ip-input-field" v-model="ipInput" placeholder="Ex: 192.168.1.50">
+                </div>
+                <div class="col-md-5">
+                  <label class="form-label fw-bold small text-uppercase text-muted">Masque CIDR (/xx)</label>
+                  <select class="form-select ip-input-field" v-model="cidrInput">
+                    <option :value="8">/8 (255.0.0.0 - Classe A)</option>
+                    <option :value="16">/16 (255.255.0.0 - Classe B)</option>
+                    <option :value="24">/24 (255.255.255.0 - Classe C)</option>
+                    <option :value="25">/25 (255.255.255.128)</option>
+                    <option :value="26">/26 (255.255.255.192)</option>
+                    <option :value="27">/27 (255.255.255.224)</option>
+                    <option :value="28">/28 (255.255.255.240)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Résultats -->
+              <div v-if="subnetInfo.valid" class="mt-4">
+                <div class="ip-result-grid">
+                  <div class="ip-result-card">
+                    <div class="ip-result-label">Adresse Réseau</div>
+                    <div class="ip-result-value text-primary">{{ subnetInfo.network }}</div>
+                  </div>
+                  <div class="ip-result-card">
+                    <div class="ip-result-label">Adresse de Broadcast</div>
+                    <div class="ip-result-value text-danger">{{ subnetInfo.broadcast }}</div>
+                  </div>
+                  <div class="ip-result-card">
+                    <div class="ip-result-label">Masque Décimal</div>
+                    <div class="ip-result-value text-warning">{{ subnetInfo.mask }}</div>
+                  </div>
+                  <div class="ip-result-card">
+                    <div class="ip-result-label">Nombre d'Hôtes Valides</div>
+                    <div class="ip-result-value text-success">{{ subnetInfo.usableHosts }} hôtes</div>
+                  </div>
+                </div>
+
+                <div class="ip-binary-view mt-3">
+                  <div><strong>IP en Binaire :</strong> {{ subnetInfo.ipBinary }}</div>
+                  <div><strong>Masque Binaire :</strong> {{ subnetInfo.maskBinary }}</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapitre 4 -->
+          <article class="course-section" id="ch4-securite-reseau">
+            <h2><i class="bi bi-shield-lock-fill text-danger"></i> Chapitre 4 : Sécurité du Réseau Local (Pare-feu et Listes d'Accès)</h2>
+            <p>
+              Le <strong>pare-feu (Firewall)</strong> filtre le trafic réseau entrant et sortant selon les adresses IP et les ports de communication (ex: autoriser HTTP <code>80</code>, HTTPS <code>443</code>, bloquer Telnet <code>23</code>).
+            </p>
+            <p>
+              Les <strong>listes de contrôle d'accès (ACL)</strong> sont des règles séquentielles d'autorisation (<code>PERMIT</code>) ou de refus (<code>DENY</code>) appliquées sur les routeurs ou commutateurs.
+            </p>
+          </article>
+
+          <!-- Pagination -->
+          <div class="course-pagination">
+            <a href="01-se.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Précédent : 01. SE & IoT</a>
+            <a href="02-reseaux-exercices.html" class="pagination-btn bg-info text-dark fw-bold">Passer aux Exercices & Ateliers <i class="bi bi-pencil-square ms-1"></i></a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content search-modal-content">
+        <div class="search-input-group">
+          <i class="bi bi-search text-muted fs-4"></i>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher une notion...">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton Retour en Haut -->
+  <button id="btn-back-to-top" class="btn-back-to-top" title="Retour en haut"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <p class="small text-muted mb-0">3STI &bull; Réseaux Informatiques (Cours) &bull; Programme Officiel 2024-2025</p>
+    </div>
+  </footer>
+
+  <!-- Scripts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  
+  <!-- Scripts JS Dédiés -->
+  <script src="js/common.js"></script>
+  <script src="js/reseaux.js"></script>
+</body>
+</html>

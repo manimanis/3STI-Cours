@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Cours Développement Web | HTML5, CSS3, JS 3STI</title>
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun & Playground -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/web-editor.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> 01. SE & IoT</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 02. Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="03-web.html"><i class="bi bi-code-slash"></i> 03. Web HTML/CSS/JS</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 04. BDR & SQL</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+          
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper" id="web-app">
+    <div class="container">
+      
+      <!-- Fil d'Ariane & En-tête -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item active" aria-current="page">03. Développement Web (Cours)</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <span class="badge-domain badge-web mb-2">
+            <i class="bi bi-code-slash"></i> Domaine 1.D
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">03. Développement Web & Interactivité</h1>
+          <p class="text-muted mb-0">Cours complet : HTML5 (Structure & Médias), CSS3 (Boîte & Animations) et JavaScript (DOM & Événements).</p>
+        </div>
+
+        <!-- Boutons de Bascule Cours / Exercices -->
+        <div class="btn-group p-1 bg-body-tertiary rounded-pill border">
+          <a href="03-web.html" class="btn btn-sm btn-warning text-dark rounded-pill px-3 fw-bold">
+            <i class="bi bi-journal-text me-1"></i> Cours Détaillé
+          </a>
+          <a href="03-web-exercices.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
+            <i class="bi bi-pencil-square me-1"></i> 30 Exercices Corrigés
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout 2 Colonnes -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire du cours
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli automatiquement -->
+            </nav>
+            
+            <hr class="my-3">
+            <div class="p-3 bg-body-tertiary rounded-3 text-center">
+              <div class="small fw-bold text-muted mb-2">Prêt pour les exercices ?</div>
+              <a href="03-web-exercices.html" class="btn btn-sm btn-outline-warning w-100 fw-bold text-dark">
+                <i class="bi bi-pencil-square me-1"></i> Voir les 30 Exercices
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu du Cours -->
+        <div class="col-lg-9 course-content">
+          
+          <!-- LIVE PLAYGROUND -->
+          <article class="course-section" id="web-playground">
+            <h2><i class="bi bi-play-circle-fill text-warning"></i> Atelier Pratique : Live Web Playground</h2>
+            <p class="text-muted">Éditez votre code en direct et observez le rendu instantané.</p>
+
+            <div class="web-playground-card">
+              <div class="playground-header">
+                <div class="playground-nav-tabs">
+                  <button class="playground-tab-btn html" :class="{ 'active': activeTab === 'html' }" @click="activeTab = 'html'">
+                    <i class="bi bi-filetype-html"></i> HTML
+                  </button>
+                  <button class="playground-tab-btn css" :class="{ 'active': activeTab === 'css' }" @click="activeTab = 'css'">
+                    <i class="bi bi-filetype-css"></i> CSS
+                  </button>
+                  <button class="playground-tab-btn js" :class="{ 'active': activeTab === 'js' }" @click="activeTab = 'js'">
+                    <i class="bi bi-filetype-js"></i> JavaScript
+                  </button>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm btn-success fw-bold px-3" @click="runCode">
+                    <i class="bi bi-play-fill"></i> Exécuter
+                  </button>
+                </div>
+              </div>
+
+              <div class="playground-body">
+                <div class="editor-pane">
+                  <textarea v-show="activeTab === 'html'" v-model="htmlCode" @input="runCode" class="code-textarea" placeholder="Code HTML5..."></textarea>
+                  <textarea v-show="activeTab === 'css'" v-model="cssCode" @input="runCode" class="code-textarea" placeholder="Code CSS3..."></textarea>
+                  <textarea v-show="activeTab === 'js'" v-model="jsCode" @input="runCode" class="code-textarea" placeholder="Code JavaScript..."></textarea>
+                </div>
+                <div class="preview-pane">
+                  <div class="preview-header">
+                    <span><i class="bi bi-window"></i> Rendu Web en direct</span>
+                    <span class="badge bg-success-subtle text-success">Live Frame</span>
+                  </div>
+                  <iframe id="preview-frame" class="preview-iframe"></iframe>
+                  <div class="console-output-box">
+                    <div class="small fw-bold text-muted mb-1"><i class="bi bi-terminal"></i> Console Logs :</div>
+                    <div v-if="logs.length === 0" class="text-muted small">Aucun log.</div>
+                    <div v-for="(log, idx) in logs" :key="idx">{{ log }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PARTIE 1 : HTML5 -->
+          <div class="p-3 mb-4 bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-3 fw-bold fs-5">
+            <i class="bi bi-filetype-html me-2"></i> PARTIE 1 : HTML5 (STRUCTURATION, MÉDIAS ET FORMULAIRES)
+          </div>
+
+          <article class="course-section" id="html5-cours">
+            <h2><i class="bi bi-code text-danger"></i> 1. Cours Détaillé HTML5</h2>
+            
+            <h3>A. Structure globale et balises d'en-tête</h3>
+            <ul>
+              <li><code>&lt;!DOCTYPE html&gt;</code> : Déclaration du document HTML5.</li>
+              <li><code>&lt;html lang="fr"&gt;</code> : Racine du document.</li>
+              <li><code>&lt;head&gt;</code> : Contient les métadonnées (<code>&lt;meta charset="utf-8"&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link rel="stylesheet"&gt;</code>, <code>&lt;script&gt;</code>).</li>
+              <li><code>&lt;body&gt;</code> : Corps visible du document.</li>
+            </ul>
+
+            <h3>B. Balises de structuration sémantique</h3>
+            <!-- Figure HTML5 -->
+            <figure class="figure-custom my-4">
+              <img src="img/03-web/web-html5-structure.jpg" alt="Structure Sémantique d'une Page HTML5" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-filetype-html text-danger me-1"></i> <strong>Figure 3.1</strong> : Organisation Sémantique HTML5 (header, nav, main, section, article, aside, footer).
+              </figcaption>
+            </figure>
+
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Balise</th><th>Rôle Sémantique</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>&lt;header&gt;</code></td><td>En-tête de page ou de section (titre, logo).</td></tr>
+                  <tr><td><code>&lt;nav&gt;</code></td><td>Zone dédiée aux liens de navigation (menus).</td></tr>
+                  <tr><td><code>&lt;main&gt;</code></td><td>Contenu principal unique de la page.</td></tr>
+                  <tr><td><code>&lt;section&gt;</code></td><td>Section thématique d'un document.</td></tr>
+                  <tr><td><code>&lt;article&gt;</code></td><td>Bloc autonome et réutilisable (article, fiche produit).</td></tr>
+                  <tr><td><code>&lt;aside&gt;</code></td><td>Contenu secondaire (barre latérale).</td></tr>
+                  <tr><td><code>&lt;footer&gt;</code></td><td>Pied de page (droits, contacts).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>C. Conteneurs, Médias et Formulaires</h3>
+            <ul>
+              <li><strong>Conteneurs & Textes :</strong> <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>, <code>&lt;output&gt;</code>, <code>&lt;address&gt;</code>, <code>&lt;mark&gt;</code>.</li>
+              <li><strong>Médias :</strong> <code>&lt;figure&gt;</code> et <code>&lt;figcaption&gt;</code>, <code>&lt;audio controls&gt;</code>, <code>&lt;video controls&gt;</code>.</li>
+              <li><strong>Formulaires :</strong> <code>&lt;form action="..." method="post"&gt;</code>, <code>&lt;label for="..."&gt;</code>, <code>&lt;input type="text|email|tel|password|number|range|date|checkbox|radio|submit"&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>.</li>
+              <li><strong>Événements HTML :</strong> <code>onload</code>, <code>onclick</code>, <code>onfocus</code>, <code>onblur</code>, <code>oninput</code>, <code>onchange</code>.</li>
+            </ul>
+          </article>
+
+          <!-- PARTIE 2 : CSS3 -->
+          <div class="p-3 mb-4 bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-3 fw-bold fs-5 mt-5">
+            <i class="bi bi-filetype-css me-2"></i> PARTIE 2 : CSS3 (STYLES, MISE EN PAGE ET ANIMATIONS)
+          </div>
+
+          <article class="course-section" id="css3-cours">
+            <h2><i class="bi bi-palette text-primary"></i> 2. Cours Détaillé CSS3</h2>
+            
+            <h3>A. Sélecteurs & Typographie</h3>
+            <ul>
+              <li><strong>Sélecteurs :</strong> Universel (<code>*</code>), de type (<code>p</code>), d'identifiant (<code>#id</code>), de classe (<code>.class</code>), combiné (<code>p.important</code>), de groupe (<code>h1, h2</code>).</li>
+              <li><strong>Texte :</strong> <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>text-align</code>, <code>color</code>, <code>text-transform</code>, <code>text-shadow</code>.</li>
+              <li><strong>Arrière-plan :</strong> <code>background-color</code>, <code>background-image: url('bg.png')</code>, <code>background-repeat</code>, <code>background-size</code>.</li>
+            </ul>
+
+            <h3>B. Modèle de Boîte (Box Model), Positionnement & Animations</h3>
+            <!-- Figure Box Model -->
+            <figure class="figure-custom my-4">
+              <img src="img/03-web/web-box-model.jpg" alt="Le Modèle de Boîte CSS3 (Box Model)" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-filetype-css text-primary me-1"></i> <strong>Figure 3.2</strong> : Le Modèle de Boîte CSS3 (Contenu interne, Marge interne Padding, Bordure et Marge externe Margin).
+              </figcaption>
+            </figure>
+
+            <ul>
+              <li><strong>Box Model :</strong> <code>width</code>, <code>height</code>, <code>padding</code>, <code>border</code> (<code>border-radius</code>), <code>margin</code>.</li>
+              <li><strong>Positionnement :</strong> <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code>.</li>
+              <li><strong>Affichage :</strong> <code>display: block | inline | inline-block | none</code>, <code>float</code>, <code>overflow</code>, <code>box-shadow</code>, <code>filter: grayscale(100%)</code>.</li>
+              <li><strong>Transitions & Animations :</strong> <code>transition: all 0.5s ease;</code> et <code>@keyframes nom { 0% {...} 100% {...} }</code>.</li>
+            </ul>
+          </article>
+
+          <!-- PARTIE 3 : JAVASCRIPT -->
+          <div class="p-3 mb-4 bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-3 fw-bold fs-5 mt-5">
+            <i class="bi bi-filetype-js me-2"></i> PARTIE 3 : JAVASCRIPT (INTERACTIVITÉ ET MANIPULATION DU DOM)
+          </div>
+
+          <article class="course-section" id="js-cours">
+            <h2><i class="bi bi-braces text-warning"></i> 3. Cours Détaillé JavaScript</h2>
+            
+            <h3>A. Syntaxe, Variables et Fonctions</h3>
+            <ul>
+              <li><code>let x = 10;</code> (portée de bloc), <code>const PI = 3.14;</code> (constante).</li>
+              <li>Types : <code>string</code>, <code>number</code>, <code>boolean</code>, <code>array</code>, <code>date</code>.</li>
+              <li>E/S & Conversions : <code>prompt()</code>, <code>alert()</code>, <code>Number()</code>, <code>parseInt(val, base)</code>, <code>parseFloat()</code>, <code>isNaN()</code>.</li>
+              <li>Objets standards : <code>String</code> (<code>length</code>, <code>charAt</code>, <code>substring</code>, <code>indexOf</code>, <code>trim</code>), <code>Math</code> (<code>random</code>, <code>round</code>, <code>trunc</code>, <code>sqrt</code>), <code>Date</code> (<code>getDate</code>, <code>getMonth</code>, <code>getFullYear</code>).</li>
+            </ul>
+
+            <h3>B. Manipulation du DOM</h3>
+            <pre><code class="language-javascript">let el = document.getElementById("monId");
+el.innerHTML = "Nouveau texte";
+el.style.color = "red";
+document.getElementById("monInput").value = "Valeur";</code></pre>
+          </article>
+
+          <!-- Pagination -->
+          <div class="course-pagination">
+            <a href="02-reseaux.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Précédent : 02. Réseaux</a>
+            <a href="03-web-exercices.html" class="pagination-btn bg-warning text-dark fw-bold">Passer aux 30 Exercices Web <i class="bi bi-pencil-square ms-1"></i></a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content search-modal-content">
+        <div class="search-input-group">
+          <i class="bi bi-search text-muted fs-4"></i>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher une notion...">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton Retour en Haut -->
+  <button id="btn-back-to-top" class="btn-back-to-top" title="Retour en haut"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <p class="small text-muted mb-0">3STI &bull; Développement Web (Cours) &bull; Programme Officiel 2024-2025</p>
+    </div>
+  </footer>
+
+  <!-- Scripts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/xml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/css.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  
+  <!-- Scripts JS Dédiés -->
+  <script src="js/common.js"></script>
+  <script src="js/web-editor.js"></script>
+</body>
+</html>

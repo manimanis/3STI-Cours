@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programme Officiel & Délimitations Pédagogiques | 3STI</title>
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun -->
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> 01. SE & IoT</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 02. Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 03. Web HTML/CSS/JS</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 04. BDR & SQL</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+          
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper">
+    <div class="container">
+      
+      <!-- En-tête du Chapitre & Fil d'Ariane -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Programme Officiel 3STI</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fw-bold mb-2">
+            <i class="bi bi-mortarboard-fill me-1"></i> Référentiel National 2024-2025
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">Programme Pédagogique Officiel : 3ème Sciences de l'Informatique</h1>
+          <p class="text-muted mb-0">Matière : Systèmes & Technologies de l'Informatique (STI) &bull; Volume horaire : 3 heures / semaine</p>
+        </div>
+      </div>
+
+      <!-- Layout Grille 2 Colonnes : Sommaire + Contenu -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral (TOC) -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire du guide
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli automatiquement par js/common.js -->
+            </nav>
+          </div>
+        </div>
+
+        <!-- Contenu du Programme -->
+        <div class="col-lg-9 course-content">
+          
+          <!-- SECTION 1 : Domaine 1 -->
+          <article class="course-section" id="domaine-1">
+            <h2><i class="bi bi-hdd-stack-fill text-primary"></i> 1. Domaine : Systèmes, Technologies et Internet</h2>
+            
+            <h3 id="prog-iot">A. Objets connectés et systèmes programmables (IoT)</h3>
+            <ul>
+              <li><strong>Concepts fondamentaux :</strong> Définition d'un objet connecté, composants matériels essentiels (entrées/sorties, unité de traitement, supports de stockage, moyens de communication).</li>
+              <li><strong>Programmation et interaction :</strong>
+                <ul>
+                  <li>Écriture de programmes en <strong>MicroPython</strong> ou <strong>Arduino C++</strong> pour interagir avec le matériel.</li>
+                  <li>Téléversement et exécution sur carte <strong>ESP32</strong>.</li>
+                  <li>Utilisation recommandée de capteurs (température/humidité DHT11/22, luminosité LDR, obstacle HC-SR04) et d'actionneurs (LED, servomoteur, moteur pas à pas, buzzer).</li>
+                </ul>
+              </li>
+              <li><strong>Communication réseau :</strong> Configuration de la communication et échange de données au sein d'un réseau personnel ou local (PAN/LAN).</li>
+            </ul>
+
+            <h3 id="prog-se">B. Systèmes d'exploitation (SE)</h3>
+            <ul>
+              <li><strong>Concepts et typologie :</strong> Définition et rôle d'un système d'exploitation ; identification des différents types :
+                <ul>
+                  <li>SE pour PC (Windows, Linux, macOS — propriétaires et libres).</li>
+                  <li>SE pour mobiles (Android, iOS).</li>
+                  <li>SE embarqués (WatchOS, tvOS, QNX, etc.).</li>
+                </ul>
+              </li>
+              <li><strong>Déploiement et sécurisation :</strong> Installation, configuration et mise à jour d'un SE (notamment via des machines virtuelles comme VMware) ; protection d'un ordinateur à l'aide de logiciels de sécurité (antivirus, etc.).</li>
+            </ul>
+
+            <h3 id="prog-reseaux">C. Réseaux informatiques</h3>
+            <ul>
+              <li><strong>Notions de base :</strong> Définition d'un réseau, architectures réseau (<em>Client/Serveur</em> et <em>Poste à poste / Peer-to-Peer</em>).</li>
+              <li><strong>Classification :</strong> Réseaux selon leur étendue géographique (LAN, MAN, WAN).</li>
+              <li><strong>Configuration et adressage :</strong> Paramétrage des composants réseau (adresse IP, masque de sous-réseau, serveurs DNS, adresse MAC).</li>
+              <li><strong>Sécurité locale :</strong> Configuration de base du pare-feu et des listes d'accès (ACL) pour sécuriser les postes de travail.</li>
+            </ul>
+
+            <h3 id="prog-web">D. Développement Web et Interactivité</h3>
+            <ul>
+              <li><strong>HTML5 (Création et structuration de pages web) :</strong>
+                <ul>
+                  <li><em>Éléments d'en-tête :</em> <code>&lt;title&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;script&gt;</code>.</li>
+                  <li><em>Conteneurs et intégration :</em> <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;iframe&gt;</code>.</li>
+                  <li><em>Balises sémantiques :</em> <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+                  <li><em>Texte, médias et compléments :</em> <code>&lt;address&gt;</code>, <code>&lt;cite&gt;</code>, <code>&lt;output&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;source&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>.</li>
+                  <li><em>Formulaires :</em> Création et champs d'entrée (<code>text</code>, <code>email</code>, <code>tel</code>, <code>password</code>, <code>number</code>, <code>date</code>, <code>time</code>, <code>range</code>, <code>checkbox</code>, <code>radio</code>, <code>button</code>, <code>submit</code>, <code>reset</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;option&gt;</code>).</li>
+                  <li><em>Événements :</em> <code>onload</code>, <code>onclick</code>, <code>onfocus</code>, <code>onblur</code>, <code>oninput</code>, <code>onchange</code>.</li>
+                </ul>
+              </li>
+              <li><strong>CSS3 (Mise en forme et styles) :</strong>
+                <ul>
+                  <li><em>Sélecteurs :</em> Universel (<code>*</code>), de type/élément, identifiant (<code>#id</code>), classe (<code>.class</code>), groupe, et combiné (<code>element.class</code>).</li>
+                  <li><em>Mise en page et boîte :</em> <code>width</code>, <code>height</code>, <code>margin</code>, <code>padding</code>, <code>display</code>, <code>position</code> (<em>absolute, relative, fixed, static, sticky</em>), <code>float</code>, <code>box-shadow</code>, <code>overflow</code>, <code>opacity</code>.</li>
+                  <li><em>Mise en forme du contenu :</em> Propriétés de texte, d'arrière-plan, bordures, tableaux et listes.</li>
+                  <li><em>Transitions et animations :</em> Effets de transition (<code>transition</code>) et animations basiques (<code>@keyframes</code>, <code>animation</code>).</li>
+                </ul>
+              </li>
+              <li><strong>JavaScript (Interactivité côté client) :</strong>
+                <ul>
+                  <li>Emplacement et liaison du script (intégré ou fichier externe <code>.js</code>).</li>
+                  <li>Instructions d'entrée/sortie : <code>prompt()</code>, <code>alert()</code>, <code>document.write()</code>, propriété <code>innerHTML</code>.</li>
+                  <li>Manipulation du DOM : Accès aux éléments par identifiant (<code>document.getElementById()</code>).</li>
+                  <li>Variables et constantes : Déclaration (<code>let</code>, <code>const</code>), typage et portée (locale / globale).</li>
+                  <li>Types et objets standards : <code>String</code>, <code>Number</code>, <code>Boolean</code>, <code>Array</code>, <code>Date</code>, <code>Math</code>.</li>
+                  <li>Structures de contrôle : Conditionnelles (<code>if</code>, <code>else</code>, <code>else if</code>, <code>switch</code>) et itératives (<code>for</code>, <code>while</code>, <code>do...while</code>).</li>
+                  <li>Fonctions : Déclaration, passage de paramètres et appel.</li>
+                </ul>
+              </li>
+              <li><strong>Validation :</strong> Utilisation des outils de validation HTML5 et CSS3 du W3C.</li>
+            </ul>
+          </article>
+
+          <!-- SECTION 2 : Domaine 2 -->
+          <article class="course-section" id="domaine-2">
+            <h2><i class="bi bi-database-fill text-purple"></i> 2. Domaine : Gestion de Données (Bases de Données Relationnelles - BDR)</h2>
+            
+            <h3 id="prog-bdr">A. Concepts fondamentaux des BDR</h3>
+            <ul>
+              <li>Définition et utilité d'une base de données relationnelle et d'un SGBDR (MySQL).</li>
+              <li>Structure relationnelle : Table, enregistrement (ligne), champ (colonne), relation (1:1, 1:N, N:N).</li>
+              <li>Conventions de représentation : Clé primaire <u>soulignée</u>, clé étrangère précédée ou suivie du symbole <code>#</code>.</li>
+              <li>Contraintes d'intégrité : De domaine, de table (clé primaire, unicité) et référentielle (<code>NOT NULL</code>, <code>DEFAULT</code>, <code>CHECK</code>, <code>PRIMARY KEY</code>, <code>UNIQUE</code>, <code>FOREIGN KEY</code>, <code>REFERENCES</code>, <code>ON UPDATE/DELETE CASCADE</code>).</li>
+            </ul>
+
+            <h3 id="prog-ddl">B. Manipulation de la structure (SQL - DDL)</h3>
+            <ul>
+              <li>Création et suppression de bases de données : <code>CREATE DATABASE</code>, <code>DROP DATABASE</code>.</li>
+              <li>Création, modification et suppression de tables :
+                <ul>
+                  <li><code>CREATE TABLE</code> (avec spécification des types de données : <code>INT</code>, <code>DECIMAL</code>, <code>CHAR</code>, <code>VARCHAR</code>, <code>TEXT</code>, <code>DATE</code>, <code>TIME</code>, <code>DATETIME</code>).</li>
+                  <li><code>ALTER TABLE</code> (<code>ADD</code>, <code>DROP</code>, <code>ALTER</code>/<code>MODIFY</code>, <code>RENAME</code>/<code>CHANGE</code>, <code>ADD/DROP CONSTRAINT</code>).</li>
+                  <li><code>DROP TABLE</code>.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3 id="prog-dml">C. Manipulation et interrogation des données (SQL - DML)</h3>
+            <ul>
+              <li><strong>Insertion :</strong> <code>INSERT INTO ... VALUES ...</code></li>
+              <li><strong>Mise à jour :</strong> <code>UPDATE ... SET ... [WHERE ...]</code></li>
+              <li><strong>Suppression :</strong> <code>DELETE FROM ... [WHERE ...]</code></li>
+              <li><strong>Consultation simple :</strong> <code>SELECT ... FROM ... [WHERE ...] [ORDER BY ...]</code> (requêtes simples mono-table avec opérateurs de comparaison, logiques <code>AND</code>/<code>OR</code>/<code>NOT</code>, <code>BETWEEN</code>, <code>LIKE</code>, <code>IN</code>, <code>IS NULL</code>, et fonctions sur dates <code>DATE()</code>, <code>DAY()</code>, <code>MONTH()</code>, <code>YEAR()</code>, <code>NOW()</code>).</li>
+            </ul>
+          </article>
+
+          <!-- SECTION 3 : Délimitations 3STI vs 4STI -->
+          <article class="course-section" id="delimitations">
+            <h2><i class="bi bi-signpost-split-fill text-warning"></i> 3. Tableau Comparatif & Délimitations Pédagogiques (3STI vs 4STI)</h2>
+            
+            <p>
+              Afin de respecter la progression pédagogique, certaines notions sont réservées à la classe terminale de 4ème Sciences de l'Informatique :
+            </p>
+
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr>
+                    <th>Matière / Sujet</th>
+                    <th><span class="text-success"><i class="bi bi-check-circle-fill me-1"></i> Au Programme en 3ème STI</span></th>
+                    <th><span class="text-danger"><i class="bi bi-x-circle-fill me-1"></i> Réservé à la 4ème STI</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Langages Web Côté Serveur</strong></td>
+                    <td>Non abordé (Uniquement HTML5, CSS3, JS Client)</td>
+                    <td><strong>Langage PHP</strong>, variables superglobales <code>$_GET</code> / <code>$_POST</code>, sessions, connexion MySQL via PDO/mysqli</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Requêtes SQL Avancées</strong></td>
+                    <td>Requêtes simples <strong>mono-table</strong> (SELECT, INSERT, UPDATE, DELETE)</td>
+                    <td><strong>Jointures multi-tables</strong> (<code>INNER JOIN</code>), requêtes imbriquées, regroupements <code>GROUP BY</code>, <code>HAVING</code>, fonctions d'agrégation (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>CSS Avancé & 3D</strong></td>
+                    <td>Modèle de boîte, flex, position, transitions et <code>@keyframes</code> simples</td>
+                    <td>Sélecteurs d'attributs complexes, transformations 2D/3D (<code>transform: rotate3d...</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Pagination -->
+          <div class="course-pagination">
+            <a href="04-bd.html" class="pagination-btn">
+              <i class="bi bi-arrow-left"></i> Précédent : 04. Bases de Données
+            </a>
+            <a href="index.html" class="pagination-btn">
+              Retour à l'Accueil <i class="bi bi-house-door"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content search-modal-content">
+        <div class="search-input-group">
+          <i class="bi bi-search text-muted fs-4"></i>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher une notion...">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton Retour en Haut -->
+  <button id="btn-back-to-top" class="btn-back-to-top" title="Retour en haut">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <p class="small text-muted mb-0">3STI &bull; Programme Officiel &bull; République Tunisienne - Ministère de l'Éducation</p>
+    </div>
+  </footer>
+
+  <!-- Scripts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  
+  <!-- Scripts JS Dédiés -->
+  <script src="js/common.js"></script>
+</body>
+</html>

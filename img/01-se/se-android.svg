@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141E30" />
+      <stop offset="50%" stop-color="#243B55" />
+      <stop offset="100%" stop-color="#0f2027" />
+    </linearGradient>
+    <linearGradient id="widgetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  
+  <circle cx="950" cy="200" r="300" fill="#3ddc84" opacity="0.12"/>
+  <circle cx="350" cy="550" r="280" fill="#4285f4" opacity="0.12"/>
+
+  <!-- Phone Frame Center (Mockup) -->
+  <g transform="translate(460, 20)">
+    <rect x="0" y="0" width="360" height="680" rx="36" fill="#121212" stroke="#333" stroke-width="4" filter="url(#shadow)"/>
+    
+    <g>
+      <rect x="2" y="2" width="356" height="676" rx="34" fill="url(#bgGrad)"/>
+
+      <!-- Status Bar -->
+      <text x="28" y="28" fill="#ffffff" font-family="-apple-system, Roboto, sans-serif" font-size="13" font-weight="600">10:45</text>
+      <circle cx="180" cy="22" r="7" fill="#000000"/>
+      <g transform="translate(285, 17)" fill="#ffffff">
+        <rect x="28" y="0" width="18" height="10" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <rect x="30" y="2" width="12" height="6" rx="1" fill="#3ddc84"/>
+        <path d="M47 3h1.5v4H47z" fill="#fff"/>
+      </g>
+
+      <!-- Weather & Date Widget -->
+      <g transform="translate(24, 60)">
+        <text x="0" y="20" fill="#ffffff" font-family="-apple-system, Roboto, sans-serif" font-size="20" font-weight="600">Mercredi 19 Août</text>
+        <text x="0" y="44" fill="#3ddc84" font-family="-apple-system, Roboto, sans-serif" font-size="15" font-weight="500">☀️ 28°C • Ensoleillé • Tunis</text>
+      </g>
+
+      <!-- Material You Clock Widget -->
+      <g transform="translate(24, 130)">
+        <rect x="0" y="0" width="312" height="110" rx="24" fill="url(#widgetGrad)" stroke="rgba(255,255,255,0.1)"/>
+        <text x="24" y="72" fill="#ffffff" font-family="Roboto, sans-serif" font-size="64" font-weight="700" letter-spacing="-2">10:45</text>
+        <text x="200" y="55" fill="#a8c7fa" font-family="Roboto, sans-serif" font-size="14" font-weight="500">Android 14</text>
+        <text x="200" y="75" fill="#e3e3e3" font-family="Roboto, sans-serif" font-size="12">Material You UI</text>
+      </g>
+
+      <!-- Google Search Bar -->
+      <g transform="translate(24, 260)">
+        <rect x="0" y="0" width="312" height="48" rx="24" fill="#ffffff" filter="url(#shadow)"/>
+        <text x="20" y="30" fill="#4285f4" font-family="Roboto, sans-serif" font-size="18" font-weight="700">G</text>
+        <text x="45" y="29" fill="#747775" font-family="Roboto, sans-serif" font-size="13">Rechercher...</text>
+        <circle cx="255" cy="24" r="12" fill="#e8f0fe"/>
+        <circle cx="285" cy="24" r="12" fill="#e8f0fe"/>
+        <text x="248" y="28" font-size="11">🎤</text>
+        <text x="278" y="28" font-size="11">📷</text>
+      </g>
+
+      <!-- App Grid -->
+      <g transform="translate(32, 335)">
+        <g transform="translate(0, 0)">
+          <rect width="52" height="52" rx="16" fill="#ea4335"/><text x="14" y="34" font-size="22">✉</text>
+          <text x="26" y="68" fill="#fff" font-size="10" font-family="sans-serif" text-anchor="middle">Gmail</text>
+        </g>
+        <g transform="translate(80, 0)">
+          <rect width="52" height="52" rx="16" fill="#34a853"/><text x="14" y="34" font-size="22">🗺</text>
+          <text x="26" y="68" fill="#fff" font-size="10" font-family="sans-serif" text-anchor="middle">Maps</text>
+        </g>
+        <g transform="translate(160, 0)">
+          <rect width="52" height="52" rx="16" fill="#ff0000"/><text x="16" y="34" font-size="20">▶</text>
+          <text x="26" y="68" fill="#fff" font-size="10" font-family="sans-serif" text-anchor="middle">YouTube</text>
+        </g>
+        <g transform="translate(240, 0)">
+          <rect width="52" height="52" rx="16" fill="#1db954"/><text x="14" y="34" font-size="22">♫</text>
+          <text x="26" y="68" fill="#fff" font-size="10" font-family="sans-serif" text-anchor="middle">Spotify</text>
+        </g>
+
+        <g transform="translate(0, 85)">
+          <rect width="52" height="52" rx="16" fill="#fbbc04"/><text x="14" y="34" font-size="22">📁</text>
+          <text x="26" y="68" fill="#fff" font-size="10" font-family="sans-serif" text-anchor="middle">Drive</text>
+        </g>
+        <g transform="translate(80, 85)">
+          <rect width="52" height="52" rx="16" fill="#4285f4"/><text x="14" y="34" font-size="22">🖼</text>
+          <text x="26" y="68" fill="#fff" font-size="10" font-family="sans-serif" text-anchor="middle">Photos</text>
+        </g>
+        <g transform="translate(160, 85)">
+          <rect width="52" height="52" rx="16" fill="#00897b"/><text x="14" y="34" font-size="22">🛒</text>
+          <text x="26" y="68" fill="#fff" font-size="10" font-family="sans-serif" text-anchor="middle">Play Store</text>
+        </g>
+        <g transform="translate(240, 85)">
+          <rect width="52" height="52" rx="16" fill="#5f6368"/><text x="14" y="34" font-size="22">⚙</text>
+          <text x="26" y="68" fill="#fff" font-size="10" font-family="sans-serif" text-anchor="middle">Paramètres</text>
+        </g>
+      </g>
+
+      <!-- Bottom Dock Bar -->
+      <g transform="translate(20, 560)">
+        <rect x="0" y="0" width="316" height="74" rx="26" fill="#ffffff" fill-opacity="0.15" stroke="#ffffff" stroke-opacity="0.2"/>
+        <g transform="translate(18, 11)"><rect width="52" height="52" rx="16" fill="#34a853"/><text x="14" y="34" font-size="22">📞</text></g>
+        <g transform="translate(93, 11)"><rect width="52" height="52" rx="16" fill="#4285f4"/><text x="14" y="34" font-size="22">💬</text></g>
+        <g transform="translate(168, 11)"><rect width="52" height="52" rx="16" fill="#fbbc04"/><text x="14" y="34" font-size="22">🌐</text></g>
+        <g transform="translate(243, 11)"><rect width="52" height="52" rx="16" fill="#ea4335"/><text x="14" y="34" font-size="22">📷</text></g>
+      </g>
+
+      <rect x="140" y="660" width="80" height="4" rx="2" fill="#ffffff" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- Descriptive Title on Left -->
+  <g transform="translate(60, 260)">
+    <rect x="0" y="0" width="340" height="200" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="24" y="45" fill="#3ddc84" font-family="sans-serif" font-size="20" font-weight="700">Google Android 14</text>
+    <text x="24" y="75" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="600">Système d'Exploitation Mobile</text>
+    <text x="24" y="105" fill="#b0bec5" font-family="sans-serif" font-size="13">• Noyau : Linux Kernel (AOSP)</text>
+    <text x="24" y="130" fill="#b0bec5" font-family="sans-serif" font-size="13">• Interface : Tactile Material You</text>
+    <text x="24" y="155" fill="#b0bec5" font-family="sans-serif" font-size="13">• Support : 4G/5G, Wi-Fi, Économie batterie</text>
+    <text x="24" y="180" fill="#3ddc84" font-family="sans-serif" font-size="12" font-weight="bold">Plus de 70% de part de marché mobile mondiale</text>
+  </g>
+
+  <!-- Technical Spec on Right -->
+  <g transform="translate(880, 260)">
+    <rect x="0" y="0" width="340" height="200" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="24" y="45" fill="#4285f4" font-family="sans-serif" font-size="18" font-weight="700">Caractéristiques Techniques</text>
+    <text x="24" y="80" fill="#e0e0e0" font-family="sans-serif" font-size="13">• Machine Virtuelle : Android Runtime (ART)</text>
+    <text x="24" y="110" fill="#e0e0e0" font-family="sans-serif" font-size="13">• Gestion d'énergie : Doze &amp; App Standby</text>
+    <text x="24" y="140" fill="#e0e0e0" font-family="sans-serif" font-size="13">• Sécurité : Sandbox applicatif SELinux</text>
+    <text x="24" y="170" fill="#e0e0e0" font-family="sans-serif" font-size="13">• Connectivité : GPS, Bluetooth BLE, NFC</text>
+  </g>
+</svg>

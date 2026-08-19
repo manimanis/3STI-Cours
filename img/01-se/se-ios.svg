@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="iosBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1c1e" />
+      <stop offset="50%" stop-color="#2c2c2e" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4158D0" />
+      <stop offset="46%" stop-color="#C850C0" />
+      <stop offset="100%" stop-color="#FFCC70" />
+    </linearGradient>
+    <filter id="iosShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#iosBg)"/>
+  <circle cx="280" cy="200" r="320" fill="#C850C0" opacity="0.1"/>
+  <circle cx="1000" cy="520" r="320" fill="#4158D0" opacity="0.1"/>
+
+  <!-- iPhone Mockup Center -->
+  <g transform="translate(460, 20)">
+    <rect x="0" y="0" width="360" height="680" rx="42" fill="#000000" stroke="#444" stroke-width="4" filter="url(#iosShadow)"/>
+    <g>
+      <rect x="3" y="3" width="354" height="674" rx="39" fill="url(#wallGrad)"/>
+
+      <!-- Status Bar -->
+      <text x="35" y="30" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="14" font-weight="700">9:41</text>
+      <!-- Dynamic Island -->
+      <rect x="125" y="14" width="110" height="28" rx="14" fill="#000000"/>
+      <circle cx="215" cy="28" r="5" fill="#111111" stroke="#222222"/>
+
+      <!-- Battery / Wi-Fi -->
+      <g transform="translate(275, 18)" fill="#ffffff">
+        <path d="M12 3l-12 12h12z" transform="scale(0.8)"/>
+        <rect x="25" y="2" width="22" height="11" rx="3" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+        <rect x="27" y="4" width="15" height="7" rx="1.5" fill="#ffffff"/>
+      </g>
+
+      <!-- Widgets Area -->
+      <g transform="translate(22, 65)">
+        <!-- Weather Widget -->
+        <rect x="0" y="0" width="150" height="150" rx="24" fill="#000000" fill-opacity="0.35" stroke="#ffffff" stroke-opacity="0.15"/>
+        <text x="18" y="36" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="700">Paris / Tunis</text>
+        <text x="18" y="80" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="600">26°</text>
+        <text x="18" y="110" fill="#ffffff" font-family="sans-serif" font-size="28">☀️</text>
+        <text x="18" y="134" fill="#e0e0e0" font-family="sans-serif" font-size="12">Ensoleillé • Max 31°</text>
+
+        <!-- Battery Widget -->
+        <g transform="translate(166, 0)">
+          <rect x="0" y="0" width="150" height="150" rx="24" fill="#000000" fill-opacity="0.35" stroke="#ffffff" stroke-opacity="0.15"/>
+          <circle cx="45" cy="50" r="28" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="6"/>
+          <circle cx="45" cy="50" r="28" fill="none" stroke="#34c759" stroke-width="6" stroke-dasharray="160" stroke-dashoffset="15"/>
+          <text x="45" y="55" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">92%</text>
+          <text x="45" y="95" fill="#ffffff" font-size="12" text-anchor="middle">iPhone</text>
+
+          <circle cx="108" cy="50" r="22" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="5"/>
+          <circle cx="108" cy="50" r="22" fill="none" stroke="#34c759" stroke-width="5" stroke-dasharray="120" stroke-dashoffset="10"/>
+          <text x="108" y="54" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">98%</text>
+          <text x="108" y="95" fill="#ffffff" font-size="11" text-anchor="middle">AirPods</text>
+        </g>
+      </g>
+
+      <!-- Apps Grid 4x3 -->
+      <g transform="translate(26, 240)">
+        <g transform="translate(0, 0)"><rect width="60" height="60" rx="16" fill="#34c759"/><text x="18" y="40" font-size="28">📞</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Téléphone</text></g>
+        <g transform="translate(80, 0)"><rect width="60" height="60" rx="16" fill="#007aff"/><text x="18" y="40" font-size="28">🧭</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Safari</text></g>
+        <g transform="translate(160, 0)"><rect width="60" height="60" rx="16" fill="#ff2d55"/><text x="18" y="40" font-size="28">♫</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Musique</text></g>
+        <g transform="translate(240, 0)"><rect width="60" height="60" rx="16" fill="#ff9500"/><text x="18" y="40" font-size="28">✉</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Mail</text></g>
+
+        <g transform="translate(0, 95)"><rect width="60" height="60" rx="16" fill="#ffffff"/><text x="18" y="40" font-size="28">📅</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Calendrier</text></g>
+        <g transform="translate(80, 95)"><rect width="60" height="60" rx="16" fill="#5856d6"/><text x="18" y="40" font-size="28">📷</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Photos</text></g>
+        <g transform="translate(160, 95)"><rect width="60" height="60" rx="16" fill="#00c7be"/><text x="18" y="40" font-size="28">🗺</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Plans</text></g>
+        <g transform="translate(240, 95)"><rect width="60" height="60" rx="16" fill="#8e8e93"/><text x="18" y="40" font-size="28">⚙</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Réglages</text></g>
+
+        <g transform="translate(0, 190)"><rect width="60" height="60" rx="16" fill="#30b0c7"/><text x="18" y="40" font-size="28">📱</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">FaceTime</text></g>
+        <g transform="translate(80, 190)"><rect width="60" height="60" rx="16" fill="#af52de"/><text x="18" y="40" font-size="28">🎙</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Podcasts</text></g>
+        <g transform="translate(160, 190)"><rect width="60" height="60" rx="16" fill="#ff3b30"/><text x="18" y="40" font-size="28">🛍</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">App Store</text></g>
+        <g transform="translate(240, 190)"><rect width="60" height="60" rx="16" fill="#636366"/><text x="18" y="40" font-size="28">📁</text><text x="30" y="76" fill="#fff" font-size="11" text-anchor="middle">Fichiers</text></g>
+      </g>
+
+      <!-- Bottom Dock Bar -->
+      <g transform="translate(20, 565)">
+        <rect x="0" y="0" width="316" height="82" rx="30" fill="#ffffff" fill-opacity="0.3" stroke="#ffffff" stroke-opacity="0.4"/>
+        <g transform="translate(18, 11)"><rect width="60" height="60" rx="16" fill="#34c759"/><text x="18" y="40" font-size="28">📞</text></g>
+        <g transform="translate(93, 11)"><rect width="60" height="60" rx="16" fill="#007aff"/><text x="18" y="40" font-size="28">🧭</text></g>
+        <g transform="translate(168, 11)"><rect width="60" height="60" rx="16" fill="#34c759"/><text x="18" y="40" font-size="28">💬</text></g>
+        <g transform="translate(243, 11)"><rect width="60" height="60" rx="16" fill="#ff2d55"/><text x="18" y="40" font-size="28">♫</text></g>
+      </g>
+
+      <rect x="110" y="662" width="140" height="5" rx="2.5" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <!-- Left Card -->
+  <g transform="translate(60, 260)">
+    <rect x="0" y="0" width="340" height="200" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="24" y="45" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="700">Apple iOS / iPadOS</text>
+    <text x="24" y="75" fill="#af52de" font-family="sans-serif" font-size="14" font-weight="600">SE Mobile Propriétaire (Fermé)</text>
+    <text x="24" y="105" fill="#b0bec5" font-family="sans-serif" font-size="13">• Noyau : Darwin / XNU (Mach + BSD)</text>
+    <text x="24" y="130" fill="#b0bec5" font-family="sans-serif" font-size="13">• Conçu pour iPhone et iPad (Apple Silicon)</text>
+    <text x="24" y="155" fill="#b0bec5" font-family="sans-serif" font-size="13">• Écosystème fermé ultra-optimisé</text>
+    <text x="24" y="180" fill="#34c759" font-family="sans-serif" font-size="12" font-weight="bold">Sécurité renforcée par Secure Enclave</text>
+  </g>
+
+  <!-- Right Card -->
+  <g transform="translate(880, 260)">
+    <rect x="0" y="0" width="340" height="200" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="24" y="45" fill="#007aff" font-family="sans-serif" font-size="18" font-weight="700">Spécificités Techniques</text>
+    <text x="24" y="80" fill="#e0e0e0" font-family="sans-serif" font-size="13">• Langages natifs : Swift &amp; Objective-C</text>
+    <text x="24" y="110" fill="#e0e0e0" font-family="sans-serif" font-size="13">• Moteur graphique : Metal API (GPU)</text>
+    <text x="24" y="140" fill="#e0e0e0" font-family="sans-serif" font-size="13">• Sandbox et signature obligatoire des apps</text>
+    <text x="24" y="170" fill="#e0e0e0" font-family="sans-serif" font-size="13">• Chiffrement matériel AES-256 natif</text>
+  </g>
+</svg>

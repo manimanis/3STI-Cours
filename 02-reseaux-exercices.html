@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Exercices & Ateliers Réseaux | Réseaux 3STI</title>
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/network-tool.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> 01. SE & IoT</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 02. Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 03. Web HTML/CSS/JS</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 04. BDR & SQL</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+          
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper" id="reseaux-app">
+    <div class="container">
+      
+      <!-- Fil d'Ariane & En-tête -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item"><a href="02-reseaux.html" class="text-decoration-none">02. Réseaux</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Exercices & Ateliers</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <span class="badge-domain badge-reseaux mb-2">
+            <i class="bi bi-pencil-square"></i> Évaluation & Pratique
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">02. Exercices Théoriques & Ateliers Réseaux</h1>
+          <p class="text-muted mb-0">QCM complet de 20 questions, calculs d'adressage IP, diagnostics d'incidents et ateliers pratiques Packet Tracer / CLI.</p>
+        </div>
+
+        <!-- Boutons de Bascule Cours / Exercices -->
+        <div class="btn-group p-1 bg-body-tertiary rounded-pill border">
+          <a href="02-reseaux.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
+            <i class="bi bi-journal-text me-1"></i> Cours Détaillé
+          </a>
+          <a href="02-reseaux-exercices.html" class="btn btn-sm btn-info text-dark rounded-pill px-3 fw-bold">
+            <i class="bi bi-pencil-square me-1"></i> Exercices & Ateliers
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout 2 Colonnes -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire des Exercices
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli automatiquement -->
+            </nav>
+            
+            <hr class="my-3">
+            <div class="p-3 bg-body-tertiary rounded-3 text-center">
+              <div class="small fw-bold text-muted mb-2">Besoin d'un rappel ?</div>
+              <a href="02-reseaux.html" class="btn btn-sm btn-outline-primary w-100 fw-bold">
+                <i class="bi bi-journal-text me-1"></i> Relire le Cours Réseaux
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu des Exercices -->
+        <div class="col-lg-9 course-content">
+          
+          <!-- PARTIE 2 : EXERCICES THÉORIQUES -->
+          <div class="p-3 mb-4 bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-3 fw-bold fs-5" id="exercices-reseaux">
+            <i class="bi bi-pencil-square me-2"></i> PARTIE 2 : EXERCICES THÉORIQUES & ÉVALUATION
+          </div>
+
+          <!-- QCM 20 Questions -->
+          <article class="course-section" id="ex1-qcm20-reseau">
+            <h2><i class="bi bi-patch-question-fill text-warning"></i> Exercice 1 : QCM d'Évaluation Réseaux (20 Questions)</h2>
+            <p class="text-muted">Testez vos connaissances sur l'ensemble des concepts de réseaux informatiques.</p>
+
+            <div class="accordion" id="accordionQCMR">
+              <div class="accordion-item" v-for="(q, qIndex) in questions" :key="qIndex">
+                <h3 class="accordion-header" :id="'headingQR' + qIndex">
+                  <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" :data-bs-target="'#collapseQR' + qIndex">
+                    <span class="badge bg-info text-dark me-2">Q{{ qIndex + 1 }}</span> {{ q.question }}
+                  </button>
+                </h3>
+                <div :id="'collapseQR' + qIndex" class="accordion-collapse collapse" data-bs-parent="#accordionQCMR">
+                  <div class="accordion-body">
+                    <div class="d-flex flex-column gap-2 mb-3">
+                      <div 
+                        v-for="(opt, oIndex) in q.options" 
+                        :key="oIndex" 
+                        class="qcm-option"
+                        :class="{
+                          'selected': q.selected === oIndex && !q.validated,
+                          'correct': q.validated && opt.correct,
+                          'incorrect': q.validated && q.selected === oIndex && !opt.correct
+                        }"
+                        @click="selectOption(qIndex, oIndex)"
+                      >
+                        <i class="bi" :class="q.selected === oIndex ? 'bi-check-circle-fill text-info' : 'bi-circle text-muted'"></i>
+                        <span class="ms-2">{{ opt.text }}</span>
+                      </div>
+                    </div>
+                    <div v-if="q.validated" class="alert alert-info py-2 small mb-0">
+                      <strong>Explication :</strong> {{ q.explanation }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <button class="btn btn-info text-dark fw-bold" @click="validateQuiz">
+                <i class="bi bi-check2-all"></i> Valider mes réponses
+              </button>
+              <div v-if="isQuizValidated" class="fw-bold fs-5 text-info">
+                Score : {{ score }} / {{ questions.length }}
+              </div>
+            </div>
+          </article>
+
+          <!-- Exercice 2 & 3 : Calculs IP -->
+          <article class="course-section" id="ex2-calculs-ip">
+            <h2><i class="bi bi-calculator text-primary"></i> Exercice 2 & 3 : Associations & Calculs d'Adressage IP</h2>
+            
+            <h4 class="fw-bold">Exercice 3 : Interprétation et Calculs Réseau</h4>
+            <div class="callout callout-info">
+              <strong>Configuration donnée :</strong> IP = <code>192.168.20.45</code>, Masque = <code>255.255.255.0</code> (/24), Passerelle = <code>192.168.20.1</code>, DNS = <code>192.168.20.1</code>.
+              <ol class="mt-2 mb-0">
+                <li><strong>Adresse du réseau :</strong> <code>192.168.20.0</code></li>
+                <li><strong>Adresse de diffusion (Broadcast) :</strong> <code>192.168.20.255</code></li>
+                <li><strong>Capacité maximale d'hôtes :</strong> <strong>256 - 2 = 254 machines</strong> (de <code>192.168.20.1</code> à <code>192.168.20.254</code>).</li>
+                <li><strong>Communication avec <code>192.168.30.12</code> :</strong> Non directe (parties réseaux différentes <code>192.168.20.0</code> vs <code>192.168.30.0</code>, nécessite un routeur).</li>
+                <li><strong>Attribution de <code>192.168.20.255</code> à une imprimante :</strong> Impossible car réservée au broadcast.</li>
+              </ol>
+            </div>
+
+            <h4 class="fw-bold mt-4">Exercice 5 : Analyse de Scénario & Diagnostic Réseau</h4>
+            <div class="callout callout-warning">
+              <strong>Résultats des tests ping :</strong>
+              <ul>
+                <li><code>ping 127.0.0.1</code> &rarr; <strong>Succès (0% perte)</strong> : La pile TCP/IP locale fonctionne parfaitement.</li>
+                <li><code>ping 192.168.1.1</code> &rarr; <strong>Succès</strong> : La passerelle (routeur local) est bien joignable.</li>
+                <li><code>ping 196.203.241.10</code> &rarr; <strong>Succès</strong> : La liaison Internet fonctionne avec les adresses IP numériques.</li>
+                <li><code>ping www.lycee.tn</code> &rarr; <strong>Échec (hôte introuvable)</strong> : Le service <strong>DNS</strong> est défaillant ou injoignable.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PARTIE 3 : ATELIERS PRATIQUES -->
+          <div class="p-3 mb-4 bg-success-subtle text-success border border-success-subtle rounded-3 fw-bold fs-5" id="ateliers-reseaux">
+            <i class="bi bi-tools me-2"></i> PARTIE 3 : ATELIERS PRATIQUES (SERVICES ET OUTILS RÉSEAU)
+          </div>
+
+          <article class="course-section" id="ateliers-reseau-liste">
+            <h2><i class="bi bi-terminal-split text-success"></i> 5 Ateliers Pratiques de Réseaux Informatiques</h2>
+            
+            <h4 class="fw-bold text-success">Atelier 1 : Configuration IP Manuelle en LAN</h4>
+            <p class="small text-muted">Configuration du Poste A (<code>192.168.10.10 / 255.255.255.0</code>) et Poste B (<code>192.168.10.20</code>) puis test par <code>ping 192.168.10.20</code>.</p>
+
+            <h4 class="fw-bold text-success mt-4">Atelier 2 : Commandes CLI de Diagnostic Réseau</h4>
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Commande Windows</th><th>Commande Linux</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>ipconfig /all</code></td><td><code>ip a</code></td><td>Affiche l'adresse IP, masque, passerelle et adresse MAC.</td></tr>
+                  <tr><td><code>ping &lt;cible&gt;</code></td><td><code>ping -c 4 &lt;cible&gt;</code></td><td>Mesure le temps de réponse et teste la joignabilité.</td></tr>
+                  <tr><td><code>tracert &lt;cible&gt;</code></td><td><code>traceroute &lt;cible&gt;</code></td><td>Affiche la liste des routeurs intermédiaires franchis (hops).</td></tr>
+                  <tr><td><code>nslookup &lt;domaine&gt;</code></td><td><code>dig &lt;domaine&gt;</code></td><td>Interroge le serveur DNS pour obtenir l'IP d'un nom de domaine.</td></tr>
+                  <tr><td><code>netstat -an</code></td><td><code>ss -tuln</code></td><td>Affiche les connexions actives et les ports ouverts.</td></tr>
+                  <tr><td><code>getmac</code></td><td><code>cat /sys/class/net/*/address</code></td><td>Affiche l'adresse MAC de la carte réseau.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="fw-bold text-success mt-4">Atelier 4 : Déploiement d'un Serveur Web Local Léger (Python)</h4>
+            <pre><code class="language-bash"># Dans le dossier contenant index.html :
+python -m http.server 8080
+# Accès depuis le client web : http://192.168.1.55:8080</code></pre>
+          </article>
+
+          <!-- Pagination -->
+          <div class="course-pagination">
+            <a href="02-reseaux.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Revenir au Cours Réseaux</a>
+            <a href="03-web.html" class="pagination-btn">Chapitre Suivant : 03. Développement Web <i class="bi bi-arrow-right"></i></a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content search-modal-content">
+        <div class="search-input-group">
+          <i class="bi bi-search text-muted fs-4"></i>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher une notion...">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton Retour en Haut -->
+  <button id="btn-back-to-top" class="btn-back-to-top" title="Retour en haut"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <p class="small text-muted mb-0">3STI &bull; Réseaux Informatiques (Exercices) &bull; Programme Officiel 2024-2025</p>
+    </div>
+  </footer>
+
+  <!-- Scripts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  
+  <!-- Scripts JS Dédiés -->
+  <script src="js/common.js"></script>
+  <script src="js/reseaux.js"></script>
+</body>
+</html>

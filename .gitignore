@@ -1,0 +1,46 @@
+# ==============================================================================
+# .gitignore - Projet 3STI Cours & Exercices Interactifs
+# ==============================================================================
+
+# Fichiers Système et OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# Éditeurs de Code et IDEs
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Fichiers Temporaires et Logs
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Node / Dépendances (si ajout ultérieur)
+node_modules/
+dist/
+.cache/
+
+# Serveurs locaux (Apache / XAMPP)
+error_log
+access_log
+.htaccess.bak
