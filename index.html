@@ -34,23 +34,28 @@
             </a>
           </li>
           <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="01-iot.html">
+              <i class="bi bi-wifi"></i> 01. IoT &amp; Embarqué
+            </a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link nav-link-custom" href="01-se.html">
-              <i class="bi bi-motherboard"></i> 01. SE & IoT
+              <i class="bi bi-motherboard"></i> 02. Systèmes d'Exploitation
             </a>
           </li>
           <li class="nav-item">
             <a class="nav-link nav-link-custom" href="02-reseaux.html">
-              <i class="bi bi-diagram-3"></i> 02. Réseaux
+              <i class="bi bi-diagram-3"></i> 03. Réseaux
             </a>
           </li>
           <li class="nav-item">
             <a class="nav-link nav-link-custom" href="03-web.html">
-              <i class="bi bi-code-slash"></i> 03. Web HTML/CSS/JS
+              <i class="bi bi-code-slash"></i> 04. Web HTML/CSS/JS
             </a>
           </li>
           <li class="nav-item">
             <a class="nav-link nav-link-custom" href="04-bd.html">
-              <i class="bi bi-database"></i> 04. BDR & SQL
+              <i class="bi bi-database"></i> 05. BDR &amp; SQL
             </a>
           </li>
           <li class="nav-item">
@@ -84,14 +89,17 @@
           <i class="bi bi-mortarboard-fill me-1"></i> Section 3ème Sciences de l'Informatique (3STI)
         </span>
         <h1 class="display-5 fw-extrabold text-heading mb-3">
-          Systèmes & Technologies de l'Informatique
+          Systèmes &amp; Technologies de l'Informatique
         </h1>
         <p class="lead text-muted mx-auto mb-4" style="max-width: 750px;">
           Plateforme d'apprentissage interactive conforme au programme officiel 2024-2025. Explorez les cours structurés, exécutez du code en temps réel et testez vos connaissances.
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="01-iot.html" class="btn btn-success btn-lg px-4 shadow-sm fw-semibold">
+            <i class="bi bi-wifi me-2"></i> 01. IoT &amp; Embarqué
+          </a>
           <a href="01-se.html" class="btn btn-primary btn-lg px-4 shadow-sm fw-semibold">
-            <i class="bi bi-play-circle-fill me-2"></i> Commencer le Cours
+            <i class="bi bi-motherboard me-2"></i> 02. Systèmes d'Exploitation
           </a>
           <a href="programme.html" class="btn btn-outline-secondary btn-lg px-4 fw-semibold">
             <i class="bi bi-book me-2"></i> Voir le Programme
@@ -99,30 +107,57 @@
         </div>
       </section>
 
-      <!-- Grille des 4 Grands Modules de Cours -->
+      <!-- Grille des Grands Modules de Cours -->
       <div class="row g-4 mb-5">
         
-        <!-- Module 1: SE & IoT -->
+        <!-- Module 1: IoT -->
         <div class="col-md-6 col-lg-6">
           <div class="card card-custom h-100 d-flex flex-column">
             <div class="card-thumb-wrapper">
-              <img src="img/01-se/01-se.jpg" alt="Systèmes d'Exploitation et Objets Connectés ESP32" class="card-thumb-img">
-              <span class="badge-domain badge-se card-thumb-badge">
-                <i class="bi bi-motherboard"></i> Domaine 1.A & 1.B
+              <img src="img/01-se/iot-architecture-chain.svg" alt="Objets Connectés et Microcontrôleur ESP32" class="card-thumb-img p-2 bg-dark">
+              <span class="badge-domain badge-se card-thumb-badge bg-success">
+                <i class="bi bi-wifi"></i> Domaine 1.A
               </span>
-              <span class="card-thumb-duration"><i class="bi bi-clock me-1"></i> ~4 semaines</span>
+              <span class="card-thumb-duration"><i class="bi bi-clock me-1"></i> ~3 semaines</span>
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
-              <h3 class="h4 mb-2">01. Systèmes d'Exploitation & IoT</h3>
+              <h3 class="h4 mb-2">01. Objets Connectés (IoT) &amp; ESP32</h3>
               <p class="text-muted mb-4">
-                Architecture d'un SE, rôles, virtualisation VMware, sécurité/malwares, objets connectés (ESP32, MicroPython, C++ Arduino), capteurs et actionneurs.
+                Architecture IoT, microcontrôleur SoC ESP32-WROOM-32 (240MHz), broches GPIO/ADC/PWM, capteurs (DHT11, LDR, HC-SR04), actionneurs (Servomoteur SG90, LED, Buzzer), programmation MicroPython/C++ et serveur Web embarqué.
               </p>
               <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <a href="01-se.html" class="btn btn-sm btn-outline-success fw-bold">
-                  <i class="bi bi-journal-text me-1"></i> Cours
+                <a href="01-iot.html" class="btn btn-sm btn-outline-success fw-bold">
+                  <i class="bi bi-journal-text me-1"></i> Cours IoT
                 </a>
-                <a href="01-se-exercices.html" class="btn btn-sm btn-success fw-bold">
-                  <i class="bi bi-pencil-square me-1"></i> Exercices & Ateliers
+                <a href="01-iot-exercices.html" class="btn btn-sm btn-success fw-bold">
+                  <i class="bi bi-pencil-square me-1"></i> Exercices &amp; TP IoT
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 2: SE -->
+        <div class="col-md-6 col-lg-6">
+          <div class="card card-custom h-100 d-flex flex-column">
+            <div class="card-thumb-wrapper">
+              <img src="img/01-se/01-se.jpg" alt="Systèmes d'Exploitation Windows Linux macOS" class="card-thumb-img">
+              <span class="badge-domain badge-se card-thumb-badge">
+                <i class="bi bi-motherboard"></i> Domaine 1.B
+              </span>
+              <span class="card-thumb-duration"><i class="bi bi-clock me-1"></i> ~3 semaines</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <h3 class="h4 mb-2">02. Systèmes d'Exploitation (SE)</h3>
+              <p class="text-muted mb-4">
+                Rôles et architecture en couches, typologie des SE (Windows, Linux, macOS, RTOS), gestion des processus et de la mémoire virtuelle, séquence de démarrage (Boot/UEFI), virtualisation et sécurité.
+              </p>
+              <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <a href="01-se.html" class="btn btn-sm btn-outline-primary fw-bold">
+                  <i class="bi bi-journal-text me-1"></i> Cours SE
+                </a>
+                <a href="01-se-exercices.html" class="btn btn-sm btn-primary fw-bold">
+                  <i class="bi bi-pencil-square me-1"></i> Exercices &amp; TP SE
                 </a>
               </div>
             </div>

@@ -17,10 +17,11 @@ Le projet couvre l'intégralité du programme officiel d'Informatique avec une s
 
 | Module | Fichier Cours | Fichier Exercices & TP | Outil / Simulateur Interactif |
 | :--- | :--- | :--- | :--- |
-| **01. Systèmes d'Exploitation & IoT** | [`01-se.html`](01-se.html) | [`01-se-exercices.html`](01-se-exercices.html) | Simulateur IoT MicroPython / C++ (ESP32) |
-| **02. Réseaux Informatiques & IP** | [`02-reseaux.html`](02-reseaux.html) | [`02-reseaux-exercices.html`](02-reseaux-exercices.html) | Calculateur de Sous-Réseaux IPv4 / CIDR |
-| **03. Développement Web** | [`03-web.html`](03-web.html) | [`03-web-exercices.html`](03-web-exercices.html) | Live Web Playground (HTML/CSS/JS) |
-| **04. Bases de Données & SQL** | [`04-bd.html`](04-bd.html) | [`04-bd-exercices.html`](04-bd-exercices.html) | Console SQL Interactive intégrée (AlaSQL) |
+| **01. Objets Connectés (IoT) & ESP32** | [`01-iot.html`](01-iot.html) | [`01-iot-exercices.html`](01-iot-exercices.html) | Simulateur ESP32 (6 Scénarios MicroPython / C++) |
+| **02. Systèmes d'Exploitation (SE)** | [`01-se.html`](01-se.html) | [`01-se-exercices.html`](01-se-exercices.html) | Simulateur de Processus & Terminal CLI Linux |
+| **03. Réseaux Informatiques & IP** | [`02-reseaux.html`](02-reseaux.html) | [`02-reseaux-exercices.html`](02-reseaux-exercices.html) | Calculateur de Sous-Réseaux IPv4 / CIDR |
+| **04. Développement Web** | [`03-web.html`](03-web.html) | [`03-web-exercices.html`](03-web-exercices.html) | Live Web Playground (HTML/CSS/JS) |
+| **05. Bases de Données & SQL** | [`04-bd.html`](04-bd.html) | [`04-bd-exercices.html`](04-bd-exercices.html) | Console SQL Interactive intégrée (AlaSQL) |
 
 ---
 
@@ -28,8 +29,11 @@ Le projet couvre l'intégralité du programme officiel d'Informatique avec une s
 
 - 🌓 **Thème Sombre / Clair Dynamique** : Basculement instantané avec persistance des préférences utilisateur via `localStorage`.
 - 🔍 **Moteur de Recherche Global en Temps Réel** : Accessible depuis toutes les pages ou via le raccourci universel <kbd>Ctrl</kbd> + <kbd>K</kbd>.
+- 🤖 **Simulateur Interactif ESP32 Multi-Scénarios** : Visualiseur bilingue MicroPython & C++ Arduino couvrant le GPIO tout-ou-rien, le bus numérique DHT11, l'ADC 12-bit & PWM pour LDR, le télémètre ultrasons HC-SR04, le servomoteur angulaire SG90 et le serveur Web Dashboard IoT embarqué.
 - 🖼️ **Captures & Maquettes Interactives de SE** : Fenêtre modale haute définition pour explorer visuellement les systèmes d'exploitation majeurs (*Windows 11, Ubuntu Linux, macOS, Android 14, iOS 17, watchOS, QNX RTOS, FreeRTOS*).
-- 🎨 **Illustrations 3D Isométriques Haute Définition** : Schémas didactiques conçus sur mesure :
+- 🎨 **Illustrations Didactiques & Schémas Vectoriels SVG** : Schémas didactiques conçus sur mesure :
+  - *Architecture & Chaîne de Traitement IoT (Capteurs &rarr; ESP32 &rarr; Actionneurs &rarr; Dashboard Web)*
+  - *Brochage Officiel (Pinout) ESP32-WROOM-32 (30 Broches : ADC, PWM, I2C, SPI)*
   - *Architecture en couches d'un SE*
   - *Fonctions & Services du Noyau*
   - *Mémoire Virtuelle & Mécanisme de Swapping MMU/SSD*
@@ -41,9 +45,9 @@ Le projet couvre l'intégralité du programme officiel d'Informatique avec une s
   - *Schéma Relationnel & Clés Étrangères*
 - 📑 **Sommaire Flottant Actif (ScrollSpy)** : Navigation rapide et fluide entre les chapitres avec indicateur de lecture actif.
 - ✏️ **Espaces Exercices & Ateliers Dédiés** :
-  - QCMs auto-évaluatifs avec feedbacks instantanés.
+  - QCMs auto-évaluatifs avec feedbacks instantanés et score en temps réel.
   - Exercices d'application progressifs avec solutions détaillées masquées sous accordéons.
-  - Ateliers guidés pas-à-pas avec commandes réelles (*Linux Bash, Windows PowerShell, Packet Tracer, SQL*).
+  - 7 Ateliers guidés pas-à-pas avec code et commandes réelles (*MicroPython Thonny, C++ Arduino, Linux Bash, Windows PowerShell*).
 
 ---
 

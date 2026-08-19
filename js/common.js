@@ -158,9 +158,15 @@ function initBackToTop() {
 
 // 5. Index & Recherche Globale
 const COURSE_SEARCH_INDEX = [
-  // SE & IoT
-  { title: "Cours : Systèmes d'exploitation & IoT", url: "01-se.html#ch1-definition", category: "SE & IoT", keywords: "systeme exploitation architecture noyau kernel shell bios virtualisation vmware malwares securite esp32 micropython" },
-  { title: "Exercices & Ateliers : SE & IoT (20 QCM, CLI)", url: "01-se-exercices.html#ex1-qcm20", category: "SE & IoT", keywords: "exercices se qcm 20 questions vmware virtualbox tasklist kill chmod 600 ufw firewall diagnostic" },
+  // IoT
+  { title: "Cours : Objets Connectés (IoT) & Microcontrôleur ESP32", url: "01-iot.html#iot-concepts-fondamentaux", category: "IoT & Embarqué", keywords: "iot objets connectes esp32 wroom soc microcontroleur mcu capteurs actionneurs dht11 ldr hcsr04 ultrasons servomoteur sg90 micropython thonny arduino ide gpio adc 12bit pwm duty cycle wifi station sta access point ap dashboard web serveur http" },
+  { title: "Outil : Simulateur Interactif ESP32 (6 Scénarios MicroPython & C++)", url: "01-iot.html#iot-simulateur-interactif", category: "IoT & Embarqué", keywords: "simulateur esp32 code micropython arduino cpp blink dht11 ldr pwm hcsr04 radar servo sg90 web server dashboard live visualiseur" },
+  { title: "Exercices & TP : Objets Connectés & ESP32 (10 QCM, Calculs, 3 TP)", url: "01-iot-exercices.html#qcm-interactif-iot", category: "IoT & Embarqué", keywords: "exercices iot qcm 10 questions esp32 dht11 ldr hcsr04 calcul distance adc conversion 12bit station meteo web radar obstacle servo barriere" },
+
+  // Systèmes d'Exploitation (SE)
+  { title: "Cours : Systèmes d'Exploitation (SE) & Virtualisation", url: "01-se.html#se-concepts-role", category: "Systèmes d'Exploitation", keywords: "systeme exploitation architecture noyau kernel shell bios uefi virtualisation vmware virtualbox malwares virus ransomware spyware firewall securite process mmu pagination swap" },
+  { title: "Outil : Simulateur de Processus & Terminal CLI", url: "01-se.html#se-terminal-interactif", category: "Systèmes d'Exploitation", keywords: "terminal cli simulateur processus ps top free kill uname linux bash ubuntu se" },
+  { title: "Exercices & TP : Systèmes d'Exploitation (10 QCM, Cas, 4 Ateliers)", url: "01-se-exercices.html#qcm-interactif-se", category: "Systèmes d'Exploitation", keywords: "exercices se qcm 10 questions virtualbox vm snapshot ransomware ufw chmod permissions linux cron" },
   
   // Réseaux
   { title: "Cours : Réseaux Informatiques & Adressage IPv4", url: "02-reseaux.html#ch1-notions-reseau", category: "Réseaux", keywords: "reseau pan lan man wan client serveur p2p ipv4 masque sous reseau passerelle dns mac rfc1918 switch routeur" },

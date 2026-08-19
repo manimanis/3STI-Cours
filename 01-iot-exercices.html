@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercices &amp; TP &bull; Objets Connectés &amp; Systèmes Programmables (IoT) | 3STI</title>
+  <meta name="description" content="Exercices interactifs, QCM corrigés, calculs de distance ultrasons, conversions ADC 12-bit et travaux pratiques IoT ESP32 pour les élèves de 3STI.">
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun -->
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-iot.html"><i class="bi bi-wifi"></i> 01. IoT &amp; Embarqué</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> 02. Systèmes d'Exploitation</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 03. Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 04. Web HTML/CSS/JS</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 05. BDR &amp; SQL</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+          
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper" id="iot-app">
+    <div class="container">
+      
+      <!-- En-tête & Fil d'Ariane -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item"><a href="01-iot.html" class="text-decoration-none">01. IoT &amp; Embarqué</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Exercices &amp; Travaux Pratiques</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-bold mb-2">
+            <i class="bi bi-pencil-square me-1"></i> Évaluation Interactive &bull; 3STI
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">Exercices &amp; Travaux Pratiques : Objets Connectés (IoT)</h1>
+          <p class="text-muted mb-0">QCM interactif (10 questions), études de cas, calculs de capteurs et ateliers pratiques ESP32.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="01-iot.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
+            <i class="bi bi-arrow-left me-1"></i> Revenir au Cours
+          </a>
+          <a href="01-iot-exercices.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">
+            <i class="bi bi-check2-circle me-1"></i> Page d'Exercices
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout 2 Colonnes -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral (TOC) -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-task me-1"></i> Sommaire des exercices
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli par common.js -->
+            </nav>
+            <div class="mt-4 p-3 bg-body-tertiary rounded-3 border">
+              <h6 class="fw-bold small mb-2"><i class="bi bi-trophy-fill text-warning me-1"></i> Score QCM IoT</h6>
+              <div class="d-flex align-items-baseline gap-1">
+                <span class="display-6 fw-bold text-success">{{ score }}</span>
+                <span class="text-muted">/ {{ questions.length }}</span>
+              </div>
+              <div class="progress mt-2" style="height: 6px;">
+                <div class="progress-bar bg-success" role="progressbar" :style="{ width: (score / questions.length * 100) + '%' }"></div>
+              </div>
+              <button class="btn btn-sm btn-outline-danger w-100 mt-3 fw-bold" @click="resetQcm" v-if="submitted">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer le test
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu des Exercices -->
+        <div class="col-lg-9 course-content">
+
+          <!-- SECTION 1 : QCM INTERACTIF (10 Questions IoT) -->
+          <article class="course-section" id="qcm-interactif-iot">
+            <h2><i class="bi bi-patch-question-fill text-primary"></i> 1. QCM Interactif : Objets Connectés &amp; ESP32 (10 Questions)</h2>
+            <p class="text-muted">Testez vos connaissances sur l'architecture IoT, le microcontrôleur ESP32, les broches GPIO, ADC, PWM et la programmation :</p>
+
+            <div class="qcm-container my-4">
+              <div v-for="(q, idx) in questions" :key="idx" class="card card-custom mb-3" :class="{ 'border-success': submitted &amp;&amp; userAnswers[idx] === q.correct, 'border-danger': submitted &amp;&amp; userAnswers[idx] !== null &amp;&amp; userAnswers[idx] !== q.correct }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary-subtle text-primary fw-bold">Question {{ idx + 1 }} / {{ questions.length }}</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between"
+                            :class="getOptionClass(idx, optIdx)"
+                            :disabled="submitted"
+                            @click="selectAnswer(idx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="submitted &amp;&amp; optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="submitted &amp;&amp; userAnswers[idx] === optIdx &amp;&amp; optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback après validation -->
+                  <div v-if="submitted" class="p-3 rounded-3 small" :class="userAnswers[idx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="userAnswers[idx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bouton de validation globale -->
+              <div class="text-center mt-4">
+                <button v-if="!submitted" class="btn btn-primary btn-lg px-5 shadow-sm fw-bold" @click="submitQcm">
+                  <i class="bi bi-send-check me-2"></i> Valider mes réponses
+                </button>
+                <button v-else class="btn btn-outline-secondary btn-lg px-5 fw-bold" @click="resetQcm">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'évaluation
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 2 : ÉTUDES DE CAS & CALCULS SCIENTIFIQUES -->
+          <article class="course-section" id="etudes-de-cas-iot">
+            <h2><i class="bi bi-calculator text-success"></i> 2. Exercices d'Application &amp; Calculs Numériques</h2>
+            
+            <!-- Exercice 1 : HC-SR04 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-body-tertiary fw-bold">
+                <i class="bi bi-broadcast text-info me-1"></i> Exercice 2.1 : Calcul de Distance par Télémètre à Ultrasons HC-SR04
+              </div>
+              <div class="card-body">
+                <p>
+                  Un télémètre HC-SR04 connecté aux broches <code>TRIG (GPIO 5)</code> et <code>ECHO (GPIO 18)</code> de l'ESP32 émet une impulsion de 10 &mu;s. La broche ECHO renvoie une impulsion haute d'une durée mesurée &Delta;t = <strong>1166 &mu;s</strong>.
+                </p>
+                <ol>
+                  <li>Rappeler la vitesse de propagation du son dans l'air ambiant à 20&deg;C (en cm/&mu;s et en m/s).</li>
+                  <li>Calculer la distance physique $d$ séparant le capteur de l'obstacle.</li>
+                  <li>Pourquoi divise-t-on le temps mesuré par 2 dans l'équation de calcul ?</li>
+                </ol>
+                <details class="p-3 bg-body-tertiary rounded-3 mt-3">
+                  <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir la solution détaillée</summary>
+                  <div class="mt-2 small">
+                    <p><strong>1. Vitesse du son :</strong> $v = 343\text{ m/s} = 0.0343\text{ cm/}\mu\text{s}$.</p>
+                    <p><strong>2. Calcul de la distance :</strong></p>
+                    <p class="font-monospace">d = (\Delta t \times v) / 2 = (1166 \times 0.0343) / 2 = 39.9942 / 2 \approx 20.0 \text{ cm}.</p>
+                    <p><strong>3. Division par 2 :</strong> L'onde sonore effectue un trajet <em>aller-retour</em> (capteur &rarr; obstacle &rarr; capteur). La distance simple est donc la moitié du trajet total.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- Exercice 2 : ADC 12-bit LDR -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-body-tertiary fw-bold">
+                <i class="bi bi-sun text-warning me-1"></i> Exercice 2.2 : Conversion Analogique-Numérique (ADC 12-bit) et Capteur LDR
+              </div>
+              <div class="card-body">
+                <p>
+                  Une photorésistance LDR est connectée sur l'entrée analogique <code>GPIO 34</code> de l'ESP32. La fonction <code>analogRead(34)</code> retourne une valeur brute de <strong>2048</strong>.
+                </p>
+                <ol>
+                  <li>Quelle est la résolution numérique du convertisseur ADC de l'ESP32 et le nombre de valeurs distinctes possibles ?</li>
+                  <li>Calculer la tension électrique $V_{in}$ correspondante présente sur la broche GPIO 34 (avec une tension de référence de 3.3V).</li>
+                  <li>Si la valeur lue passe à <strong>3800</strong>, la pièce est-elle devenue plus obscure ou plus éclairée (pour un montage LDR en pied de diviseur) ?</li>
+                </ol>
+                <details class="p-3 bg-body-tertiary rounded-3 mt-3">
+                  <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir la solution détaillée</summary>
+                  <div class="mt-2 small">
+                    <p><strong>1. Résolution :</strong> L'ADC de l'ESP32 est de 12 bits, soit $2^{12} = 4096$ niveaux discrets (valeurs de 0 à 4095).</p>
+                    <p><strong>2. Tension correspondante :</strong></p>
+                    <p class="font-monospace">V_{in} = (Valeur / 4095) \times 3.3V = (2048 / 4095) \times 3.3V \approx 1.65\text{ V} \text{ (soit exactement la moitié de 3.3V)}.</p>
+                    <p><strong>3. Interprétation :</strong> Une augmentation de la tension mesurée correspond à une plus grande intensité lumineuse sur la photorésistance.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 3 : ATELIERS PRATIQUES (TP) -->
+          <article class="course-section" id="ateliers-pratiques-iot">
+            <h2><i class="bi bi-tools text-warning"></i> 3. Travaux Pratiques &amp; Ateliers de Laboratoire</h2>
+            
+            <div class="row g-3 my-2">
+              
+              <!-- TP 1 -->
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="badge bg-primary mb-2">TP 1</span>
+                    <h5 class="fw-bold">Station Météo Web Wi-Fi</h5>
+                    <p class="small text-muted">
+                      Programmer l'ESP32 en serveur Web HTTP autonome (STA), lire en continu un capteur DHT11 et afficher une page HTML dynamique avec rafraîchissement automatique.
+                    </p>
+                  </div>
+                  <span class="badge bg-success-subtle text-success w-100 py-2">MicroPython / Arduino C++</span>
+                </div>
+              </div>
+
+              <!-- TP 2 -->
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="badge bg-success mb-2">TP 2</span>
+                    <h5 class="fw-bold">Radar de Recul Ultrasons</h5>
+                    <p class="small text-muted">
+                      Mesurer la distance d'un obstacle avec le HC-SR04 et moduler la fréquence des bips du Buzzer et le clignotement d'une LED rouge en fonction de la proximité.
+                    </p>
+                  </div>
+                  <span class="badge bg-primary-subtle text-primary w-100 py-2">GPIO &amp; Timers</span>
+                </div>
+              </div>
+
+              <!-- TP 3 -->
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="badge bg-warning text-dark mb-2">TP 3</span>
+                    <h5 class="fw-bold">Barrière Automatique SG90</h5>
+                    <p class="small text-muted">
+                      Générer un signal PWM à 50 Hz sur GPIO 13 pour piloter l'ouverture d'une barrière (0&deg; à 90&deg;) dès qu'un obstacle est détecté par le capteur de présence.
+                    </p>
+                  </div>
+                  <span class="badge bg-warning-subtle text-warning-emphasis w-100 py-2">PWM 50Hz</span>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- Pagination -->
+          <div class="course-pagination mt-5 pt-4 border-top">
+            <a href="01-iot.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Revenir au Cours IoT</a>
+            <a href="01-se.html" class="pagination-btn">Cours Suivant : 02. Systèmes d'Exploitation <i class="bi bi-arrow-right"></i></a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted fs-5"></i></span>
+            <input type="text" class="form-control form-control-lg border-0 shadow-none" id="searchInput" placeholder="Rechercher une notion IoT, ESP32, DHT11...">
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="searchResults" class="search-results-list">
+            <div class="text-center text-muted py-4 small">Tapez un mot-clé pour lancer la recherche instantanée...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom mt-5">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">&copy; 2024-2025 &bull; 3ème Sciences de l'Informatique (3STI) &bull; Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/highlight.min.js"></script>
+  
+  <!-- Scripts Communs & Spécifiques IoT -->
+  <script src="js/common.js"></script>
+  <script src="js/iot.js"></script>
+</body>
+</html>

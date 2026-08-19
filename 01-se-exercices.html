@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>01. Exercices & Ateliers SE | Systèmes d'Exploitation 3STI</title>
+  <title>Exercices &amp; TP &bull; Systèmes d'Exploitation (SE) | 3STI</title>
+  <meta name="description" content="Exercices interactifs, QCM corrigés, études de cas sur les malwares et la virtualisation, et ateliers pratiques CLI Linux pour les élèves de 3STI.">
   
   <!-- CSS CDN Libraries -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -29,10 +30,11 @@
       <div class="collapse navbar-collapse" id="navbarMain">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
           <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-se.html"><i class="bi bi-motherboard"></i> 01. SE & IoT</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 02. Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 03. Web HTML/CSS/JS</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 04. BDR & SQL</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> 01. IoT &amp; Embarqué</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-se.html"><i class="bi bi-motherboard"></i> 02. Systèmes d'Exploitation</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 03. Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 04. Web HTML/CSS/JS</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 05. BDR &amp; SQL</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
 
@@ -51,34 +53,32 @@
   </nav>
 
   <!-- Contenu Principal -->
-  <main class="main-wrapper" id="se-iot-app">
+  <main class="main-wrapper" id="se-app">
     <div class="container">
       
-      <!-- Fil d'Ariane & En-tête -->
+      <!-- En-tête & Fil d'Ariane -->
       <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
-          <li class="breadcrumb-item"><a href="01-se.html" class="text-decoration-none">01. Systèmes d'Exploitation</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Exercices & Ateliers</li>
+          <li class="breadcrumb-item"><a href="01-se.html" class="text-decoration-none">02. Systèmes d'Exploitation</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Exercices &amp; Travaux Pratiques</li>
         </ol>
       </nav>
 
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <div>
-          <span class="badge-domain badge-se mb-2">
-            <i class="bi bi-pencil-square"></i> Évaluation & Pratique
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fw-bold mb-2">
+            <i class="bi bi-pencil-square me-1"></i> Évaluation Interactive &bull; 3STI
           </span>
-          <h1 class="h2 text-heading fw-bold mb-1">01. Exercices Théoriques & Ateliers SE</h1>
-          <p class="text-muted mb-0">QCM complet de 20 questions interactives, analyses de cas réels, Vrai/Faux et 5 ateliers pratiques en ligne de commande.</p>
+          <h1 class="h2 text-heading fw-bold mb-1">Exercices &amp; Travaux Pratiques : Systèmes d'Exploitation (SE)</h1>
+          <p class="text-muted mb-0">QCM interactif (10 questions), analyse de scénarios de sécurité, virtualisation et ateliers CLI.</p>
         </div>
-
-        <!-- Boutons de Bascule Cours / Exercices -->
-        <div class="btn-group p-1 bg-body-tertiary rounded-pill border">
+        <div class="d-flex gap-2">
           <a href="01-se.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
-            <i class="bi bi-journal-text me-1"></i> Cours Détaillé
+            <i class="bi bi-arrow-left me-1"></i> Revenir au Cours SE
           </a>
-          <a href="01-se-exercices.html" class="btn btn-sm btn-success rounded-pill px-3 fw-bold">
-            <i class="bi bi-pencil-square me-1"></i> Exercices & Ateliers
+          <a href="01-se-exercices.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">
+            <i class="bi bi-check2-circle me-1"></i> Page d'Exercices
           </a>
         </div>
       </div>
@@ -86,291 +86,223 @@
       <!-- Layout 2 Colonnes -->
       <div class="row g-4">
         
-        <!-- Sommaire Latéral -->
+        <!-- Sommaire Latéral (TOC) -->
         <div class="col-lg-3 d-none d-lg-block">
           <div class="toc-sidebar">
             <h6 class="text-uppercase text-muted fw-bold small mb-3">
-              <i class="bi bi-list-nested me-1"></i> Sommaire des Exercices
+              <i class="bi bi-list-task me-1"></i> Sommaire des exercices
             </h6>
             <nav id="toc-list" class="d-flex flex-column gap-1">
-              <!-- Rempli automatiquement -->
+              <!-- Rempli par common.js -->
             </nav>
-            
-            <hr class="my-3">
-            <div class="p-3 bg-body-tertiary rounded-3 text-center">
-              <div class="small fw-bold text-muted mb-2">Besoin d'un rappel ?</div>
-              <a href="01-se.html" class="btn btn-sm btn-outline-primary w-100 fw-bold">
-                <i class="bi bi-journal-text me-1"></i> Relire le Cours
-              </a>
+            <div class="mt-4 p-3 bg-body-tertiary rounded-3 border">
+              <h6 class="fw-bold small mb-2"><i class="bi bi-trophy-fill text-warning me-1"></i> Score QCM SE</h6>
+              <div class="d-flex align-items-baseline gap-1">
+                <span class="display-6 fw-bold text-primary">{{ score }}</span>
+                <span class="text-muted">/ {{ questions.length }}</span>
+              </div>
+              <div class="progress mt-2" style="height: 6px;">
+                <div class="progress-bar bg-primary" role="progressbar" :style="{ width: (score / questions.length * 100) + '%' }"></div>
+              </div>
+              <button class="btn btn-sm btn-outline-danger w-100 mt-3 fw-bold" @click="resetQcm" v-if="submitted">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer le test
+              </button>
             </div>
           </div>
         </div>
 
         <!-- Contenu des Exercices -->
         <div class="col-lg-9 course-content">
-          
-          <!-- PARTIE 2 : EXERCICES THÉORIQUES -->
-          <div class="p-3 mb-4 bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-3 fw-bold fs-5">
-            <i class="bi bi-pencil-square me-2"></i> PARTIE 2 : EXERCICES THÉORIQUES & ÉVALUATION
-          </div>
 
-          <!-- Exercice 1 : QCM 20 Questions -->
-          <article class="course-section" id="ex1-qcm20">
-            <h2><i class="bi bi-patch-question-fill text-warning"></i> Exercice 1 : QCM d'Évaluation (20 Questions Complètes)</h2>
-            <p class="text-muted">Testez vos connaissances sur l'ensemble du cours des Systèmes d'Exploitation.</p>
+          <!-- SECTION 1 : QCM INTERACTIF (10 Questions SE) -->
+          <article class="course-section" id="qcm-interactif-se">
+            <h2><i class="bi bi-patch-question-fill text-primary"></i> 1. QCM Interactif : Systèmes d'Exploitation (10 Questions)</h2>
+            <p class="text-muted">Testez votre maîtrise de l'architecture des SE, de la gestion des ressources, de la séquence de boot et de la virtualisation :</p>
 
-            <div class="accordion" id="accordionQCM">
-              <div class="accordion-item" v-for="(q, qIndex) in questions" :key="qIndex">
-                <h3 class="accordion-header" :id="'headingQ' + qIndex">
-                  <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" :data-bs-target="'#collapseQ' + qIndex">
-                    <span class="badge bg-primary me-2">Q{{ qIndex + 1 }}</span> {{ q.question }}
-                  </button>
-                </h3>
-                <div :id="'collapseQ' + qIndex" class="accordion-collapse collapse" data-bs-parent="#accordionQCM">
-                  <div class="accordion-body">
-                    <div class="d-flex flex-column gap-2 mb-3">
-                      <div 
-                        v-for="(opt, oIndex) in q.options" 
-                        :key="oIndex" 
-                        class="qcm-option"
-                        :class="{
-                          'selected': q.selected === oIndex && !q.validated,
-                          'correct': q.validated && opt.correct,
-                          'incorrect': q.validated && q.selected === oIndex && !opt.correct
-                        }"
-                        @click="selectOption(qIndex, oIndex)"
-                      >
-                        <i class="bi" :class="q.selected === oIndex ? 'bi-check-circle-fill text-primary' : 'bi-circle text-muted'"></i>
-                        <span class="ms-2">{{ opt.text }}</span>
-                      </div>
-                    </div>
-                    
-                    <div v-if="q.validated" class="alert alert-info py-2 small mb-0">
-                      <strong>Explication :</strong> {{ q.explanation }}
-                    </div>
+            <div class="qcm-container my-4">
+              <div v-for="(q, idx) in questions" :key="idx" class="card card-custom mb-3" :class="{ 'border-success': submitted &amp;&amp; userAnswers[idx] === q.correct, 'border-danger': submitted &amp;&amp; userAnswers[idx] !== null &amp;&amp; userAnswers[idx] !== q.correct }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary-subtle text-primary fw-bold">Question {{ idx + 1 }} / {{ questions.length }}</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between"
+                            :class="getOptionClass(idx, optIdx)"
+                            :disabled="submitted"
+                            @click="selectAnswer(idx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="submitted &amp;&amp; optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="submitted &amp;&amp; userAnswers[idx] === optIdx &amp;&amp; optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback après validation -->
+                  <div v-if="submitted" class="p-3 rounded-3 small" :class="userAnswers[idx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="userAnswers[idx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="d-flex justify-content-between align-items-center mt-3">
-              <button class="btn btn-primary fw-bold" @click="validateQuiz">
-                <i class="bi bi-check2-all"></i> Valider toutes mes réponses
-              </button>
-              <div v-if="isQuizValidated" class="fw-bold fs-5 text-primary">
-                Score : {{ score }} / {{ questions.length }}
+              <!-- Bouton de validation globale -->
+              <div class="text-center mt-4">
+                <button v-if="!submitted" class="btn btn-primary btn-lg px-5 shadow-sm fw-bold" @click="submitQcm">
+                  <i class="bi bi-send-check me-2"></i> Valider mes réponses
+                </button>
+                <button v-else class="btn btn-outline-secondary btn-lg px-5 fw-bold" @click="resetQcm">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'évaluation
+                </button>
               </div>
             </div>
           </article>
 
-          <!-- Exercice 2 : Associations -->
-          <article class="course-section" id="ex2-associations">
-            <h2><i class="bi bi-arrow-left-right text-primary"></i> Exercice 2 : Exercices d'Association</h2>
+          <!-- SECTION 2 : ÉTUDES DE CAS & ANALYSE DE SITUATIONS -->
+          <article class="course-section" id="etudes-de-cas-se">
+            <h2><i class="bi bi-shield-exclamation text-danger"></i> 2. Études de Cas &amp; Analyse de Scénarios Réels</h2>
             
-            <h4 class="fw-bold mt-3">Association A : Concepts et Définitions</h4>
-            <div class="table-responsive">
-              <table class="table table-custom">
-                <thead>
-                  <tr><th>Colonne A (Composant)</th><th>Correspondance</th><th>Colonne B (Définition)</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>1. Noyau (<em>Kernel</em>)</strong></td><td>&rarr; <strong>c</strong></td><td>c. Cœur du SE assurant la gestion directe des ressources matérielles.</td></tr>
-                  <tr><td><strong>2. Pilote (<em>Driver</em>)</strong></td><td>&rarr; <strong>a</strong></td><td>a. Programme assurant la traduction entre le SE et un matériel spécifique.</td></tr>
-                  <tr><td><strong>3. Mémoire virtuelle</strong></td><td>&rarr; <strong>b</strong></td><td>b. Espace disque utilisé pour suppléer une mémoire vive saturée.</td></tr>
-                  <tr><td><strong>4. Pare-feu (<em>Firewall</em>)</strong></td><td>&rarr; <strong>d</strong></td><td>d. Logiciel de surveillance et de filtrage des flux réseau.</td></tr>
-                  <tr><td><strong>5. Hyperviseur</strong></td><td>&rarr; <strong>e</strong></td><td>e. Logiciel permettant de créer et d'exécuter des machines virtuelles.</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h4 class="fw-bold mt-4">Association B : Systèmes d'exploitation et Catégories</h4>
-            <div class="table-responsive">
-              <table class="table table-custom">
-                <thead>
-                  <tr><th>Système</th><th>Correspondance</th><th>Catégorie</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>1. Ubuntu Linux</strong></td><td>&rarr; <strong>c</strong></td><td>c. SE libre et open source pour PC et serveurs.</td></tr>
-                  <tr><td><strong>2. WatchOS</strong></td><td>&rarr; <strong>d</strong></td><td>d. SE embarqué dédié aux montres connectées.</td></tr>
-                  <tr><td><strong>3. iOS</strong></td><td>&rarr; <strong>a</strong></td><td>a. SE pour smartphone développé par Apple (Propriétaire).</td></tr>
-                  <tr><td><strong>4. Windows 11</strong></td><td>&rarr; <strong>b</strong></td><td>b. SE pour ordinateurs personnels développé par Microsoft (Propriétaire).</td></tr>
-                  <tr><td><strong>5. QNX</strong></td><td>&rarr; <strong>e</strong></td><td>e. SE temps réel embarqué dans les systèmes critiques (automobile, industrie).</td></tr>
-                </tbody>
-              </table>
+            <!-- Cas 1 : Ransomware & Snapshot -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-body-tertiary fw-bold">
+                <i class="bi bi-bug text-danger me-1"></i> Étude de Cas 2.1 : Infection par Rançongiciel et Stratégie de Résilience
+              </div>
+              <div class="card-body">
+                <p>
+                  Dans une entreprise, un employé ouvre une pièce jointe frauduleuse dans un courriel. En quelques minutes, tous les documents du serveur de fichiers se retrouvent chiffrés avec l'extension <code>.locked</code> et un message exige une rançon en cryptomonnaie.
+                </p>
+                <ol>
+                  <li>Identifier la catégorie exacte de ce logiciel malveillant.</li>
+                  <li>Expliquer pourquoi il ne faut <strong>jamais payer la rançon</strong> réclamée par les cybercriminels.</li>
+                  <li>Si le serveur était hébergé sous forme de Machine Virtuelle avec des instantanés (<em>Snapshots</em>) automatiques quotidiens et une sauvegarde conforme à la <strong>Règle 3-2-1</strong>, décrire la procédure de remise en service sans perte de données.</li>
+                </ol>
+                <details class="p-3 bg-body-tertiary rounded-3 mt-3">
+                  <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir la solution détaillée</summary>
+                  <div class="mt-2 small">
+                    <p><strong>1. Catégorie :</strong> Il s'agit d'un <em>Ransomware</em> (Rançongiciel cryptographique).</p>
+                    <p><strong>2. Pourquoi ne pas payer :</strong> Rien ne garantit l'obtention de la clé de déchiffrement, cela finance le cybercrime organisé et fait de la victime une cible prioritaire pour de futures attaques.</p>
+                    <p><strong>3. Procédure de restauration :</strong> Isoler la VM du réseau &rarr; Restaurer l'instantané (Snapshot) sain de la veille ou la sauvegarde hors-site (Règle 3-2-1) &rarr; Appliquer les correctifs de sécurité et changer tous les identifiants.</p>
+                  </div>
+                </details>
+              </div>
             </div>
           </article>
 
-          <!-- Exercice 3 : Analyse de cas -->
-          <article class="course-section" id="ex3-cas">
-            <h2><i class="bi bi-search text-danger"></i> Exercice 3 : Interprétation et Analyse de Cas Réels</h2>
+          <!-- SECTION 3 : ATELIERS PRATIQUES (TP) -->
+          <article class="course-section" id="ateliers-pratiques-se">
+            <h2><i class="bi bi-tools text-warning"></i> 3. Travaux Pratiques &amp; Ateliers Système</h2>
             
-            <h4 class="fw-bold">Situation 1 : Analyse des performances sous le Gestionnaire des tâches</h4>
-            <div class="code-wrapper">
-              <div class="code-header"><span class="code-lang-tag">Données Relevées</span></div>
-              <pre><code class="language-bash">Processeur (CPU) : 12% d'utilisation
-Mémoire (RAM)    : 98% d'utilisation (7.8 Go / 8.0 Go utilisés)
-Disque (HDD)     : 100% d'activité constante (Temps de réponse : 850 ms)
-Processus actif  : "Navigateur_Web (42 onglets ouverts)" -> utilise 5.2 Go</code></pre>
-            </div>
-            <div class="callout callout-info">
-              <strong>Analyse & Corrigé :</strong>
-              <ol class="mb-0">
-                <li>Le composant saturé est la <strong>mémoire vive (RAM)</strong> (98%).</li>
-                <li>L'activité du disque atteint 100% car le SE active la <strong>mémoire virtuelle (<em>Swap</em>)</strong> pour déplacer les pages mémoires saturées vers le disque, beaucoup plus lent.</li>
-                <li>Solutions : Fermer les onglets inutiles, stopper les processus énergivores, ou augmenter la capacité physique de RAM.</li>
-              </ol>
-            </div>
-
-            <h4 class="fw-bold mt-4">Situation 2 : Incident de sécurité (Fichier <code>Facture_Urgent.pdf.exe</code>)</h4>
-            <div class="callout callout-danger">
-              <strong>Analyse & Corrigé :</strong>
-              <ol class="mb-0">
-                <li>Il s'agit d'un <strong>rançongiciel (<em>Ransomware</em>)</strong> qui a chiffré les données (extension <code>.locked</code>).</li>
-                <li>La double extension <code>.pdf.exe</code> est un camouflage pour tromper l'utilisateur qui croit ouvrir un PDF inoffensif.</li>
-                <li>Prévention : Activer l'affichage des extensions de fichiers, utiliser un compte standard sans droits administrateur (UAC), maintenir un antivirus actif et des sauvegardes externes hors ligne.</li>
-              </ol>
-            </div>
-          </article>
-
-          <!-- Exercice 4 & 5 : Vrai/Faux et Synthèse -->
-          <article class="course-section" id="ex4-vrai-faux">
-            <h2><i class="bi bi-ui-checks-grid text-success"></i> Exercice 4 & 5 : Vrai/Faux et Tableau Comparatif</h2>
-            
-            <h4 class="fw-bold">Vrai / Faux avec Justifications</h4>
-            <ul>
-              <li><strong>1. Un SE 64 bits peut fonctionner sans aucun pilote :</strong> <span class="badge bg-danger">Faux</span> (Les pilotes traduisent les ordres génériques pour le matériel spécifique).</li>
-              <li><strong>2. Android est basé sur le noyau Linux :</strong> <span class="badge bg-success">Vrai</span> (Il utilise une version adaptée du noyau open source Linux).</li>
-              <li><strong>3. Un virus dans une VM détruit le BIOS physique de l'hôte :</strong> <span class="badge bg-danger">Faux</span> (La VM est isolée dans un environnement sandboxé).</li>
-              <li><strong>4. Le système NTFS est libre et développé par Linux :</strong> <span class="badge bg-danger">Faux</span> (NTFS est un système propriétaire développé par Microsoft).</li>
-              <li><strong>5. Le moindre privilège consiste à toujours être en root :</strong> <span class="badge bg-danger">Faux</span> (Il impose au contraire d'utiliser un compte standard et d'élever les droits uniquement en cas de besoin).</li>
-            </ul>
-
-            <h4 class="fw-bold mt-4">Tableau Comparatif des Familles de SE</h4>
-            <div class="table-responsive">
-              <table class="table table-custom">
-                <thead>
-                  <tr><th>Critère</th><th>SE pour PC (Ubuntu / Windows)</th><th>SE pour Mobiles (Android)</th><th>SE Embarqué (QNX / WatchOS)</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>Interface</strong></td><td>Clavier, souris, écran (GUI/CLI)</td><td>Écran tactile, commandes vocales</td><td>Sans écran (Headless) ou micro-écran</td></tr>
-                  <tr><td><strong>Énergie</strong></td><td>Moyenne à élevée (secteur/batterie)</td><td>Optimisée pour autonomie (batterie)</td><td>Très faible / ultra-optimisée</td></tr>
-                  <tr><td><strong>Temps réel</strong></td><td>Faibles (temps partagé)</td><td>Faibles à moyennes</td><td>Fortes (réponse déterministe immédiate)</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-
-          <!-- PARTIE 3 : ATELIERS PRATIQUES -->
-          <div class="p-3 mb-4 bg-success-subtle text-success border border-success-subtle rounded-3 fw-bold fs-5" id="ateliers-pratiques">
-            <i class="bi bi-tools me-2"></i> PARTIE 3 : ATELIERS PRATIQUES (SERVICES DU SE)
-          </div>
-
-          <!-- Atelier 1 à 5 -->
-          <article class="course-section" id="ateliers-liste">
-            <h2><i class="bi bi-terminal-split text-primary"></i> 5 Ateliers Pratiques et Lignes de Commande (CLI)</h2>
-            
-            <h4 class="fw-bold text-primary">Atelier 1 : Déploiement dans une Machine Virtuelle (VMware / VirtualBox)</h4>
-            <p class="small text-muted">Création d'une VM <code>VM-Linux-3SI</code> (2 Go RAM, 25 Go HDD), installation d'Ubuntu Linux, création du compte <code>eleve3si</code> et création d'un snapshot initial.</p>
-
-            <h4 class="fw-bold text-primary mt-4">Atelier 2 : Gestion des Processus (Multitâche)</h4>
-            <div class="row g-3">
+            <div class="row g-3 my-2">
+              
+              <!-- TP 1 -->
               <div class="col-md-6">
-                <div class="p-3 bg-body-tertiary rounded-3 border">
-                  <strong>Commandes Windows :</strong>
-                  <pre><code class="language-cmd">tasklist
-notepad.exe
-taskkill /IM notepad.exe /F</code></pre>
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="badge bg-primary mb-2">Atelier 1</span>
+                    <h5 class="fw-bold">Déploiement VM &amp; Gestion des Snapshots</h5>
+                    <p class="small text-muted">
+                      Installer Ubuntu Server sous Oracle VirtualBox (Hyperviseur Type 2), configurer le réseau en mode Pont (Bridge), créer un Snapshot de référence, simuler une panne et restaurer l'état initial.
+                    </p>
+                  </div>
+                  <span class="badge bg-primary-subtle text-primary w-100 py-2">VirtualBox / Snapshots</span>
                 </div>
               </div>
+
+              <!-- TP 2 -->
               <div class="col-md-6">
-                <div class="p-3 bg-body-tertiary rounded-3 border">
-                  <strong>Commandes Linux (Bash) :</strong>
-                  <pre><code class="language-bash">top
-sleep 300 &
-ps aux | grep sleep
-kill -9 &lt;PID&gt;</code></pre>
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="badge bg-success mb-2">Atelier 2</span>
+                    <h5 class="fw-bold">Administration CLI Linux &amp; Permissions</h5>
+                    <p class="small text-muted">
+                      Manipuler l'arborescence Linux en ligne de commande, gérer les processus avec <code>ps</code>, <code>top</code> et <code>kill</code>, et configurer les droits d'accès avec <code>chmod 750</code> et <code>chown</code>.
+                    </p>
+                  </div>
+                  <span class="badge bg-success-subtle text-success w-100 py-2">Bash / Commandes POSIX</span>
                 </div>
               </div>
-            </div>
 
-            <h4 class="fw-bold text-primary mt-4">Atelier 3 : Permissions et Contrôle d'Accès sous Linux</h4>
-            <pre><code class="language-bash">sudo adduser user_test
-mkdir /home/eleve3si/DossierSecret
-echo "Donnees confidentielles 3SI" > /home/eleve3si/DossierSecret/confidentiel.txt
-chmod 600 /home/eleve3si/DossierSecret/confidentiel.txt
-# Test avec user_test : cat renvoie "Permission non accordée"</code></pre>
+              <!-- TP 3 -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="badge bg-danger mb-2">Atelier 3</span>
+                    <h5 class="fw-bold">Sécurisation Pare-feu avec UFW</h5>
+                    <p class="small text-muted">
+                      Configurer les règles de filtrage réseau avec UFW sur Linux : fermer tous les ports entrants par défaut, autoriser le port SSH (22) et le port Web HTTP (80).
+                    </p>
+                  </div>
+                  <span class="badge bg-danger-subtle text-danger w-100 py-2">UFW / iptables</span>
+                </div>
+              </div>
 
-            <h4 class="fw-bold text-primary mt-4">Atelier 4 : Configuration du Pare-feu (Windows & Linux UFW)</h4>
-            <pre><code class="language-bash"># Sous Linux (UFW)
-sudo ufw enable
-sudo ufw default deny incoming
-sudo ufw allow 22/tcp
-sudo ufw status verbose</code></pre>
+              <!-- TP 4 -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="badge bg-warning text-dark mb-2">Atelier 4</span>
+                    <h5 class="fw-bold">Sauvegarde Automatisée &amp; Cron</h5>
+                    <p class="small text-muted">
+                      Rédiger un script shell d'archivage avec <code>tar -czf</code> et planifier son exécution quotidienne via le démon <code>cron</code> vers un volume distant.
+                    </p>
+                  </div>
+                  <span class="badge bg-warning-subtle text-warning-emphasis w-100 py-2">Shell / Crontab</span>
+                </div>
+              </div>
 
-            <h4 class="fw-bold text-primary mt-4">Atelier 5 : Diagnostic Système et Réseau en Ligne de Commande</h4>
-            <div class="table-responsive">
-              <table class="table table-custom">
-                <thead>
-                  <tr><th>Rôle</th><th>Windows</th><th>Linux</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Infos système</td><td><code>systeminfo</code></td><td><code>uname -a</code> / <code>hostnamectl</code></td></tr>
-                  <tr><td>Configuration IP</td><td><code>ipconfig /all</code></td><td><code>ip a</code> / <code>ifconfig</code></td></tr>
-                  <tr><td>Test boucle locale</td><td><code>ping 127.0.0.1</code></td><td><code>ping -c 4 127.0.0.1</code></td></tr>
-                  <tr><td>Ports ouverts</td><td><code>netstat -an</code></td><td><code>ss -tuln</code></td></tr>
-                  <tr><td>Adresse MAC</td><td><code>getmac</code></td><td><code>cat /sys/class/net/*/address</code></td></tr>
-                </tbody>
-              </table>
             </div>
           </article>
 
           <!-- Pagination -->
-          <div class="course-pagination">
+          <div class="course-pagination mt-5 pt-4 border-top">
             <a href="01-se.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Revenir au Cours SE</a>
-            <a href="02-reseaux.html" class="pagination-btn">Chapitre Suivant : 02. Réseaux <i class="bi bi-arrow-right"></i></a>
+            <a href="02-reseaux.html" class="pagination-btn">Chapitre Suivant : 03. Réseaux <i class="bi bi-arrow-right"></i></a>
           </div>
 
         </div>
       </div>
-
     </div>
   </main>
 
-  <!-- Modal de Recherche Globale -->
-  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content search-modal-content">
-        <div class="search-input-group">
-          <i class="bi bi-search text-muted fs-4"></i>
-          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher une notion...">
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+  <!-- Modal Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted fs-5"></i></span>
+            <input type="text" class="form-control form-control-lg border-0 shadow-none" id="searchInput" placeholder="Rechercher une notion SE, Noyau, Processus, Bootloader...">
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div id="search-results-list" class="search-results-list"></div>
+        <div class="modal-body">
+          <div id="searchResults" class="search-results-list">
+            <div class="text-center text-muted py-4 small">Tapez un mot-clé pour lancer la recherche instantanée...</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Bouton Retour en Haut -->
-  <button id="btn-back-to-top" class="btn-back-to-top" title="Retour en haut">
-    <i class="bi bi-arrow-up"></i>
-  </button>
-
   <!-- Pied de page -->
-  <footer class="footer-custom">
+  <footer class="footer-custom mt-5">
     <div class="container text-center">
-      <p class="small text-muted mb-0">3STI &bull; Systèmes d'Exploitation (Exercices) &bull; Programme Officiel 2024-2025</p>
+      <p class="mb-1 fw-semibold">&copy; 2024-2025 &bull; 3ème Sciences de l'Informatique (3STI) &bull; Tous droits réservés.</p>
     </div>
   </footer>
 
-  <!-- Scripts CDN -->
+  <!-- Scripts JS CDN -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/bash.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/highlight.min.js"></script>
   
-  <!-- Scripts JS Dédiés -->
+  <!-- Scripts Communs & Spécifiques SE -->
   <script src="js/common.js"></script>
-  <script src="js/se-iot.js"></script>
+  <script src="js/se.js"></script>
 </body>
 </html>

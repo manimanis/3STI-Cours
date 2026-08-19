@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapitre 1 : Objets Connectés & Systèmes Programmables (IoT) | 3STI</title>
+  <meta name="description" content="Cours complet sur les objets connectés (IoT), le microcontrôleur ESP32, les capteurs (DHT11, LDR, HC-SR04) et actionneurs (Servomoteur SG90, LED, Buzzer), la programmation MicroPython et C++, et le serveur web embarqué pour les élèves de 3ème Sciences de l'Informatique.">
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun -->
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-iot.html"><i class="bi bi-wifi"></i> 01. IoT &amp; Embarqué</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> 02. Systèmes d'Exploitation</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 03. Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 04. Web HTML/CSS/JS</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 05. BDR &amp; SQL</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+          
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper">
+    <div class="container">
+      
+      <!-- En-tête du Chapitre & Fil d'Ariane -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item active" aria-current="page">01. Objets Connectés &amp; Systèmes Programmables (IoT)</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-bold mb-2">
+            <i class="bi bi-wifi me-1"></i> Domaine 1.A &bull; Systèmes, Technologies et Internet
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">Chapitre 1 : Objets Connectés &amp; Systèmes Programmables (IoT)</h1>
+          <p class="text-muted mb-0">Microcontrôleur ESP32 SoC &bull; Capteurs &amp; Actionneurs &bull; MicroPython &amp; C++ &bull; Serveur Web Embarqué</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="01-iot.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">
+            <i class="bi bi-book-half me-1"></i> Cours Complet
+          </a>
+          <a href="01-iot-exercices.html" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold">
+            <i class="bi bi-check2-circle me-1"></i> Exercices &amp; TP
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout Grille 2 Colonnes : Sommaire + Contenu -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral (TOC) -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire du cours
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli dynamiquement par js/common.js -->
+            </nav>
+          </div>
+        </div>
+
+        <!-- Contenu du Cours -->
+        <div class="col-lg-9 course-content">
+
+          <!-- Section 1 : Concepts Fondamentaux des Objets Connectés -->
+          <article class="course-section" id="iot-concepts-fondamentaux">
+            <h2><i class="bi bi-router-fill text-primary"></i> 1. Concepts Fondamentaux des Objets Connectés (IoT)</h2>
+            <p>
+              Un <strong>Objet Connecté</strong> (<em>Internet of Things - IoT</em>) est un système physique autonome capable de capter des grandeurs de son environnement physique (température, luminosité, présence), de traiter ces données localement à l'aide d'une unité de calcul embarquée, d'agir sur son environnement via des actionneurs, et de communiquer avec d'autres équipements à travers un réseau local ou Internet (Wi-Fi, Bluetooth, Ethernet).
+            </p>
+
+            <!-- Figure Chaîne de traitement IoT -->
+            <figure class="figure-custom my-4">
+              <img src="img/01-se/iot-architecture-chain.svg" alt="Chaîne de Traitement d'un Système IoT" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-diagram-3-fill text-primary me-1"></i> <strong>Figure 1.1</strong> : Chaîne de traitement d'un système IoT (Acquisition &rarr; Traitement MCU SoC &rarr; Actionneurs &amp; Télémétrie Web).
+              </figcaption>
+            </figure>
+
+            <h3>1.1. Architecture Matérielle d'un Système IoT</h3>
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-primary"><i class="bi bi-box-arrow-in-down-right me-1"></i> 1. Unité d'Acquisition (Capteurs)</h5>
+                  <p class="small text-muted mb-2">Transforme une grandeur physique mesurée en signal électrique exploitable par le microcontrôleur :</p>
+                  <ul class="small mb-0">
+                    <li><strong>Signaux Tout-Ou-Rien (TOR) :</strong> Bouton-poussoir, capteur de fin de course.</li>
+                    <li><strong>Signaux Analogiques Continus :</strong> Photorésistance (LDR), potentiomètre, capteur de gaz (tension 0 &rarr; 3.3V).</li>
+                    <li><strong>Signaux Numériques Protocolaires :</strong> Capteur DHT11/DHT22 (bus One-Wire), BMP280 (bus I2C).</li>
+                    <li><strong>Signaux Temporels (Impulsions) :</strong> Télémètre ultrasons HC-SR04 (durée d'écho &Delta;t).</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-success"><i class="bi bi-box-arrow-up-right me-1"></i> 2. Unité d'Action (Actionneurs)</h5>
+                  <p class="small text-muted mb-2">Convertit les commandes logiques issues du traitement en action physique ou signalisation :</p>
+                  <ul class="small mb-0">
+                    <li><strong>Signalisation Visuelle &amp; Sonore :</strong> Diode Électroluminescente (LED), Avertisseur piézoélectrique (Buzzer).</li>
+                    <li><strong>Action Mécanique Précise :</strong> Servomoteur miniature SG90 (position angulaire 0&deg; à 180&deg; par signal PWM).</li>
+                    <li><strong>Commutation de Puissance :</strong> Module Relais électromécanique (pilotage d'appareils 230V : pompe, lampe, électrovanne).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <h3>1.2. Le Microcontrôleur (MCU) : C&oelig;ur de Traitement</h3>
+            <p>
+              Contrairement à un microprocesseur classique (CPU de PC) qui nécessite des puces externes pour la RAM, le stockage et les interfaces d'E/S, un <strong>Microcontrôleur (MCU)</strong> intègre sur une seule et unique puce en silicium (<em>SoC - System on Chip</em>) :
+            </p>
+            <ul>
+              <li><strong>Le processeur (C&oelig;ur CPU) :</strong> Exécute les instructions du programme en boucle infinie (<em>firmware</em>).</li>
+              <li><strong>La mémoire volatile (RAM / SRAM) :</strong> Stocke les variables d'exécution temporaires.</li>
+              <li><strong>La mémoire non volatile (Flash SPI / ROM) :</strong> Conserve le code du programme même après coupure de courant.</li>
+              <li><strong>Les périphériques d'Entrées/Sorties :</strong> Ports GPIO numériques, convertisseurs ADC (Analogique-Numérique), timers PWM, contrôleurs de communication série (UART, I2C, SPI) et modules radio Wi-Fi/Bluetooth.</li>
+            </ul>
+
+            <div class="p-3 border-start border-primary border-4 bg-body-tertiary rounded-end my-3">
+              <h5 class="fw-bold text-primary mb-1"><i class="bi bi-cpu me-1"></i> La Carte ESP32 NodeMCU DevKit V1 (ESP-WROOM-32)</h5>
+              <p class="small mb-0">
+                La carte de référence utilisée dans le programme officiel est équipée du microcontrôleur <strong>ESP32-WROOM-32</strong> (conçu par Espressif Systems). Il intègre un processeur <strong>Xtensa Dual-Core 32 bits cadencé à 240 MHz</strong>, <strong>520 Ko de mémoire SRAM</strong>, <strong>4 Mo de mémoire Flash SPI</strong>, une interface <strong>Wi-Fi 802.11 b/g/n (2.4 GHz)</strong> et <strong>Bluetooth v4.2 BR/EDR &amp; BLE</strong>.
+              </p>
+            </div>
+
+            <!-- Figure Brochage Pinout ESP32 Haute Lisibilité -->
+            <figure class="figure-custom my-4">
+              <div class="position-relative p-2 bg-dark rounded-3 border">
+                <a href="img/01-se/esp32-pinout-large.svg" target="_blank" title="Cliquez pour ouvrir le schéma vectoriel en plein écran">
+                  <img src="img/01-se/esp32-pinout-large.svg" alt="Brochage Officiel Haute Lisibilité ESP32 NodeMCU DevKit V1 (30 Broches)" class="img-fluid rounded-2 w-100" style="max-height: 800px; object-fit: contain;">
+                </a>
+              </div>
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-pin-map-fill text-warning me-1"></i> <strong>Figure 1.2</strong> : Schéma de brochage officiel grand format de l'<strong>ESP32 NodeMCU DevKit V1 (30 broches)</strong> avec repérage couleur clair des fonctions matérielles. <em>(Cliquez sur le schéma pour l'agrandir en plein écran)</em>.
+              </figcaption>
+            </figure>
+
+            <!-- Tableau Synthétique et Détaillé des 30 Broches ESP32 -->
+            <h4 class="fw-bold mt-4 mb-2 text-primary"><i class="bi bi-table me-1"></i> Répertoire Détaillé des 30 Broches de l'ESP32</h4>
+            <p class="small text-muted mb-2">Guide de référence des broches, de leurs fonctions et de leurs utilisations dans les travaux pratiques de 3STI :</p>
+            
+            <div class="table-responsive">
+              <table class="table table-custom align-middle small">
+                <thead>
+                  <tr>
+                    <th style="width: 100px;">Broche</th>
+                    <th style="width: 110px;">GPIO</th>
+                    <th>Type &amp; Fonctions Principales</th>
+                    <th>Usage Recommandé au Programme 3STI</th>
+                    <th>Contraintes &amp; Sécurité</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Alimentation -->
+                  <tr class="table-danger-subtle">
+                    <td><span class="badge bg-danger">Pin 1</span></td>
+                    <td><strong>3V3</strong></td>
+                    <td>Sortie Alimentation Régulée <strong>+3.3 V</strong></td>
+                    <td>Alimentation des capteurs 3.3V (DHT11, LDR, etc.)</td>
+                    <td><span class="text-danger fw-bold">Ne jamais injecter de 5V</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-secondary">Pin 2</span></td>
+                    <td><strong>EN</strong></td>
+                    <td>Reset Processeur (Bouton EN physique)</td>
+                    <td>Réinitialisation / Redémarrage du système</td>
+                    <td>Actif à l'état bas (0V)</td>
+                  </tr>
+                  <!-- ADC Entrée Seule -->
+                  <tr class="table-warning-subtle">
+                    <td><span class="badge bg-warning text-dark">Pin 3</span></td>
+                    <td><strong>GPIO 36</strong></td>
+                    <td>Entrée Analogique (ADC1_CH0 / VP)</td>
+                    <td>Mesure analogique tension capteur</td>
+                    <td><span class="badge bg-secondary">Entrée Seule (Pas de Sortie)</span></td>
+                  </tr>
+                  <tr class="table-warning-subtle">
+                    <td><span class="badge bg-warning text-dark">Pin 4</span></td>
+                    <td><strong>GPIO 39</strong></td>
+                    <td>Entrée Analogique (ADC1_CH3 / VN)</td>
+                    <td>Mesure analogique tension capteur</td>
+                    <td><span class="badge bg-secondary">Entrée Seule (Pas de Sortie)</span></td>
+                  </tr>
+                  <tr class="table-warning-subtle">
+                    <td><span class="badge bg-warning text-dark">Pin 5</span></td>
+                    <td><strong>GPIO 34</strong></td>
+                    <td>Entrée Analogique (ADC1_CH6)</td>
+                    <td><strong class="text-warning-emphasis"><i class="bi bi-sun-fill me-1"></i> Photorésistance (LDR)</strong></td>
+                    <td><span class="badge bg-secondary">Entrée Seule</span> (0 à 3.3V &rarr; 0 à 4095)</td>
+                  </tr>
+                  <tr class="table-warning-subtle">
+                    <td><span class="badge bg-warning text-dark">Pin 6</span></td>
+                    <td><strong>GPIO 35</strong></td>
+                    <td>Entrée Analogique (ADC1_CH7)</td>
+                    <td>Mesure analogique de capteur</td>
+                    <td><span class="badge bg-secondary">Entrée Seule</span></td>
+                  </tr>
+                  <!-- GPIO Mixtes & PWM -->
+                  <tr>
+                    <td><span class="badge bg-success">Pin 7</span></td>
+                    <td><strong>GPIO 32</strong></td>
+                    <td>GPIO / ADC1_CH4 / PWM / Touch 9</td>
+                    <td>Entrée/Sortie numérique ou PWM variateur</td>
+                    <td>3.3V Max</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-success">Pin 8</span></td>
+                    <td><strong>GPIO 33</strong></td>
+                    <td>GPIO / ADC1_CH5 / PWM / Touch 8</td>
+                    <td>Entrée/Sortie numérique ou PWM variateur</td>
+                    <td>3.3V Max</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-success">Pin 9</span></td>
+                    <td><strong>GPIO 25</strong></td>
+                    <td>DAC 1 (Sortie Analogique Vraie 8-bit) / PWM</td>
+                    <td>Génération de signaux audio ou tension analogique</td>
+                    <td>Résolution 8-bit (0-255)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-success">Pin 10</span></td>
+                    <td><strong>GPIO 26</strong></td>
+                    <td>DAC 2 (Sortie Analogique Vraie 8-bit) / PWM</td>
+                    <td>Génération de tension analogique variable</td>
+                    <td>Résolution 8-bit (0-255)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-success">Pin 11</span></td>
+                    <td><strong>GPIO 27</strong></td>
+                    <td>GPIO / PWM / Touch 7 / ADC2</td>
+                    <td>Commande LED / Buzzer</td>
+                    <td>3.3V Max</td>
+                  </tr>
+                  <tr class="table-success-subtle">
+                    <td><span class="badge bg-success">Pin 12</span></td>
+                    <td><strong>GPIO 14</strong></td>
+                    <td>GPIO / PWM / Touch 6</td>
+                    <td><strong class="text-success-emphasis"><i class="bi bi-hand-index-thumb-fill me-1"></i> Bouton-Poussoir (Entrée Pull-Up)</strong></td>
+                    <td>Résistance Pull-Up interne activable</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-success">Pin 13</span></td>
+                    <td><strong>GPIO 12</strong></td>
+                    <td>GPIO / PWM / Touch 5</td>
+                    <td>Entrée/Sortie standard</td>
+                    <td>Broche de strapping (état bas au boot)</td>
+                  </tr>
+                  <tr class="table-success-subtle">
+                    <td><span class="badge bg-success">Pin 14</span></td>
+                    <td><strong>GPIO 13</strong></td>
+                    <td>Sortie PWM matérielle 50 Hz / Touch 4</td>
+                    <td><strong class="text-success-emphasis"><i class="bi bi-gear-wide-connected me-1"></i> Servomoteur SG90 (0&deg; à 180&deg;)</strong></td>
+                    <td>Signal de commande PWM 50Hz (1 à 2 ms)</td>
+                  </tr>
+                  <tr class="table-dark">
+                    <td><span class="badge bg-dark">Pin 15</span></td>
+                    <td><strong>GND</strong></td>
+                    <td>Masse électrique de référence (0 V)</td>
+                    <td>Masse commune de tous les capteurs/actionneurs</td>
+                    <td>Indispensable pour fermer le circuit</td>
+                  </tr>
+                  <!-- Côté Droit -->
+                  <tr class="table-danger-subtle">
+                    <td><span class="badge bg-danger">Pin 16</span></td>
+                    <td><strong>VIN</strong></td>
+                    <td>Entrée Alimentation <strong>+5 V</strong></td>
+                    <td>Alimentation globale de la carte par bloc 5V</td>
+                    <td>Liée directement au port USB 5V</td>
+                  </tr>
+                  <tr class="table-dark">
+                    <td><span class="badge bg-dark">Pin 17</span></td>
+                    <td><strong>GND</strong></td>
+                    <td>Masse électrique de référence (0 V)</td>
+                    <td>Masse commune supplémentaire</td>
+                    <td>Référence 0V</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-primary">Pin 18</span></td>
+                    <td><strong>GPIO 23</strong></td>
+                    <td>Bus SPI (Ligne MOSI) / PWM</td>
+                    <td>Communication avec écran ou carte SD</td>
+                    <td>3.3V Max</td>
+                  </tr>
+                  <tr class="table-primary-subtle">
+                    <td><span class="badge bg-primary">Pin 19</span></td>
+                    <td><strong>GPIO 22</strong></td>
+                    <td>Bus I2C (Ligne Horloge <strong>SCL</strong>)</td>
+                    <td>Afficheur LCD I2C ou capteur I2C</td>
+                    <td>Nécessite résistance Pull-Up I2C</td>
+                  </tr>
+                  <tr class="table-info-subtle">
+                    <td><span class="badge bg-info text-dark">Pin 20</span></td>
+                    <td><strong>GPIO 1</strong></td>
+                    <td>Port Série UART (Broche <strong>TX0</strong>)</td>
+                    <td>Transmission vers Moniteur Série USB</td>
+                    <td>Réservé au téléversement et debug</td>
+                  </tr>
+                  <tr class="table-info-subtle">
+                    <td><span class="badge bg-info text-dark">Pin 21</span></td>
+                    <td><strong>GPIO 3</strong></td>
+                    <td>Port Série UART (Broche <strong>RX0</strong>)</td>
+                    <td>Réception depuis Moniteur Série USB</td>
+                    <td>Réservé au téléversement et debug</td>
+                  </tr>
+                  <tr class="table-primary-subtle">
+                    <td><span class="badge bg-primary">Pin 22</span></td>
+                    <td><strong>GPIO 21</strong></td>
+                    <td>Bus I2C (Ligne Données <strong>SDA</strong>)</td>
+                    <td>Afficheur LCD I2C ou capteur I2C</td>
+                    <td>Nécessite résistance Pull-Up I2C</td>
+                  </tr>
+                  <tr class="table-success-subtle">
+                    <td><span class="badge bg-success">Pin 23</span></td>
+                    <td><strong>GPIO 19</strong></td>
+                    <td>GPIO / Sortie Numérique / SPI MISO</td>
+                    <td><strong class="text-success-emphasis"><i class="bi bi-volume-up-fill me-1"></i> Buzzer Piézoélectrique (Alarme)</strong></td>
+                    <td>Signal sonore tout-ou-rien ou PWM</td>
+                  </tr>
+                  <tr class="table-info-subtle">
+                    <td><span class="badge bg-info text-dark">Pin 24</span></td>
+                    <td><strong>GPIO 18</strong></td>
+                    <td>GPIO / Entrée Numérique / SPI SCK</td>
+                    <td><strong class="text-info-emphasis"><i class="bi bi-broadcast me-1"></i> Télémètre HC-SR04 (Broche ECHO)</strong></td>
+                    <td><span class="badge bg-warning text-dark">Diviseur 5V &rarr; 3.3V requis</span></td>
+                  </tr>
+                  <tr class="table-info-subtle">
+                    <td><span class="badge bg-info text-dark">Pin 25</span></td>
+                    <td><strong>GPIO 5</strong></td>
+                    <td>GPIO / Sortie Numérique / SPI CS</td>
+                    <td><strong class="text-info-emphasis"><i class="bi bi-broadcast me-1"></i> Télémètre HC-SR04 (Broche TRIG)</strong></td>
+                    <td>Impulsion de déclenchement 10 &mu;s</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-primary">Pin 26</span></td>
+                    <td><strong>GPIO 17</strong></td>
+                    <td>UART2 TX / PWM</td>
+                    <td>Deuxième port série matériel</td>
+                    <td>3.3V Max</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-primary">Pin 27</span></td>
+                    <td><strong>GPIO 16</strong></td>
+                    <td>UART2 RX / PWM</td>
+                    <td>Deuxième port série matériel</td>
+                    <td>3.3V Max</td>
+                  </tr>
+                  <tr class="table-success-subtle">
+                    <td><span class="badge bg-success">Pin 28</span></td>
+                    <td><strong>GPIO 4</strong></td>
+                    <td>GPIO Numérique / Bus One-Wire / Touch 0</td>
+                    <td><strong class="text-success-emphasis"><i class="bi bi-thermometer-half me-1"></i> Capteur DHT11 Température/Humidité</strong></td>
+                    <td>Résistance Pull-Up 10k&Omega; recommandée</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-secondary">Pin 29</span></td>
+                    <td><strong>GPIO 0</strong></td>
+                    <td>Bouton BOOT / Sélection Mode Flash</td>
+                    <td>Passage en mode flashage firmware</td>
+                    <td>Tirée vers 3.3V au démarrage normal</td>
+                  </tr>
+                  <tr class="table-primary-subtle">
+                    <td><span class="badge bg-primary">Pin 30</span></td>
+                    <td><strong>GPIO 2</strong></td>
+                    <td>Sortie Numérique / LED Bleue Intégrée</td>
+                    <td><strong class="text-primary-emphasis"><i class="bi bi-lightbulb-fill me-1"></i> LED Intégrée (Blink / Statut Wi-Fi)</strong></td>
+                    <td>Reliée à la LED bleue de la carte</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Section 2 : Programmation et Interaction Matérielle -->
+          <article class="course-section" id="iot-programmation-materielle">
+            <h2><i class="bi bi-code-square text-primary"></i> 2. Programmation et Interaction Matérielle</h2>
+            
+            <h3>2.1. Environnements de Développement (IDE)</h3>
+            <ul>
+              <li><strong>Thonny IDE (MicroPython) :</strong> Environnement interactif léger permettant d'exécuter des instructions en direct sur le prompt REPL de l'ESP32 et de téléverser des scripts <code>main.py</code>.</li>
+              <li><strong>Arduino IDE (C++) :</strong> Environnement basé sur le compilateur GCC pour ESP32, idéal pour les bibliothèques industrielles et le code hautement optimisé.</li>
+            </ul>
+
+            <h3>2.2. Les 5 Composants au Programme Officiel 3STI</h3>
+            <div class="accordion my-3" id="accordionComposants">
+              
+              <!-- Composant 1 : LED & Buzzer -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingLedBuzzer">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLedBuzzer" aria-expanded="true" aria-controls="collapseLedBuzzer">
+                    <i class="bi bi-lightbulb-fill text-warning me-2"></i> <strong>1. Diode LED &amp; Buzzer Piézoélectrique (GPIO Digital OUT)</strong>
+                  </button>
+                </h2>
+                <div id="collapseLedBuzzer" class="accordion-collapse collapse show" aria-labelledby="headingLedBuzzer" data-bs-parent="#accordionComposants">
+                  <div class="accordion-body">
+                    <p><strong>Principe :</strong> Une broche GPIO configurée en sortie numérique délivre un état logique <code>1</code> (3.3V) ou <code>0</code> (0V). Une résistance de limitation (ex. 220&Omega; à 330&Omega;) est impérative en série avec la LED pour protéger la broche de l'ESP32 d'une surintensité.</p>
+                    <div class="row g-2">
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-filetype-py"></i> MicroPython (Thonny)</div>
+                        <pre><code class="language-python">from machine import Pin
+import time
+
+led = Pin(2, Pin.OUT)       # LED bleue intégrée
+buzzer = Pin(19, Pin.OUT)   # Buzzer d'alerte
+
+while True:
+    led.value(1)            # Allumer LED (3.3V)
+    buzzer.value(1)         # Activer son
+    time.sleep(0.5)
+    led.value(0)            # Éteindre (0V)
+    buzzer.value(0)
+    time.sleep(0.5)</code></pre>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-file-earmark-code"></i> C++ (Arduino IDE)</div>
+                        <pre><code class="language-cpp">const int PIN_LED = 2;
+const int PIN_BUZZER = 19;
+
+void setup() {
+  pinMode(PIN_LED, OUTPUT);
+  pinMode(PIN_BUZZER, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(PIN_LED, HIGH);
+  digitalWrite(PIN_BUZZER, HIGH);
+  delay(500);
+  digitalWrite(PIN_LED, LOW);
+  digitalWrite(PIN_BUZZER, LOW);
+  delay(500);
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Composant 2 : DHT11 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingDht">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDht" aria-expanded="false" aria-controls="collapseDht">
+                    <i class="bi bi-thermometer-half text-danger me-2"></i> <strong>2. Capteur Température &amp; Humidité DHT11 (Protocole One-Wire)</strong>
+                  </button>
+                </h2>
+                <div id="collapseDht" class="accordion-collapse collapse" aria-labelledby="headingDht" data-bs-parent="#accordionComposants">
+                  <div class="accordion-body">
+                    <p><strong>Principe :</strong> Le capteur transmet les mesures sur un seul fil de données numérique (protocole propriétaire <em>One-Wire</em>) sous la forme d'une trame séquentielle de 40 bits (Humidité entière/décimale, Température entière/décimale, Checksum de contrôle).</p>
+                    <div class="row g-2">
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-filetype-py"></i> MicroPython (Thonny)</div>
+                        <pre><code class="language-python">from machine import Pin
+import dht
+import time
+
+sensor = dht.DHT11(Pin(4))
+
+while True:
+    try:
+        sensor.measure()
+        temp = sensor.temperature()
+        hum = sensor.humidity()
+        print(f"T: {temp}°C | H: {hum}%")
+    except OSError as e:
+        print("Erreur de lecture DHT11")
+    time.sleep(2)</code></pre>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-file-earmark-code"></i> C++ (Arduino IDE)</div>
+                        <pre><code class="language-cpp">#include "DHT.h"
+#define DHTPIN 4
+#define DHTTYPE DHT11
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+}
+
+void loop() {
+  float h = dht.readHumidity();
+  float t = dht.readTemperature();
+  if (!isnan(h) &amp;&amp; !isnan(t)) {
+    Serial.printf("T: %.1f °C | H: %.1f %%\n", t, h);
+  }
+  delay(2000);
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Composant 3 : LDR -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingLdr">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLdr" aria-expanded="false" aria-controls="collapseLdr">
+                    <i class="bi bi-sun-fill text-warning me-2"></i> <strong>3. Photorésistance LDR (Entrée Analogique ADC 12-bit)</strong>
+                  </button>
+                </h2>
+                <div id="collapseLdr" class="accordion-collapse collapse" aria-labelledby="headingLdr" data-bs-parent="#accordionComposants">
+                  <div class="accordion-body">
+                    <p><strong>Principe :</strong> La résistance de la LDR diminue quand la luminosité augmente. Montée en diviseur de tension avec une résistance fixe de 10k&Omega;, elle produit une tension continue $V_{in} \in [0\text{V}, 3.3\text{V}]$. L'ADC 12 bits de l'ESP32 convertit cette tension en une valeur numérique entière comprise entre <strong>0 et 4095</strong> ($2^{12} - 1$).</p>
+                    <p class="small text-muted">Formule de conversion : $V = \frac{\text{Valeur ADC}}{4095} \times 3.3\text{ V}$.</p>
+                    <div class="row g-2">
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-filetype-py"></i> MicroPython (Thonny)</div>
+                        <pre><code class="language-python">from machine import Pin, ADC, PWM
+import time
+
+ldr = ADC(Pin(34))
+ldr.atten(ADC.ATTN_11DB)  # Plage complète 0 - 3.3V
+
+led_pwm = PWM(Pin(25), freq=1000)
+
+while True:
+    raw_val = ldr.read()  # 0 à 4095
+    # Variateur : plus il fait sombre, plus la LED brille
+    duty = 1023 - int(raw_val / 4)
+    led_pwm.duty(max(0, min(1023, duty)))
+    print(f"Lumière ADC: {raw_val} -> PWM: {duty}")
+    time.sleep(0.2)</code></pre>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-file-earmark-code"></i> C++ (Arduino IDE)</div>
+                        <pre><code class="language-cpp">const int PIN_LDR = 34;
+const int PIN_LED = 25;
+
+void setup() {
+  Serial.begin(115200);
+  ledcAttach(PIN_LED, 1000, 12); // ESP32 core v3: 1kHz, 12-bit
+}
+
+void loop() {
+  int adcVal = analogRead(PIN_LDR); // 0 à 4095
+  int duty = 4095 - adcVal;        // Inversion pour variateur
+  ledcWrite(PIN_LED, duty);
+  Serial.printf("LDR: %d -> PWM: %d\n", adcVal, duty);
+  delay(200);
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Composant 4 : HC-SR04 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingHc">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHc" aria-expanded="false" aria-controls="collapseHc">
+                    <i class="bi bi-broadcast text-info me-2"></i> <strong>4. Télémètre à Ultrasons HC-SR04 (Calcul de Distance)</strong>
+                  </button>
+                </h2>
+                <div id="collapseHc" class="accordion-collapse collapse" aria-labelledby="headingHc" data-bs-parent="#accordionComposants">
+                  <div class="accordion-body">
+                    <p><strong>Principe :</strong> L'ESP32 émet une impulsion de 10 &mu;s sur la broche <code>TRIG</code>. Le capteur émet une salve de 8 impulsions ultrasonores à 40 kHz. La broche <code>ECHO</code> reste à l'état haut pendant toute la durée de l'aller-retour de l'onde sonore (&Delta;t en &mu;s).</p>
+                    <p class="p-2 bg-body-secondary rounded font-monospace small">
+                      Distance (cm) = (Durée de l'écho en &mu;s &times; 0.0343 cm/&mu;s) / 2
+                    </p>
+                    <div class="row g-2">
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-filetype-py"></i> MicroPython (Thonny)</div>
+                        <pre><code class="language-python">from machine import Pin, time_pulse_us
+import time
+
+trig = Pin(5, Pin.OUT)
+echo = Pin(18, Pin.IN)
+
+def get_distance():
+    trig.value(0)
+    time.sleep_us(2)
+    trig.value(1)
+    time.sleep_us(10)
+    trig.value(0)
+    duration = time_pulse_us(echo, 1, 30000) # max 30ms
+    if duration > 0:
+        return (duration * 0.0343) / 2
+    return -1
+
+while True:
+    d = get_distance()
+    print(f"Distance obstacle : {d:.1f} cm")
+    time.sleep(0.5)</code></pre>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-file-earmark-code"></i> C++ (Arduino IDE)</div>
+                        <pre><code class="language-cpp">const int PIN_TRIG = 5;
+const int PIN_ECHO = 18;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_TRIG, OUTPUT);
+  pinMode(PIN_ECHO, INPUT);
+}
+
+void loop() {
+  digitalWrite(PIN_TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(PIN_TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(PIN_TRIG, LOW);
+  
+  long duration = pulseIn(PIN_ECHO, HIGH, 30000);
+  float distance = (duration * 0.0343) / 2;
+  Serial.printf("Distance : %.1f cm\n", distance);
+  delay(500);
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Composant 5 : Servomoteur SG90 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingServo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseServo" aria-expanded="false" aria-controls="collapseServo">
+                    <i class="bi bi-gear-wide-connected text-success me-2"></i> <strong>5. Servomoteur Miniature SG90 (Contrôle Angulaire PWM 50Hz)</strong>
+                  </button>
+                </h2>
+                <div id="collapseServo" class="accordion-collapse collapse" aria-labelledby="headingServo" data-bs-parent="#accordionComposants">
+                  <div class="accordion-body">
+                    <p><strong>Principe :</strong> Le servomoteur est asservi en position angulaire (de 0&deg; à 180&deg;) par un signal <strong>PWM périodique à 50 Hz</strong> (période de 20 ms). La largeur de l'impulsion positive détermine l'angle :</p>
+                    <ul>
+                      <li><strong>1.0 ms (0.5 ms à 1.0 ms) :</strong> Position 0&deg; (Butée gauche).</li>
+                      <li><strong>1.5 ms :</strong> Position 90&deg; (Position centrale neutre).</li>
+                      <li><strong>2.0 ms (2.0 ms à 2.5 ms) :</strong> Position 180&deg; (Butée droite).</li>
+                    </ul>
+                    <div class="row g-2">
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-filetype-py"></i> MicroPython (Thonny)</div>
+                        <pre><code class="language-python">from machine import Pin, PWM
+import time
+
+servo = PWM(Pin(13), freq=50) # Fréquence standard 50 Hz
+
+def set_angle(angle):
+    # En MicroPython 10-bit (0-1023) à 50Hz (20ms) :
+    # 0.5ms -> duty ~26 | 2.5ms -> duty ~128
+    duty = int(26 + (angle / 180) * 102)
+    servo.duty(duty)
+
+for a in [0, 45, 90, 135, 180, 90, 0]:
+    set_angle(a)
+    time.sleep(1)</code></pre>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="code-header"><i class="bi bi-file-earmark-code"></i> C++ (Arduino IDE)</div>
+                        <pre><code class="language-cpp">#include &lt;ESP32Servo.h&gt;
+
+Servo myServo;
+const int PIN_SERVO = 13;
+
+void setup() {
+  myServo.attach(PIN_SERVO, 500, 2400); // 500us à 2400us
+}
+
+void loop() {
+  for (int pos = 0; pos &lt;= 180; pos += 45) {
+    myServo.write(pos);
+    delay(1000);
+  }
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- Section 3 : Communication Réseau et Serveur Web Embarqué -->
+          <article class="course-section" id="iot-reseau-serveur-web">
+            <h2><i class="bi bi-globe-americas text-primary"></i> 3. Communication Sans Fil &amp; Serveur Web HTTP Embarqué</h2>
+            <p>
+              L'atout majeur de l'ESP32 est son contrôleur radio Wi-Fi intégré, qui lui permet de fonctionner selon deux modes principaux :
+            </p>
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary">
+                  <h5 class="fw-bold text-primary"><i class="bi bi-broadcast-pin me-1"></i> Mode Point d'Accès (Access Point - AP)</h5>
+                  <p class="small text-muted mb-0">
+                    L'ESP32 génère son propre réseau Wi-Fi local indépendant (ex: SSID <code>ESP32_Meteo</code>). Les smartphones et PC s'y connectent directement sans routeur ni box Internet.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary">
+                  <h5 class="fw-bold text-success"><i class="bi bi-router me-1"></i> Mode Client Réseau (Station - STA)</h5>
+                  <p class="small text-muted mb-0">
+                    L'ESP32 se connecte à la box ou au point d'accès Wi-Fi existant du lycée/maison en obtenant une adresse IP locale (via DHCP) pour communiquer avec les ordinateurs du réseau local.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <h3>3.1. Architecture du Serveur Web HTTP Embarqué</h3>
+            <p>
+              L'ESP32 écoute sur le <strong>Port TCP 80</strong> (protocole HTTP standard). Lorsqu'un utilisateur saisit l'adresse IP de l'ESP32 dans son navigateur (ex: <code>http://192.168.1.50/</code>) :
+            </p>
+            <ol>
+              <li>Le navigateur envoie une requête <strong>HTTP GET</strong>.</li>
+              <li>L'ESP32 effectue l'acquisition des capteurs en direct (DHT11, LDR, Ultrasons).</li>
+              <li>L'ESP32 génère dynamiquement une page web <strong>HTML5 / CSS3</strong> intégrant les valeurs télémétriques et des boutons de commande.</li>
+              <li>L'ESP32 renvoie la réponse HTTP au navigateur avec le code d'état <code>200 OK</code>.</li>
+              <li>Un clic sur un bouton d'action (ex: <code>GET /led/on</code> ou <code>GET /servo/open</code>) déclenche l'actionneur physique correspondant.</li>
+            </ol>
+          </article>
+
+          <!-- Section 4 : Simulateur Matériel Interactif ESP32 -->
+          <article class="course-section" id="iot-simulateur-interactif">
+            <h2><i class="bi bi-play-circle-fill text-success"></i> 4. Simulateur Interactif ESP32 &amp; Visualiseur de Code</h2>
+            <p>
+              Testez interactivement les 6 scénarios officiels de programmation matérielle de l'ESP32. Cliquez sur un composant pour simuler l'état physique, observer les graphes temps réel et consulter le code source correspondant en <strong>MicroPython (Thonny)</strong> et en <strong>C++ (Arduino IDE)</strong> :
+            </p>
+
+            <!-- Composant Simulateur ESP32 Multi-Scénarios -->
+            <div class="simulator-card my-4" id="esp32-live-simulator">
+              <div class="p-3 bg-dark text-white rounded-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge bg-danger p-2 rounded-circle" id="sim-status-led" style="width:14px; height:14px;"></span>
+                  <span class="fw-bold"><i class="bi bi-cpu me-1"></i> ESP32 SoC Live Simulator</span>
+                </div>
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-outline-light active" id="btn-lang-python"><i class="bi bi-filetype-py"></i> MicroPython</button>
+                  <button type="button" class="btn btn-outline-light" id="btn-lang-cpp"><i class="bi bi-file-earmark-code"></i> Arduino C++</button>
+                </div>
+              </div>
+
+              <!-- Menu des 6 scénarios -->
+              <div class="p-3 bg-body-tertiary border-bottom">
+                <label class="small text-muted fw-bold mb-2 text-uppercase">Sélectionnez le scénario pédagogique :</label>
+                <div class="d-flex flex-wrap gap-2" id="sim-scenario-selector">
+                  <button class="btn btn-sm btn-outline-primary active" data-scenario="1">1. LED &amp; Bouton (GPIO)</button>
+                  <button class="btn btn-sm btn-outline-primary" data-scenario="2">2. DHT11 Temp/Humidité</button>
+                  <button class="btn btn-sm btn-outline-primary" data-scenario="3">3. LDR &amp; PWM Dimmer</button>
+                  <button class="btn btn-sm btn-outline-primary" data-scenario="4">4. HC-SR04 Radar Ultrasons</button>
+                  <button class="btn btn-sm btn-outline-primary" data-scenario="5">5. Servomoteur SG90 (PWM)</button>
+                  <button class="btn btn-sm btn-outline-primary" data-scenario="6">6. Serveur Web &amp; Dashboard</button>
+                </div>
+              </div>
+
+              <!-- Zone d'interaction visuelle -->
+              <div class="p-4 border-bottom bg-body">
+                <div class="row g-4 align-items-center">
+                  
+                  <!-- Colonne Contrôles Virtuels -->
+                  <div class="col-md-5">
+                    <div class="p-3 border rounded-3 bg-body-tertiary" id="sim-interactive-controls">
+                      <!-- Rempli dynamiquement par js/iot.js -->
+                    </div>
+                  </div>
+
+                  <!-- Colonne Télémétrie & Console Série -->
+                  <div class="col-md-7">
+                    <div class="terminal-card bg-dark text-white p-3 rounded-3 font-monospace small" style="min-height: 200px; max-height: 250px; overflow-y: auto;" id="sim-serial-monitor">
+                      <div class="text-success">&gt; ESP32-WROOM-32 Booting (240MHz Xtensa Dual Core)...</div>
+                      <div class="text-info">&gt; Wi-Fi MAC: 24:6F:28:AB:CD:EF | Flash: 4MB SPI</div>
+                      <div class="text-muted">&gt; Prêt. En attente d'interaction matérielle...</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Zone Affichage du Code Source Dynamique -->
+              <div class="p-3 bg-dark text-white rounded-bottom">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-muted text-uppercase fw-bold" id="sim-code-label">Code Source du Scénario (MicroPython) :</span>
+                  <button class="btn btn-sm btn-outline-secondary py-0 px-2" id="btn-copy-code" title="Copier le code"><i class="bi bi-clipboard"></i> Copier</button>
+                </div>
+                <pre class="m-0"><code class="language-python" id="sim-code-content"># Le code source interactif s'affichera ici</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- Boutons de Pagination Bas de Page -->
+          <div class="course-pagination mt-5 pt-4 border-top">
+            <a href="index.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Accueil</a>
+            <a href="01-iot-exercices.html" class="pagination-btn">Exercices IoT &amp; TP <i class="bi bi-pencil-square"></i></a>
+            <a href="01-se.html" class="pagination-btn">Suivant : 02. Systèmes d'Exploitation <i class="bi bi-arrow-right"></i></a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted fs-5"></i></span>
+            <input type="text" class="form-control form-control-lg border-0 shadow-none" id="searchInput" placeholder="Rechercher une notion IoT, ESP32, GPIO, DHT11, PWM, etc...">
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="searchResults" class="search-results-list">
+            <div class="text-center text-muted py-4 small">Tapez un mot-clé pour lancer la recherche instantanée...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom mt-5">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">&copy; 2024-2025 &bull; 3ème Sciences de l'Informatique (3STI) &bull; Tous droits réservés.</p>
+      <p class="small text-muted mb-0">Plateforme de Cours &amp; Travaux Pratiques conforme au programme officiel STI.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/highlight.min.js"></script>
+  
+  <!-- Scripts Communs & Spécifiques IoT -->
+  <script src="js/common.js"></script>
+  <script src="js/iot.js"></script>
+</body>
+</html>

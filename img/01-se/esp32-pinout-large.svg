@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#151d30"/>
+    </linearGradient>
+    <linearGradient id="pcbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#182234"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="50%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="960" rx="16" fill="url(#bgDark)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Title & Header -->
+  <text x="600" y="45" text-anchor="middle" fill="#ffffff" font-family="'Outfit', system-ui, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.5">
+    BROCHAGE OFFICIEL • ESP32 NodeMCU DevKit V1 (30 Broches)
+  </text>
+  <text x="600" y="75" text-anchor="middle" fill="#94a3b8" font-family="'Outfit', system-ui, sans-serif" font-size="15" font-weight="500">
+    Guide de Câblage Pédagogique 3STI • Grands Caractères Haute Visibilité
+  </text>
+
+  <!-- Legend Bar -->
+  <g transform="translate(60, 95)">
+    <rect width="1080" height="46" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+    
+    <!-- Legend item 1 : Power -->
+    <rect x="25" y="13" width="20" height="20" rx="5" fill="#ef4444"/>
+    <text x="55" y="28" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">Alimentation (3.3V / VIN / GND)</text>
+
+    <!-- Legend item 2 : ADC -->
+    <rect x="320" y="13" width="20" height="20" rx="5" fill="#f59e0b"/>
+    <text x="350" y="28" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">ADC 12-bit (0 à 4095)</text>
+
+    <!-- Legend item 3 : Digital GPIO / PWM -->
+    <rect x="580" y="13" width="20" height="20" rx="5" fill="#10b981"/>
+    <text x="610" y="28" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">GPIO / PWM (Servomoteur/LED)</text>
+
+    <!-- Legend item 4 : Bus I2C/SPI/UART -->
+    <rect x="880" y="13" width="20" height="20" rx="5" fill="#3b82f6"/>
+    <text x="910" y="28" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">Bus Série (I2C / SPI / UART)</text>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- CARTE CENTRALE ESP32 (Width: 260, Height: 750) -->
+  <!-- ============================================== -->
+  <g transform="translate(470, 160)">
+    <!-- PCB Board -->
+    <rect width="260" height="770" rx="18" fill="url(#pcbGrad)" stroke="#38bdf8" stroke-width="2.5"/>
+
+    <!-- Antenne PCB -->
+    <path d="M 40 30 Q 130 10 220 30" stroke="#eab308" stroke-width="4" fill="none"/>
+    <path d="M 50 45 Q 130 25 210 45" stroke="#eab308" stroke-width="4" fill="none"/>
+    <path d="M 60 60 Q 130 40 200 60" stroke="#eab308" stroke-width="4" fill="none"/>
+
+    <!-- Shield ESP-WROOM-32 -->
+    <rect x="35" y="90" width="190" height="210" rx="10" fill="url(#shieldGrad)" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="130" y="145" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="18" font-weight="900">ESP-WROOM-32</text>
+    <text x="130" y="175" text-anchor="middle" fill="#1e293b" font-family="sans-serif" font-size="14" font-weight="700">Wi-Fi &amp; Bluetooth BLE</text>
+    <text x="130" y="205" text-anchor="middle" fill="#334155" font-family="monospace" font-size="13" font-weight="700">Dual-Core 240 MHz</text>
+    <text x="130" y="235" text-anchor="middle" fill="#065f46" font-family="sans-serif" font-size="13" font-weight="800">520 Ko SRAM • 4 Mo Flash</text>
+
+    <!-- LED Témoin GPIO 2 -->
+    <rect x="105" y="340" width="50" height="30" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="130" cy="355" r="7" fill="#38bdf8"/>
+    <text x="130" y="395" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="13" font-weight="800">LED (GPIO 2)</text>
+
+    <!-- Puce CP2102 USB/UART -->
+    <rect x="95" y="440" width="70" height="55" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+    <text x="130" y="472" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12" font-weight="700">CP2102</text>
+
+    <!-- Boutons EN et BOOT -->
+    <rect x="30" y="670" width="45" height="35" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="52" cy="687" r="8" fill="#ef4444"/>
+    <text x="52" y="655" text-anchor="middle" fill="#f87171" font-family="sans-serif" font-size="12" font-weight="800">EN (RST)</text>
+
+    <rect x="185" y="670" width="45" height="35" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="207" cy="687" r="8" fill="#3b82f6"/>
+    <text x="207" y="655" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="800">BOOT</text>
+
+    <!-- Port Micro-USB -->
+    <rect x="85" y="730" width="90" height="38" rx="6" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="105" y="742" width="50" height="18" rx="3" fill="#1e293b"/>
+    <text x="130" y="720" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="12" font-weight="700">Port USB 5V</text>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- BROCHES GAUCHE (Pins 1 à 15) - LIGNES ESPACÉES -->
+  <!-- ============================================== -->
+  
+  <!-- Pin 1 : 3.3V -->
+  <g transform="translate(30, 175)">
+    <rect width="400" height="38" rx="8" fill="#ef4444"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">3V3 • Sortie Alimentation 3.3V</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#ef4444" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#ef4444" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 2 : EN -->
+  <g transform="translate(30, 225)">
+    <rect width="400" height="38" rx="8" fill="#475569"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">EN • Reset Microcontrôleur (Actif bas)</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#475569" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 3 : GPIO 36 / VP -->
+  <g transform="translate(30, 275)">
+    <rect width="400" height="38" rx="8" fill="#d97706"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 36 (VP) • ADC1_CH0 (Entrée seule)</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#d97706" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 4 : GPIO 39 / VN -->
+  <g transform="translate(30, 325)">
+    <rect width="400" height="38" rx="8" fill="#d97706"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 39 (VN) • ADC1_CH3 (Entrée seule)</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#d97706" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 5 : GPIO 34 (LDR) -->
+  <g transform="translate(30, 375)">
+    <rect width="400" height="38" rx="8" fill="#b45309" stroke="#fef08a" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 34 • ADC1_CH6 [Capteur LDR]</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#b45309" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#fef08a" stroke="#b45309" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 6 : GPIO 35 -->
+  <g transform="translate(30, 425)">
+    <rect width="400" height="38" rx="8" fill="#d97706"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 35 • ADC1_CH7 (Entrée seule)</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#d97706" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 7 : GPIO 32 -->
+  <g transform="translate(30, 475)">
+    <rect width="400" height="38" rx="8" fill="#059669"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 32 • ADC1_CH4 / Touch 9 / PWM</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 8 : GPIO 33 -->
+  <g transform="translate(30, 525)">
+    <rect width="400" height="38" rx="8" fill="#059669"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 33 • ADC1_CH5 / Touch 8 / PWM</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 9 : GPIO 25 -->
+  <g transform="translate(30, 575)">
+    <rect width="400" height="38" rx="8" fill="#059669"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 25 • DAC 1 (Analog OUT) / PWM</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 10 : GPIO 26 -->
+  <g transform="translate(30, 625)">
+    <rect width="400" height="38" rx="8" fill="#059669"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 26 • DAC 2 (Analog OUT) / PWM</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 11 : GPIO 27 -->
+  <g transform="translate(30, 675)">
+    <rect width="400" height="38" rx="8" fill="#059669"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 27 • PWM / Touch 7 / ADC2</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 12 : GPIO 14 (Bouton) -->
+  <g transform="translate(30, 725)">
+    <rect width="400" height="38" rx="8" fill="#059669"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 14 • [Entrée Bouton] / PWM</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 13 : GPIO 12 -->
+  <g transform="translate(30, 775)">
+    <rect width="400" height="38" rx="8" fill="#059669"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 12 • PWM / Touch 5</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 14 : GPIO 13 (Servomoteur) -->
+  <g transform="translate(30, 825)">
+    <rect width="400" height="38" rx="8" fill="#047857" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 13 • PWM 50Hz [Servomoteur SG90]</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#047857" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#6ee7b7" stroke="#047857" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 15 : GND -->
+  <g transform="translate(30, 875)">
+    <rect width="400" height="38" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="800">GND • Masse de Référence (0V)</text>
+    <line x1="400" y1="19" x2="440" y2="19" stroke="#94a3b8" stroke-width="3"/>
+    <circle cx="440" cy="19" r="7" fill="#cbd5e1" stroke="#1e293b" stroke-width="3"/>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- BROCHES DROITE (Pins 16 à 30) - LIGNES ESPACÉES -->
+  <!-- ============================================== -->
+
+  <!-- Pin 16 : VIN 5V -->
+  <g transform="translate(770, 175)">
+    <rect width="400" height="38" rx="8" fill="#ef4444"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">VIN • Entrée Alimentation 5V (USB/Ext)</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#ef4444" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#ef4444" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 17 : GND -->
+  <g transform="translate(770, 225)">
+    <rect width="400" height="38" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="800">GND • Masse de Référence (0V)</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#94a3b8" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#cbd5e1" stroke="#1e293b" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 18 : GPIO 23 -->
+  <g transform="translate(770, 275)">
+    <rect width="400" height="38" rx="8" fill="#2563eb"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 23 • SPI MOSI / PWM</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 19 : GPIO 22 (I2C SCL) -->
+  <g transform="translate(770, 325)">
+    <rect width="400" height="38" rx="8" fill="#2563eb"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 22 • I2C SCL (Horloge Bus I2C)</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 20 : TX0 -->
+  <g transform="translate(770, 375)">
+    <rect width="400" height="38" rx="8" fill="#4f46e5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 1 (TX0) • Moniteur Série UART</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#4f46e5" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 21 : RX0 -->
+  <g transform="translate(770, 425)">
+    <rect width="400" height="38" rx="8" fill="#4f46e5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 3 (RX0) • Moniteur Série UART</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#4f46e5" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 22 : GPIO 21 (I2C SDA) -->
+  <g transform="translate(770, 475)">
+    <rect width="400" height="38" rx="8" fill="#2563eb"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 21 • I2C SDA (Données Bus I2C)</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 23 : GPIO 19 (Buzzer) -->
+  <g transform="translate(770, 525)">
+    <rect width="400" height="38" rx="8" fill="#059669"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 19 • [Buzzer Alerte] / SPI MISO</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 24 : GPIO 18 (HC-SR04 ECHO) -->
+  <g transform="translate(770, 575)">
+    <rect width="400" height="38" rx="8" fill="#059669" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 18 • [HC-SR04 ECHO] / SPI SCK</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#93c5fd" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 25 : GPIO 5 (HC-SR04 TRIG) -->
+  <g transform="translate(770, 625)">
+    <rect width="400" height="38" rx="8" fill="#059669" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 5 • [HC-SR04 TRIG] / PWM</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#059669" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#93c5fd" stroke="#059669" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 26 : TX2 -->
+  <g transform="translate(770, 675)">
+    <rect width="400" height="38" rx="8" fill="#4f46e5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 17 • UART2 TX2 / PWM</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#4f46e5" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 27 : RX2 -->
+  <g transform="translate(770, 725)">
+    <rect width="400" height="38" rx="8" fill="#4f46e5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 16 • UART2 RX2 / PWM</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#4f46e5" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 28 : GPIO 4 (DHT11) -->
+  <g transform="translate(770, 775)">
+    <rect width="400" height="38" rx="8" fill="#047857" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 4 • [Capteur DHT11 DATA] / Touch</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#047857" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#6ee7b7" stroke="#047857" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 29 : GPIO 0 -->
+  <g transform="translate(770, 825)">
+    <rect width="400" height="38" rx="8" fill="#475569"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 0 • Bouton Boot Flash / PWM</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#475569" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  </g>
+
+  <!-- Pin 30 : GPIO 2 (LED) -->
+  <g transform="translate(770, 875)">
+    <rect width="400" height="38" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800">GPIO 2 • [LED Bleue Intégrée] / PWM</text>
+    <line x1="0" y1="19" x2="-40" y2="19" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="-40" cy="19" r="7" fill="#93c5fd" stroke="#2563eb" stroke-width="3"/>
+  </g>
+</svg>
