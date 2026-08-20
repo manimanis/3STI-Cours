@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chapitre 2 : Systèmes d'Exploitation (SE) | 3STI</title>
-  <meta name="description" content="Cours complet sur les Systèmes d'Exploitation (SE) pour les élèves de 3ème Sciences de l'Informatique : Architecture, Noyaux, Typologie, Gestion des Processus et Mémoire, Séquence de Boot, Virtualisation et Sécurité.">
-  
+  <meta name="description"
+    content="Cours complet et officiel sur les Systèmes d'Exploitation (SE) pour la section 3ème Sciences de l'Informatique : Définition, Rôle, Architecture en couches, Typologie, Séquence de Boot, Virtualisation et Sécurité.">
+
   <!-- CSS CDN Libraries -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
-  
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+
   <!-- CSS Commun -->
   <link rel="stylesheet" href="css/common.css">
 </head>
+
 <body>
 
   <!-- Barre de Navigation Commune -->
@@ -22,28 +26,37 @@
       <a class="navbar-brand brand-badge" href="index.html">
         <i class="bi bi-cpu-fill"></i> 3STI Cours
       </a>
-      
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarMain">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> 01. IoT &amp; Embarqué</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-se.html"><i class="bi bi-motherboard"></i> 02. Systèmes d'Exploitation</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 03. Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 04. Web HTML/CSS/JS</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 05. BDR &amp; SQL</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i>
+              Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-se.html"><i
+                class="bi bi-motherboard"></i> SE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i
+                class="bi bi-diagram-3"></i> Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i>
+              Web</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i>
+              BDR</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i
+                class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
 
         <div class="d-flex align-items-center gap-2">
-          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal"
+            data-bs-target="#searchModal">
             <i class="bi bi-search"></i>
             <span class="d-none d-md-inline">Rechercher...</span>
           </button>
-          
+
           <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
             <i class="bi bi-moon-stars-fill text-primary"></i>
           </button>
@@ -55,7 +68,7 @@
   <!-- Contenu Principal -->
   <main class="main-wrapper">
     <div class="container">
-      
+
       <!-- En-tête du Chapitre & Fil d'Ariane -->
       <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
@@ -66,11 +79,13 @@
 
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <div>
-          <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fw-bold mb-2">
+          <span
+            class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fw-bold mb-2">
             <i class="bi bi-motherboard me-1"></i> Domaine 1.B &bull; Systèmes, Technologies et Internet
           </span>
           <h1 class="h2 text-heading fw-bold mb-1">Chapitre 2 : Systèmes d'Exploitation (SE)</h1>
-          <p class="text-muted mb-0">Architecture du Noyau &bull; Typologie des SE &bull; Gestion des Ressources &bull; Virtualisation &amp; Sécurité</p>
+          <p class="text-muted mb-0">Définition &amp; Rôle &bull; Fonctions &amp; Composants Internes &bull; Typologie
+            &bull; Boot &amp; Virtualisation &bull; Sécurité &amp; Protection</p>
         </div>
         <div class="d-flex gap-2">
           <a href="01-se.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">
@@ -84,7 +99,7 @@
 
       <!-- Layout Grille 2 Colonnes : Sommaire + Contenu -->
       <div class="row g-4">
-        
+
         <!-- Sommaire Latéral (TOC) -->
         <div class="col-lg-3 d-none d-lg-block">
           <div class="toc-sidebar">
@@ -94,68 +109,265 @@
             <nav id="toc-list" class="d-flex flex-column gap-1">
               <!-- Rempli dynamiquement par js/common.js -->
             </nav>
+
+            <div class="mt-4 p-3 bg-body-tertiary rounded-3 border">
+              <h6 class="fw-bold small mb-2 text-primary"><i class="bi bi-mortarboard-fill me-1"></i> Activités
+                Associées</h6>
+              <ul class="list-unstyled small text-muted mb-3">
+                <li class="mb-1"><i class="bi bi-check2-square text-success me-1"></i> QCM 20 Questions</li>
+                <li class="mb-1"><i class="bi bi-link-45deg text-info me-1"></i> Exercices d'Association</li>
+                <li class="mb-1"><i class="bi bi-shield-exclamation text-danger me-1"></i> Études de Cas &amp; Malwares
+                </li>
+                <li><i class="bi bi-terminal text-warning me-1"></i> 5 Ateliers Pratiques CLI</li>
+              </ul>
+              <a href="01-se-exercices.html" class="btn btn-sm btn-outline-primary w-100 fw-bold">
+                <i class="bi bi-pencil-square me-1"></i> Ouvrir les Exercices
+              </a>
+            </div>
           </div>
         </div>
 
         <!-- Contenu du Cours -->
         <div class="col-lg-9 course-content">
 
-          <!-- Section 1 : Concepts & Rôle du Système d'Exploitation -->
-          <article class="course-section" id="se-concepts-role">
-            <h2><i class="bi bi-cpu-fill text-primary"></i> 1. Rôle et Architecture d'un Système d'Exploitation</h2>
+          <!-- CHAPITRE 1 : DÉFINITION, RÔLE ET ARCHITECTURE -->
+          <article class="course-section" id="se-definition-role">
+            <h2><i class="bi bi-cpu-fill text-primary"></i> 1. Définition, Rôle et Architecture d'un SE</h2>
+
+            <h3>1.1. Qu'est-ce qu'un Système d'Exploitation ?</h3>
             <p>
-              Le <strong>Système d'Exploitation</strong> (<em>Operating System - OS</em>) est le logiciel fondamental qui s'exécute directement au contact du matériel. Il joue un double rôle essentiel :
+              Un <strong>Système d'Exploitation</strong> (<em>Operating System - OS</em>) est le logiciel fondamental
+              (logiciel de base) qui s'exécute dès le démarrage de l'ordinateur. Il agit comme un <strong>intermédiaire
+                indispensable</strong> entre :
             </p>
-            <ol>
-              <li><strong>Couche d'abstraction matérielle (HAL) :</strong> Il masque la complexité technique des composants physiques (processeurs, disques, cartes graphiques) et offre aux logiciels applicatifs une interface de programmation standardisée (<em>API / Appels système</em>).</li>
-              <li><strong>Gestionnaire et arbitre des ressources :</strong> Il alloue équitablement le temps de calcul CPU, la mémoire vive (RAM), l'espace de stockage et les périphériques entre les différents programmes concurrents en garantissant leur isolation et leur sécurité.</li>
-            </ol>
+            <ul>
+              <li>Le <strong>matériel</strong> (<em>Hardware</em> : processeur, mémoire vive, disques, périphériques).
+              </li>
+              <li>Les <strong>applications</strong> (<em>Software</em> : navigateurs web, suites bureautiques, jeux,
+                outils de développement).</li>
+              <li>L'<strong>utilisateur</strong> (qui interagit via une interface visuelle GUI ou textuelle CLI).</li>
+            </ul>
 
             <!-- Figure Architecture du SE -->
             <figure class="figure-custom my-4">
-              <img src="img/01-se/se-architecture.jpg" alt="Architecture en couches d'un Système d'Exploitation" class="img-fluid rounded-3 shadow-sm border">
+              <img src="img/01-se/se-architecture.jpg" alt="Architecture en couches d'un Système d'Exploitation"
+                class="img-fluid rounded-3 shadow-sm border">
               <figcaption class="text-center text-muted small mt-2">
-                <i class="bi bi-layers-fill text-primary me-1"></i> <strong>Figure 2.1</strong> : Architecture en couches (Matériel &rarr; Noyau Kernel &rarr; Pilotes Drivers &rarr; Shell/GUI &rarr; Applications Utilisateur).
+                <i class="bi bi-layers-fill text-primary me-1"></i> <strong>Figure 2.1</strong> : Architecture en
+                couches (Matériel &rarr; Noyau Kernel &rarr; Pilotes Drivers &rarr; Shell/GUI &rarr; Applications
+                Utilisateur).
               </figcaption>
             </figure>
 
-            <h3>1.1. Les Composants Clés d'un SE</h3>
+            <h3>1.2. Les Fonctions et Services Principaux du SE</h3>
+            <p>
+              Le SE fournit des services essentiels pour garantir le bon fonctionnement de la machine :
+            </p>
+
+            <!-- Figure Fonctions et Services du SE -->
+            <figure class="figure-custom my-4">
+              <img src="img/01-se/se-fonctions-services.jpg"
+                alt="Fonctions et Services Principaux d'un Système d'Exploitation"
+                class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-diagram-3-fill text-primary me-1"></i> <strong>Figure 2.2</strong> : Fonctions et
+                Services Principaux d'un Système d'Exploitation.
+              </figcaption>
+            </figure>
+
             <div class="row g-3 my-2">
               <div class="col-md-6">
                 <div class="p-3 border rounded-3 bg-body-tertiary h-100">
-                  <h5 class="fw-bold text-primary"><i class="bi bi-shield-lock-fill me-1"></i> Le Noyau (Kernel)</h5>
+                  <h5 class="fw-bold text-primary mb-2"><i class="bi bi-cpu me-2"></i>1. Gestion du processeur (CPU) et
+                    des processus</h5>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li>Alloue le temps d'exécution du processeur aux différents programmes actifs.</li>
+                    <li>Gère l'ordonnancement (<em>scheduling</em>) et l'exécution concurrente (multitâche).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-success mb-2"><i class="bi bi-memory me-2"></i>2. Gestion de la mémoire vive
+                    (RAM)</h5>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li>Alloue des zones mémoire à chaque application lors de son chargement.</li>
+                    <li>Empêche une application d'écraser la mémoire réservée à une autre ou au système.</li>
+                    <li>Met en œuvre le mécanisme de <strong>mémoire virtuelle</strong> (<em>fichier d'échange /
+                        swap</em>) en cas de saturation de la RAM.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-info mb-2"><i class="bi bi-printer me-2"></i>3. Gestion des périphériques
+                    d'entrée/sortie (E/S)</h5>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li>Assure la communication avec les composants matériels grâce aux <strong>pilotes</strong>
+                      (<em>drivers</em>).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-warning-emphasis mb-2"><i class="bi bi-folder2-open me-2"></i>4. Gestion du
+                    système de fichiers et du stockage</h5>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li>Organise les données sous forme arborescente (dossiers et fichiers).</li>
+                    <li>Gère les systèmes de fichiers (NTFS, FAT32, ext4, exFAT...).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-danger mb-2"><i class="bi bi-shield-lock me-2"></i>5. Gestion de la sécurité
+                    et des utilisateurs</h5>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li>Contrôle les accès (authentification par mot de passe, biométrie).</li>
+                    <li>Applique les droits et permissions d'accès aux fichiers et aux ressources.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-secondary mb-2"><i class="bi bi-window-split me-2"></i>6. Interface
+                    Utilisateur</h5>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li><strong>GUI</strong> (<em>Graphical User Interface</em>) : fenêtres, icônes, boutons (ex. Bureau
+                      Windows, GNOME).</li>
+                    <li><strong>CLI</strong> (<em>Command Line Interface</em>) : terminal, invite de commandes (ex.
+                      Bash, PowerShell).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="mt-4">1.3. Les Composants Internes d'un SE</h3>
+            <p>
+              L'architecture interne d'un système d'exploitation s'articule autour de 4 composants essentiels :
+            </p>
+
+            <!-- Figure Composants Internes du SE -->
+            <figure class="figure-custom my-4">
+              <img src="img/01-se/se-composants-internes.jpg"
+                alt="Les 4 Composants Internes d'un Système d'Exploitation"
+                class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-diagram-3-fill text-primary me-1"></i> <strong>Figure 2.3</strong> : Les 4 composants
+                internes d'un SE (Noyau / Kernel Ring 0, Shell / Interpréteur, Pilotes / Drivers et Utilitaires
+                système).
+              </figcaption>
+            </figure>
+
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-primary"><i class="bi bi-shield-shaded me-1"></i> Le Noyau (Kernel)</h5>
                   <p class="small text-muted mb-0">
-                    C&oelig;ur du système chargé en RAM au démarrage et restant en mémoire en permanence. Il s'exécute en <strong>Mode Privilégié (Ring 0 / Kernel Mode)</strong> avec un accès illimité aux registres processeur et aux périphériques.
+                    Le cœur du système chargé en permanence en mémoire vive. Il gère directement les ressources
+                    matérielles les plus critiques (CPU, mémoire, interruptions) et s'exécute en <strong>Mode Privilégié
+                      (Ring 0 / Kernel Mode)</strong>.
                   </p>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="p-3 border rounded-3 bg-body-tertiary h-100">
-                  <h5 class="fw-bold text-success"><i class="bi bi-terminal-split me-1"></i> Les Interfaces Utilisateur (UI)</h5>
+                  <h5 class="fw-bold text-success"><i class="bi bi-terminal-fill me-1"></i> Le Shell (Interpréteur)</h5>
                   <p class="small text-muted mb-0">
-                    Permettent le dialogue avec l'utilisateur : soit en mode graphique <strong>GUI</strong> (Bureau, fenêtres, tactile), soit en mode texte <strong>CLI</strong> (Interpréteur de commandes Shell / PowerShell / Bash).
+                    Interface permettant à l'utilisateur d'envoyer des instructions et d'exécuter des scripts textuels
+                    (ex: <code>Bash</code> sous Linux, <code>PowerShell</code> sous Windows).
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-info"><i class="bi bi-gear-wide-connected me-1"></i> Les Pilotes (Drivers)
+                  </h5>
+                  <p class="small text-muted mb-0">
+                    Programmes spécialisés traduisant les ordres génériques du SE en instructions compréhensibles par un
+                    matériel spécifique (carte graphique, imprimante, puce Wi-Fi).
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-warning-emphasis"><i class="bi bi-tools me-1"></i> Les Utilitaires Système
+                  </h5>
+                  <p class="small text-muted mb-0">
+                    Outils de diagnostic, gestionnaire des tâches, défragmentation, outils de sauvegarde et pare-feu
+                    assurant la maintenance quotidienne du système.
                   </p>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Section 2 : Typologie et Classification des SE -->
+          <!-- CHAPITRE 2 : TYPOLOGIE ET CLASSIFICATION -->
           <article class="course-section" id="se-typologie-classification">
-            <h2><i class="bi bi-grid-3x3-gap-fill text-primary"></i> 2. Typologie et Panorama des Systèmes d'Exploitation</h2>
+            <h2><i class="bi bi-grid-3x3-gap-fill text-primary"></i> 2. Typologie et Classification des SE</h2>
+
+            <h3>2.1. Classification selon le support matériel</h3>
             <p>
-              Les SE se classifient selon leurs capacités multi-tâches, multi-utilisateurs et le type de matériel ciblé. Cliquez sur chaque système pour afficher sa fiche technique détaillée :
+              Les SE sont optimisés pour les caractéristiques physiques et énergétiques des équipements cibles :
             </p>
 
-            <div class="row g-3 my-3">
+            <div class="table-responsive my-3">
+              <table class="table table-bordered table-hover align-middle small">
+                <thead class="table-primary">
+                  <tr>
+                    <th scope="col" style="width: 28%;">Catégorie</th>
+                    <th scope="col">Caractéristiques Principales</th>
+                    <th scope="col" style="width: 32%;">Exemples Représentatifs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-display me-1 text-primary"></i> SE pour Ordinateurs (PC /
+                      Serveurs)</td>
+                    <td>Architectures puissantes (x86/x64, ARM). Gestion multitâche lourde, multi-écrans, périphériques
+                      variés.</td>
+                    <td><strong>Microsoft Windows</strong> (10, 11, Server), <strong>GNU/Linux</strong> (Ubuntu, Debian,
+                      Fedora), <strong>macOS</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-phone me-1 text-success"></i> SE pour Mobiles &amp; Tablettes
+                    </td>
+                    <td>Optimisés pour écrans tactiles, connectivité sans fil (4G/5G, Wi-Fi, Bluetooth) et économie de
+                      batterie.</td>
+                    <td><strong>Android</strong> (Google), <strong>iOS / iPadOS</strong> (Apple)</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-smartwatch me-1 text-warning-emphasis"></i> SE Embarqués
+                      (Embedded OS)</td>
+                    <td>Systèmes compacts intégrés (objets connectés, automobile, électroménager). Souvent à contraintes
+                      temps réel.</td>
+                    <td><strong>WatchOS</strong> (montres), <strong>tvOS</strong> (TV), <strong>QNX</strong>
+                      (automobile/industrie), <strong>FreeRTOS</strong>, <strong>Tizen</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Grille Interactive des SE (Cliquez pour afficher les fiches détaillées) -->
+            <h4 class="h6 text-muted text-uppercase fw-bold mt-4 mb-3">
+              <i class="bi bi-hand-index-thumb me-1"></i> Fiches Techniques Interactives (Cliquez sur un système)
+            </h4>
+            <div class="row g-3 my-2">
               <!-- Carte Windows -->
               <div class="col-md-4">
                 <div class="card card-custom h-100 os-card cursor-pointer" data-os="windows">
-                  <img src="img/01-se/se-windows.jpg" class="card-img-top p-3 bg-body-secondary" style="height: 120px; object-fit: contain;" alt="Windows">
+                  <img src="img/01-se/se-windows.jpg" class="card-img-top p-3 bg-body-secondary"
+                    style="height: 120px; object-fit: contain;" alt="Windows">
                   <div class="card-body">
                     <h5 class="card-title fw-bold text-primary mb-1">Microsoft Windows</h5>
                     <span class="badge bg-primary-subtle text-primary mb-2">PC &bull; Propriétaire</span>
-                    <p class="card-text small text-muted">Système grand public et entreprise dominant sur ordinateurs x86/x64.</p>
+                    <p class="card-text small text-muted">Système grand public et entreprise dominant sur ordinateurs
+                      x86/x64.</p>
                   </div>
                 </div>
               </div>
@@ -163,11 +375,13 @@
               <!-- Carte Linux -->
               <div class="col-md-4">
                 <div class="card card-custom h-100 os-card cursor-pointer" data-os="linux">
-                  <img src="img/01-se/se-linux.jpg" class="card-img-top p-3 bg-body-secondary" style="height: 120px; object-fit: contain;" alt="Linux">
+                  <img src="img/01-se/se-linux.jpg" class="card-img-top p-3 bg-body-secondary"
+                    style="height: 120px; object-fit: contain;" alt="Linux">
                   <div class="card-body">
                     <h5 class="card-title fw-bold text-success mb-1">GNU / Linux</h5>
                     <span class="badge bg-success-subtle text-success mb-2">Serveur &bull; Open-Source</span>
-                    <p class="card-text small text-muted">Système libre, modulaire et hautement sécurisé (Ubuntu, Debian, RedHat).</p>
+                    <p class="card-text small text-muted">Système libre, modulaire et hautement sécurisé (Ubuntu,
+                      Debian, RedHat).</p>
                   </div>
                 </div>
               </div>
@@ -175,11 +389,13 @@
               <!-- Carte macOS -->
               <div class="col-md-4">
                 <div class="card card-custom h-100 os-card cursor-pointer" data-os="macos">
-                  <img src="img/01-se/se-macos.jpg" class="card-img-top p-3 bg-body-secondary" style="height: 120px; object-fit: contain;" alt="macOS">
+                  <img src="img/01-se/se-macos.jpg" class="card-img-top p-3 bg-body-secondary"
+                    style="height: 120px; object-fit: contain;" alt="macOS">
                   <div class="card-body">
                     <h5 class="card-title fw-bold text-dark mb-1">Apple macOS</h5>
                     <span class="badge bg-secondary-subtle text-secondary mb-2">Station UNIX &bull; Apple</span>
-                    <p class="card-text small text-muted">Système UNIX certifié optimisé pour le matériel Apple Silicon ARM.</p>
+                    <p class="card-text small text-muted">Système UNIX certifié optimisé pour le matériel Apple Silicon
+                      ARM.</p>
                   </div>
                 </div>
               </div>
@@ -187,11 +403,13 @@
               <!-- Carte Android -->
               <div class="col-md-4">
                 <div class="card card-custom h-100 os-card cursor-pointer" data-os="android">
-                  <img src="img/01-se/se-android.svg" class="card-img-top p-3 bg-body-secondary" style="height: 120px; object-fit: contain;" alt="Android">
+                  <img src="img/01-se/se-android.svg" class="card-img-top p-3 bg-body-secondary"
+                    style="height: 120px; object-fit: contain;" alt="Android">
                   <div class="card-body">
                     <h5 class="card-title fw-bold text-success mb-1">Google Android</h5>
                     <span class="badge bg-success-subtle text-success mb-2">Mobile &bull; AOSP / Linux</span>
-                    <p class="card-text small text-muted">SE mobile le plus déployé au monde sur smartphones et tablettes tactiles.</p>
+                    <p class="card-text small text-muted">SE mobile le plus déployé au monde sur smartphones et
+                      tablettes tactiles.</p>
                   </div>
                 </div>
               </div>
@@ -199,11 +417,13 @@
               <!-- Carte iOS -->
               <div class="col-md-4">
                 <div class="card card-custom h-100 os-card cursor-pointer" data-os="ios">
-                  <img src="img/01-se/se-ios.svg" class="card-img-top p-3 bg-body-secondary" style="height: 120px; object-fit: contain;" alt="iOS">
+                  <img src="img/01-se/se-ios.svg" class="card-img-top p-3 bg-body-secondary"
+                    style="height: 120px; object-fit: contain;" alt="iOS">
                   <div class="card-body">
                     <h5 class="card-title fw-bold text-info mb-1">Apple iOS</h5>
                     <span class="badge bg-info-subtle text-info mb-2">Mobile &bull; iPhone/iPad</span>
-                    <p class="card-text small text-muted">Système mobile sécurisé avec bac à sable applicatif (Sandboxing).</p>
+                    <p class="card-text small text-muted">Système mobile sécurisé avec bac à sable applicatif
+                      (Sandboxing).</p>
                   </div>
                 </div>
               </div>
@@ -211,133 +431,574 @@
               <!-- Carte FreeRTOS -->
               <div class="col-md-4">
                 <div class="card card-custom h-100 os-card cursor-pointer" data-os="freertos">
-                  <img src="img/01-se/se-freertos.svg" class="card-img-top p-3 bg-body-secondary" style="height: 120px; object-fit: contain;" alt="FreeRTOS">
+                  <img src="img/01-se/se-freertos.svg" class="card-img-top p-3 bg-body-secondary"
+                    style="height: 120px; object-fit: contain;" alt="FreeRTOS">
                   <div class="card-body">
                     <h5 class="card-title fw-bold text-warning mb-1">FreeRTOS / QNX</h5>
                     <span class="badge bg-warning-subtle text-warning mb-2">Temps Réel &bull; IoT / Auto</span>
-                    <p class="card-text small text-muted">Micro-noyaux temps réel déterministes pour microcontrôleurs et robots.</p>
+                    <p class="card-text small text-muted">Micro-noyaux temps réel déterministes pour microcontrôleurs et
+                      robots.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="mt-4">2.2. Classification selon la licence et le modèle de distribution</h3>
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-danger"><i class="bi bi-file-lock2-fill me-1"></i> Systèmes Propriétaires
+                    (Fermés)</h5>
+                  <p class="small text-muted mb-0">
+                    Le code source est secret. La redistribution et la modification sont interdites sans acquisition
+                    d'une licence commerciale accordée par l'éditeur (ex. <em>Microsoft Windows, Apple macOS, Apple
+                      iOS</em>).
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-success"><i class="bi bi-code-slash me-1"></i> Systèmes Libres / Open Source
+                  </h5>
+                  <p class="small text-muted mb-0">
+                    Le code source est public, accessible, librement modifiable et redistribuable selon des licences
+                    libres telles que la GPL (ex. <em>GNU/Linux, noyau Android AOSP</em>).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="mt-4">2.3. Classification selon le mode d'exécution et les utilisateurs</h3>
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-primary"><i class="bi bi-list-check me-1"></i> Monotâche vs Multitâche</h5>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li><strong>Monotâche :</strong> Une seule tâche est exécutée à la fois par le processeur (ex.
+                      <em>MS-DOS</em>).</li>
+                    <li><strong>Multitâche :</strong> Plusieurs programmes s'exécutent simultanément via le partage
+                      équitable du temps CPU (ex. <em>Linux, Windows</em>).</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-info"><i class="bi bi-people-fill me-1"></i> Monoutilisateur vs
+                    Multiutilisateur</h5>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li><strong>Monoutilisateur :</strong> Un seul compte utilisateur actif à la fois (ex. <em>DOS,
+                        Windows 95</em>).</li>
+                    <li><strong>Multiutilisateur :</strong> Plusieurs sessions et utilisateurs simultanés avec isolation
+                      stricte des données et des droits (ex. <em>Linux, Windows Server</em>).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Figure Classification selon la licence, les tâches et les utilisateurs -->
+            <figure class="figure-custom my-4">
+              <img src="img/01-se/se-licences-modes-execution.jpg"
+                alt="Classification des Systèmes d'Exploitation : Licences, Multitâche et Multiutilisateur"
+                class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-diagram-3-fill text-primary me-1"></i> <strong>Figure 2.4</strong> : Typologie des SE
+                selon le modèle de licence (Propriétaire vs Open Source), l'ordonnancement CPU (Monotâche vs Multitâche)
+                et la gestion des sessions (Monoutilisateur vs Multiutilisateur).
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- CHAPITRE 3 : DÉPLOIEMENT ET VIRTUALISATION -->
+          <article class="course-section" id="se-deploiement-virtualisation">
+            <h2><i class="bi bi-boxes text-primary"></i> 3. Déploiement et Virtualisation</h2>
+
+            <h3>3.1. La Séquence de Démarrage d'un Ordinateur (Boot Process)</h3>
+            <p>
+              Le démarrage d'un ordinateur suit une chaîne séquentielle rigoureuse garantissant l'intégrité du matériel
+              et le chargement sécurisé du noyau en mémoire :
+            </p>
+
+            <figure class="figure-custom my-4">
+              <img src="img/01-se/se-boot-sequence.jpg" alt="Séquence d'Amorçage PC"
+                class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-arrow-right-circle-fill text-danger me-1"></i> <strong>Figure 2.5</strong> : Séquence de
+                démarrage (Mise sous tension &rarr; POST Firmware UEFI/BIOS &rarr; Bootloader &rarr; Kernel SE &rarr;
+                Services).
+              </figcaption>
+            </figure>
+
+            <div class="row g-3 my-2">
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-body-tertiary text-center h-100">
+                  <span class="badge bg-danger mb-2">Étape 1</span>
+                  <h6 class="fw-bold">Mise sous tension</h6>
+                  <p class="small text-muted mb-0">La carte mère reçoit l'alimentation et émet le signal
+                    <code>Power Good</code>.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-body-tertiary text-center h-100">
+                  <span class="badge bg-warning text-dark mb-2">Étape 2</span>
+                  <h6 class="fw-bold">Auto-test POST</h6>
+                  <p class="small text-muted mb-0">Le firmware <strong>BIOS / UEFI</strong> vérifie le bon état de la
+                    RAM, du CPU et de la vidéo.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-body-tertiary text-center h-100">
+                  <span class="badge bg-info text-dark mb-2">Étape 3</span>
+                  <h6 class="fw-bold">Périphérique d'amorçage</h6>
+                  <p class="small text-muted mb-0">Lecture de la table de partition (<strong>MBR</strong> ou
+                    <strong>GPT</strong>) sur le disque/clé USB.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-body-tertiary text-center h-100">
+                  <span class="badge bg-primary mb-2">Étape 4</span>
+                  <h6 class="fw-bold">Chargeur (Bootloader)</h6>
+                  <p class="small text-muted mb-0">Exécution du chargeur : <strong>GRUB</strong> pour Linux,
+                    <strong>Windows Boot Manager</strong>.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-body-tertiary text-center h-100">
+                  <span class="badge bg-success mb-2">Étape 5</span>
+                  <h6 class="fw-bold">Chargement du Noyau</h6>
+                  <p class="small text-muted mb-0">Le noyau (<em>Kernel</em>) est copié en RAM et initialise les pilotes
+                    et services système.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-body-tertiary text-center h-100">
+                  <span class="badge bg-dark mb-2">Étape 6</span>
+                  <h6 class="fw-bold">Session Utilisateur</h6>
+                  <p class="small text-muted mb-0">Lancement du gestionnaire d'affichage et ouverture de la session /
+                    Bureau.</p>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="mt-4">3.2. La Virtualisation et les Machines Virtuelles (VM)</h3>
+            <p>
+              La <strong>Virtualisation</strong> est une technologie logicielle permettant d'exécuter un ou plusieurs
+              systèmes d'exploitation complets (<strong>systèmes invités</strong> / <em>Guest OS</em>) au-dessus d'un
+              système d'exploitation principal (<strong>système hôte</strong> / <em>Host OS</em>), de manière isolée et
+              sécurisée.
+            </p>
+
+            <!-- Figure Architecture de Virtualisation et Machines Virtuelles -->
+            <figure class="figure-custom my-4">
+              <img src="img/01-se/se-virtualisation-vm.jpg"
+                alt="Architecture de Virtualisation et Machines Virtuelles (VM)"
+                class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-diagram-3-fill text-primary me-1"></i> <strong>Figure 2.6</strong> : Architecture de
+                virtualisation de Type 2 (Système Hôte &rarr; Hyperviseur VirtualBox / VMware &rarr; Systèmes Invités
+                Linux &amp; Windows avec Instantanés / Snapshots).
+              </figcaption>
+            </figure>
+
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-primary"><i class="bi bi-hdd-rack me-1"></i> Hyperviseur de Type 1
+                    (Bare-Metal)</h5>
+                  <p class="small text-muted mb-0">
+                    S'exécute directement sur le matériel physique nu sans SE hôte intermédiaire. Utilisé dans les
+                    centres de données et serveurs Cloud (ex. <em>VMware ESXi, Proxmox VE, Microsoft Hyper-V
+                      Server</em>).
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-success"><i class="bi bi-laptop me-1"></i> Hyperviseur de Type 2 (Hôte)</h5>
+                  <p class="small text-muted mb-0">
+                    S'exécute sous forme d'application logicielle classique installée sur un SE hôte existant (ex.
+                    <em>Oracle VirtualBox, VMware Workstation Player</em>).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 border-start border-primary border-4 bg-body-tertiary rounded-end my-3">
+              <h5 class="fw-bold text-primary mb-1"><i class="bi bi-lightbulb-fill me-1"></i> Avantages Pédagogiques
+                &amp; Professionnels :</h5>
+              <ul class="small text-muted mb-0 ps-3">
+                <li><strong>Sécurité &amp; Isolation :</strong> Tester différents SE (ex: Linux sous Windows) sans
+                  risquer de corrompre sa machine physique.</li>
+                <li><strong>Instantanés (Snapshots) :</strong> Sauvegarder l'état exact de la VM à un instant $T$ pour
+                  un retour en arrière immédiat en cas d'erreur ou d'infection.</li>
+                <li><strong>Environnement de test :</strong> Analyser des logiciels suspects en environnement clos
+                  (<em>Sandbox</em>).</li>
+              </ul>
+            </div>
+
+            <div class="p-3 border-start border-warning border-4 bg-body-tertiary rounded-end my-3">
+              <h5 class="fw-bold text-warning-emphasis mb-1"><i class="bi bi-shield-check me-1"></i> Règle d'Or de la
+                Sauvegarde : La Règle 3-2-1</h5>
+              <p class="small mb-0">
+                Conserver au minimum <strong>3 copies</strong> des données, sur <strong>2 technologies de stockage
+                  différentes</strong> (ex: NAS et Disque externe USB), avec au moins <strong>1 copie conservée hors
+                  site</strong> (Cloud chiffré ou site géographique distant).
+              </p>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 4 : SÉCURITÉ ET PROTECTION -->
+          <article class="course-section" id="se-securite-protection">
+            <h2><i class="bi bi-shield-fill-check text-danger"></i> 4. Sécurité et Protection du Système d'Exploitation
+            </h2>
+
+            <h3>4.1. Les Menaces Logicielles (Malwares)</h3>
+            <p>
+              Un <strong>Malware</strong> (logiciel malveillant) est un programme conçu pour infiltrer, endommager ou
+              voler des données sur un système informatique sans le consentement de l'utilisateur :
+            </p>
+
+            <!-- Figure Les 5 Principales Menaces Logicielles (Malwares) -->
+            <figure class="figure-custom my-4">
+              <img src="img/01-se/se-malwares.jpg" alt="Les 5 Principales Menaces Logicielles - Malwares"
+                class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-diagram-3-fill text-danger me-1"></i> <strong>Figure 2.7</strong> : Typologie et
+                exemples concrets des 5 principales menaces logicielles (Virus, Ver, Cheval de Troie, Rançongiciel et
+                Logiciel Espion).
+              </figcaption>
+            </figure>
+
+            <div class="row g-3 my-2">
+              <!-- 1. Virus -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <h5 class="fw-bold text-danger mb-0"><i class="bi bi-bug me-1"></i> 1. Virus</h5>
+                      <span class="badge bg-danger">Infection de Fichier</span>
+                    </div>
+                    <p class="small text-muted mb-2">
+                      Code malveillant qui s'attache à un programme ou un fichier légitime et se propage lors de son
+                      exécution par l'utilisateur.
+                    </p>
+                  </div>
+                  <div class="p-2 bg-body rounded border-start border-3 border-danger small">
+                    <strong class="text-danger"><i class="bi bi-info-circle me-1"></i> Exemples :</strong>
+                    <ul class="mb-0 ps-3 text-muted">
+                      <li>Macro-virus dissimulé dans un document Word/Excel (<code>.docm</code>, <code>.xlsm</code>).
+                      </li>
+                      <li>Virus contaminant des exécutables système (ex. <em>CIH/Chernobyl</em>, <em>Melissa</em>).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Ver (Worm) -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <h5 class="fw-bold text-warning-emphasis mb-0"><i class="bi bi-diagram-2 me-1"></i> 2. Ver (Worm)
+                      </h5>
+                      <span class="badge bg-warning text-dark">Propagation Réseau</span>
+                    </div>
+                    <p class="small text-muted mb-2">
+                      Programme autonome qui se propage automatiquement à travers le réseau sans intervention humaine.
+                    </p>
+                  </div>
+                  <div class="p-2 bg-body rounded border-start border-3 border-warning small">
+                    <strong class="text-warning-emphasis"><i class="bi bi-info-circle me-1"></i> Exemples :</strong>
+                    <ul class="mb-0 ps-3 text-muted">
+                      <li>Module de réplication réseau de <em>WannaCry</em> (exploitation du port SMB 445).</li>
+                      <li>Vers célèbres : <em>ILOVEYOU</em>, <em>Conficker</em>, <em>Blaster</em>, <em>Sasser</em>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Cheval de Troie (Trojan) -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <h5 class="fw-bold text-secondary mb-0"><i class="bi bi-mask me-1"></i> 3. Cheval de Troie
+                        (Trojan)</h5>
+                      <span class="badge bg-secondary">Camouflage &amp; Piège</span>
+                    </div>
+                    <p class="small text-muted mb-2">
+                      Logiciel en apparence inoffensif ou utile qui dissimule une charge malveillante créant une porte
+                      dérobée (<em>backdoor</em>).
+                    </p>
+                  </div>
+                  <div class="p-2 bg-body rounded border-start border-3 border-secondary small">
+                    <strong class="text-secondary"><i class="bi bi-info-circle me-1"></i> Exemples :</strong>
+                    <ul class="mb-0 ps-3 text-muted">
+                      <li>Faux document à double extension piégée : <code>Facture.pdf.exe</code>.</li>
+                      <li>Faux cracks/générateurs de clés de logiciels ou chevaux de Troie bancaires (<em>Zeus</em>,
+                        <em>Emotet</em>).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Rançongiciel (Ransomware) -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <h5 class="fw-bold text-danger mb-0"><i class="bi bi-file-earmark-lock me-1"></i> 4. Rançongiciel
+                        (Ransomware)</h5>
+                      <span class="badge bg-danger">Chiffrement &amp; Rançon</span>
+                    </div>
+                    <p class="small text-muted mb-2">
+                      Chiffre les données personnelles de l'utilisateur et exige le paiement d'une rançon financière
+                      pour les débloquer.
+                    </p>
+                  </div>
+                  <div class="p-2 bg-body rounded border-start border-3 border-danger small">
+                    <strong class="text-danger"><i class="bi bi-info-circle me-1"></i> Exemples :</strong>
+                    <ul class="mb-0 ps-3 text-muted">
+                      <li>Attaques massives : <em>WannaCry</em>, <em>Locky</em>, <em>CryptoLocker</em>, <em>Ryuk</em>.
+                      </li>
+                      <li>Fichiers renommés en <code>.locked</code>, <code>.crypto</code> avec demande de paiement en
+                        Bitcoin.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. Logiciel Espion (Spyware / Keylogger) -->
+              <div class="col-12">
+                <div class="p-3 border rounded-3 bg-body-tertiary">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h5 class="fw-bold text-info-emphasis mb-0"><i class="bi bi-eye-slash me-1"></i> 5. Logiciel Espion
+                      (Spyware / Keylogger)</h5>
+                    <span class="badge bg-info text-dark">Espionnage &amp; Vol de Données</span>
+                  </div>
+                  <p class="small text-muted mb-2">
+                    Collecte en arrière-plan des informations confidentielles (mots de passe, frappes de clavier,
+                    données bancaires) à l'insu de l'utilisateur.
+                  </p>
+                  <div class="p-2 bg-body rounded border-start border-3 border-info small">
+                    <strong class="text-info-emphasis"><i class="bi bi-info-circle me-1"></i> Exemples :</strong>
+                    <ul class="mb-0 ps-3 text-muted">
+                      <li><strong>Keyloggers :</strong> Enregistreurs de frappes capturant les identifiants et mots de
+                        passe au moment de la frappe.</li>
+                      <li><strong>Spywares / Adwares espions :</strong> Logiciels de surveillance furtive (ex.
+                        <em>Pegasus</em>, barres d'outils intrusives captant l'historique web).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="mt-4">4.2. Les Outils de Protection et Bonnes Pratiques</h3>
+            <p>
+              Pour se prémunir contre les cybermenaces et garantir l'intégrité du système, le SE s'appuie sur 4 piliers
+              de protection fondamentaux :
+            </p>
+
+            <!-- Figure Les 4 Outils de Protection du SE -->
+            <figure class="figure-custom my-4">
+              <img src="img/01-se/se-protection.jpg" alt="Les 4 Outils de Protection du Système d'Exploitation"
+                class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-shield-check text-success me-1"></i> <strong>Figure 2.8</strong> : Les 4 outils de
+                protection du Système d'Exploitation (Antivirus, Pare-feu, Gestion des privilèges et Mises à jour).
+              </figcaption>
+            </figure>
+
+            <div class="row g-3 my-2">
+              <!-- 1. Antivirus -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h5 class="fw-bold text-primary mb-1"><i class="bi bi-shield-check me-1"></i> 1. Antivirus /
+                      Antimalware</h5>
+                    <p class="small text-muted mb-2">
+                      Combine la <strong>détection par signature</strong> (comparaison avec une base de virus connus) et
+                      l'<strong>analyse heuristique / comportementale</strong> (surveillance en temps réel des actions
+                      suspectes).
+                    </p>
+                  </div>
+                  <div class="p-2 bg-body rounded border-start border-3 border-primary small">
+                    <strong class="text-primary"><i class="bi bi-info-circle me-1"></i> Exemples :</strong>
+                    <ul class="mb-0 ps-3 text-muted">
+                      <li><em>Windows Defender</em> (intégré au système d'exploitation).</li>
+                      <li>Solutions tierces : <em>ClamAV</em> (Open Source Linux), <em>Bitdefender</em>,
+                        <em>Malwarebytes</em>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Pare-feu -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h5 class="fw-bold text-success mb-1"><i class="bi bi-fire me-1"></i> 2. Le Pare-feu (Firewall)</h5>
+                    <p class="small text-muted mb-2">
+                      Surveille et filtre les paquets de données entrants et sortants du système selon des règles de
+                      sécurité basées sur les ports de communication (TCP/UDP) et les adresses IP.
+                    </p>
+                  </div>
+                  <div class="p-2 bg-body rounded border-start border-3 border-success small">
+                    <strong class="text-success"><i class="bi bi-info-circle me-1"></i> Exemples :</strong>
+                    <ul class="mb-0 ps-3 text-muted">
+                      <li><em>Pare-feu Windows Defender avec fonctions avancées</em> (console <code>wf.msc</code>).</li>
+                      <li>Pare-feu Linux <em>UFW</em> (ex: <code>sudo ufw allow 22/tcp</code> pour autoriser SSH).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Gestion des Privilèges -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h5 class="fw-bold text-warning-emphasis mb-1"><i class="bi bi-person-badge me-1"></i> 3. Gestion
+                      des Privilèges (Moindre Privilège)</h5>
+                    <p class="small text-muted mb-2">
+                      Séparation stricte du compte <strong>Administrateur / root</strong> (droits complets de
+                      modification) et des comptes <strong>Utilisateurs standards</strong> (droits restreints
+                      d'exécution).
+                    </p>
+                  </div>
+                  <div class="p-2 bg-body rounded border-start border-3 border-warning small">
+                    <strong class="text-warning-emphasis"><i class="bi bi-info-circle me-1"></i> Exemples :</strong>
+                    <ul class="mb-0 ps-3 text-muted">
+                      <li>Contrôle de compte d'utilisateur <strong>UAC</strong> sous Windows (invite de confirmation
+                        avec bouclier).</li>
+                      <li>Élévation ponctuelle de privilèges <strong><code>sudo</code></strong> et permissions
+                        <strong><code>chmod 600</code></strong> sous Linux.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Mises à Jour & Patches -->
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h5 class="fw-bold text-info mb-1"><i class="bi bi-arrow-repeat me-1"></i> 4. Mises à Jour &amp;
+                      Correctifs (Patches)</h5>
+                    <p class="small text-muted mb-2">
+                      Combler au plus vite les vulnérabilités de sécurité et failles (<em>CVE</em>) découvertes dans le
+                      noyau du SE et les logiciels applicatifs.
+                    </p>
+                  </div>
+                  <div class="p-2 bg-body rounded border-start border-3 border-info small">
+                    <strong class="text-info"><i class="bi bi-info-circle me-1"></i> Exemples :</strong>
+                    <ul class="mb-0 ps-3 text-muted">
+                      <li><strong>Windows Update :</strong> Correctifs mensuels de sécurité (<em>Patch Tuesday</em>).
+                      </li>
+                      <li>Commandes de maintenance Linux : <code>sudo apt update &amp;&amp; sudo apt upgrade</code>.
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Section 3 : Gestion des Ressources Matérielles -->
-          <article class="course-section" id="se-gestion-ressources">
-            <h2><i class="bi bi-hdd-network-fill text-primary"></i> 3. Gestion des Ressources Système</h2>
-            
-            <h3>3.1. Gestion des Processus &amp; Ordonnancement</h3>
-            <p>
-              Un <strong>Processus</strong> est un programme en cours d'exécution dans sa propre zone de mémoire. L'<strong>Ordonnanceur (Scheduler)</strong> du noyau attribue les c&oelig;urs du processeur aux différents processus en utilisant des politiques d'arbitrage :
-            </p>
-            <ul>
-              <li><strong>Tourniquet (Round-Robin) :</strong> Chaque processus reçoit un quantum de temps CPU fixe (ex: 10 ms).</li>
-              <li><strong>Par Priorités :</strong> Les processus système critiques (temps réel, interruptions) sont exécutés avant les applications bureautiques.</li>
-            </ul>
-
-            <!-- Figure Mémoire Virtuelle -->
-            <figure class="figure-custom my-4">
-              <img src="img/01-se/se-memoire-virtuelle.jpg" alt="Mémoire Virtuelle et Pagination" class="img-fluid rounded-3 shadow-sm border">
-              <figcaption class="text-center text-muted small mt-2">
-                <i class="bi bi-memory text-primary me-1"></i> <strong>Figure 2.2</strong> : Mémoire Virtuelle &amp; Pagination (Adresses virtuelles isolées &rarr; MMU &rarr; RAM physique / Swap sur Disque).
-              </figcaption>
-            </figure>
-
-            <h3>3.2. Mémoire Virtuelle &amp; Pagination</h3>
-            <p>
-              Grâce à l'unité de gestion mémoire matérielle (<strong>MMU</strong>), le SE offre à chaque programme l'illusion d'une mémoire contiguë gigantesque. La mémoire est découpée en <strong>Pages</strong> (ex: 4 Ko). En cas de saturation de la RAM physique, le SE transfère les pages inactives vers le fichier d'échange du disque (<strong>Swap / Paging</strong>).
-            </p>
-          </article>
-
-          <!-- Section 4 : Séquence d'Amorçage & Démarrage -->
-          <article class="course-section" id="se-sequence-boot">
-            <h2><i class="bi bi-power text-danger"></i> 4. Séquence d'Amorçage (Boot Sequence)</h2>
-            <p>
-              Le démarrage d'un ordinateur suit une chaîne séquentielle rigoureuse garantissant l'intégrité du matériel et du noyau :
-            </p>
-
-            <figure class="figure-custom my-4">
-              <img src="img/01-se/se-boot-sequence.jpg" alt="Séquence d'Amorçage PC" class="img-fluid rounded-3 shadow-sm border">
-              <figcaption class="text-center text-muted small mt-2">
-                <i class="bi bi-arrow-right-circle-fill text-danger me-1"></i> <strong>Figure 2.3</strong> : Séquence de démarrage (Mise sous tension &rarr; POST Firmware UEFI/BIOS &rarr; Bootloader &rarr; Kernel SE &rarr; Services).
-              </figcaption>
-            </figure>
-
-            <div class="row g-3">
-              <div class="col-md-3">
-                <div class="p-2 border rounded bg-body-tertiary text-center h-100">
-                  <span class="badge bg-danger mb-1">Étape 1</span>
-                  <div class="fw-bold small">Mise sous tension</div>
-                  <div class="text-muted" style="font-size:0.75rem;">Signal Power Good</div>
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="p-2 border rounded bg-body-tertiary text-center h-100">
-                  <span class="badge bg-warning text-dark mb-1">Étape 2</span>
-                  <div class="fw-bold small">Auto-test POST</div>
-                  <div class="text-muted" style="font-size:0.75rem;">UEFI / BIOS vérifie le matériel</div>
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="p-2 border rounded bg-body-tertiary text-center h-100">
-                  <span class="badge bg-primary mb-1">Étape 3</span>
-                  <div class="fw-bold small">Bootloader</div>
-                  <div class="text-muted" style="font-size:0.75rem;">GRUB / Windows Boot Mgr</div>
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="p-2 border rounded bg-body-tertiary text-center h-100">
-                  <span class="badge bg-success mb-1">Étape 4</span>
-                  <div class="fw-bold small">Noyau &amp; Services</div>
-                  <div class="text-muted" style="font-size:0.75rem;">Init / Systemd / Session</div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Section 5 : Virtualisation & Sauvegarde -->
-          <article class="course-section" id="se-virtualisation-sauvegarde">
-            <h2><i class="bi bi-boxes text-info"></i> 5. Virtualisation &amp; Stratégies de Sauvegarde</h2>
-            <p>
-              La <strong>Virtualisation</strong> permet d'exécuter plusieurs systèmes d'exploitation isolés (Machines Virtuelles - VM) sur une même machine physique à l'aide d'un <strong>Hyperviseur</strong> :
-            </p>
-            <ul>
-              <li><strong>Type 1 (Bare-Metal) :</strong> Installé directement sur le matériel (ex: VMware ESXi, Proxmox VE).</li>
-              <li><strong>Type 2 (Hosted) :</strong> Installé comme une application sur un SE existant (ex: Oracle VirtualBox, VMware Workstation).</li>
-            </ul>
-
-            <div class="p-3 border-start border-warning border-4 bg-body-tertiary rounded-end my-3">
-              <h5 class="fw-bold text-warning-emphasis mb-1"><i class="bi bi-shield-check me-1"></i> Règle d'Or de la Sauvegarde : La Règle 3-2-1</h5>
-              <p class="small mb-0">
-                Conserver <strong>3 copies</strong> des données, sur <strong>2 supports différents</strong> (ex: NAS et Disque externe USB), avec au moins <strong>1 copie conservée hors site</strong> (Cloud ou site distant) pour garantir la résilience en cas de sinistre physique.
-              </p>
-            </div>
-          </article>
-
-          <!-- Section 6 : Simulateur Interactif SE & Terminal CLI -->
+          <!-- SIMULATEUR CLI INTERACTIF -->
           <article class="course-section" id="se-terminal-interactif">
-            <h2><i class="bi bi-terminal-fill text-dark"></i> 6. Simulateur de Processus &amp; Terminal CLI</h2>
-            <p class="small text-muted">Interagissez avec le faux terminal Linux ci-dessous. Essayez les commandes : <code>help</code>, <code>ps</code>, <code>top</code>, <code>free</code>, <code>uname</code> ou <code>kill &lt;PID&gt;</code> :</p>
+            <h2><i class="bi bi-terminal-fill text-dark"></i> 5. Simulateur de Processus &amp; Terminal CLI</h2>
+            <p class="small text-muted">Interagissez avec le terminal virtuel Linux ci-dessous. Essayez les commandes :
+              <code>help</code>, <code>ps</code>, <code>top</code>, <code>free</code>, <code>uname</code> ou
+              <code>kill &lt;PID&gt;</code> :</p>
 
             <div class="card bg-dark text-white shadow-sm border-0 my-3">
               <div class="card-header bg-black d-flex justify-content-between align-items-center py-2">
-                <span class="small font-monospace text-success"><i class="bi bi-circle-fill text-danger me-1"></i><i class="bi bi-circle-fill text-warning me-1"></i><i class="bi bi-circle-fill text-success me-2"></i>Terminal Système d'Exploitation (CLI)</span>
+                <span class="small font-monospace text-success"><i class="bi bi-circle-fill text-danger me-1"></i><i
+                    class="bi bi-circle-fill text-warning me-1"></i><i
+                    class="bi bi-circle-fill text-success me-2"></i>Terminal Système d'Exploitation (CLI)</span>
                 <span class="badge bg-secondary font-monospace small">Linux Ubuntu 24.04 LTS</span>
               </div>
-              <div class="card-body p-3 font-monospace small" id="se-cli-output" style="min-height: 180px; max-height: 250px; overflow-y: auto;">
-                <div class="text-success">Bienvenue dans le simulateur CLI 3STI. Tapez 'help' pour voir les commandes.</div>
+              <div class="card-body p-3 font-monospace small" id="se-cli-output"
+                style="min-height: 180px; max-height: 250px; overflow-y: auto;">
+                <div class="text-success">Bienvenue dans le simulateur CLI 3STI. Tapez 'help' pour voir les commandes.
+                </div>
               </div>
               <div class="card-footer bg-black p-2 d-flex align-items-center">
                 <span class="text-success fw-bold font-monospace me-2">user@3sti-vm:~$</span>
-                <input type="text" id="se-cli-input" class="form-control form-control-sm bg-transparent border-0 text-white font-monospace shadow-none p-0" placeholder="Tapez une commande (ex: ps, top, free, uname)..." autocomplete="off">
+                <input type="text" id="se-cli-input"
+                  class="form-control form-control-sm bg-transparent border-0 text-white font-monospace shadow-none p-0"
+                  placeholder="Tapez une commande (ex: ps, top, free, uname)..." autocomplete="off">
               </div>
+            </div>
+          </article>
+
+          <!-- SECTION ATELIERS PRATIQUES RÉCAPITULATIFS -->
+          <article class="course-section" id="se-ateliers-pratiques">
+            <h2><i class="bi bi-wrench-adjustable-circle text-primary"></i> 6. Synthèse des Ateliers Pratiques (TP)</h2>
+            <p class="text-muted">
+              Le programme officiel STI comporte 5 ateliers pratiques d'exploration des services du SE à réaliser sur
+              machine :
+            </p>
+
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-primary mb-2">Atelier 1</span>
+                  <h6 class="fw-bold mb-1">Déploiement VM &amp; Snapshots</h6>
+                  <p class="small text-muted mb-0">Créer une VM Ubuntu sous VirtualBox, allouer RAM/Disque, configurer
+                    le média ISO et créer un instantané initial.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-success mb-2">Atelier 2</span>
+                  <h6 class="fw-bold mb-1">Surveillance Processus (Multitâche)</h6>
+                  <p class="small text-muted mb-0">Lister les PID sous Windows (<code>tasklist</code>,
+                    <code>taskkill</code>) et sous Linux (<code>top</code>, <code>ps aux</code>, <code>kill -9</code>).
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-info text-dark mb-2">Atelier 3</span>
+                  <h6 class="fw-bold mb-1">Utilisateurs, Rôles &amp; Permissions</h6>
+                  <p class="small text-muted mb-0">Créer des utilisateurs (<code>adduser</code>), manipuler les
+                    permissions (<code>chmod 600</code>) et tester le contrôle d'accès.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-danger mb-2">Atelier 4</span>
+                  <h6 class="fw-bold mb-1">Configuration Pare-feu (Firewall)</h6>
+                  <p class="small text-muted mb-0">Filtrer les ports sous Windows Defender (<code>wf.msc</code>) et sous
+                    Linux avec UFW (<code>ufw allow 22/tcp</code>, <code>ufw default deny</code>).</p>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="p-3 border rounded-3 bg-body-tertiary">
+                  <span class="badge bg-warning text-dark mb-2">Atelier 5</span>
+                  <h6 class="fw-bold mb-1">Diagnostic Système et Réseau en CLI</h6>
+                  <p class="small text-muted mb-0">Auditer la configuration avec <code>systeminfo</code> /
+                    <code>uname -a</code>, <code>ipconfig /all</code> / <code>ip a</code>, <code>ping 127.0.0.1</code>
+                    et <code>netstat</code> / <code>ss</code>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <a href="01-se-exercices.html" class="btn btn-primary btn-lg px-4 shadow-sm fw-bold">
+                <i class="bi bi-pencil-square me-2"></i> Accéder aux Exercices &amp; Ateliers Détaillés
+              </a>
             </div>
           </article>
 
           <!-- Boutons de Pagination Bas de Page -->
           <div class="course-pagination mt-5 pt-4 border-top">
-            <a href="01-iot.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Précédent : 01. IoT &amp; Embarqué</a>
-            <a href="01-se-exercices.html" class="pagination-btn">Exercices SE &amp; TP <i class="bi bi-pencil-square"></i></a>
+            <a href="01-iot.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Précédent : 01. IoT &amp;
+              Embarqué</a>
+            <a href="01-se-exercices.html" class="pagination-btn">Exercices SE &amp; TP <i
+                class="bi bi-pencil-square"></i></a>
             <a href="02-reseaux.html" class="pagination-btn">Suivant : 03. Réseaux <i class="bi bi-arrow-right"></i></a>
           </div>
 
@@ -380,13 +1041,15 @@
         <div class="modal-header border-0 pb-0">
           <div class="input-group">
             <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted fs-5"></i></span>
-            <input type="text" class="form-control form-control-lg border-0 shadow-none" id="searchInput" placeholder="Rechercher une notion SE, Noyau, Processus, Bootloader...">
+            <input type="text" class="form-control form-control-lg border-0 shadow-none" id="searchInput"
+              placeholder="Rechercher une notion SE, Noyau, Processus, Bootloader...">
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <div id="searchResults" class="search-results-list">
-            <div class="text-center text-muted py-4 small">Tapez un mot-clé pour lancer la recherche instantanée...</div>
+            <div class="text-center text-muted py-4 small">Tapez un mot-clé pour lancer la recherche instantanée...
+            </div>
           </div>
         </div>
       </div>
@@ -396,17 +1059,20 @@
   <!-- Pied de page -->
   <footer class="footer-custom mt-5">
     <div class="container text-center">
-      <p class="mb-1 fw-semibold">&copy; 2024-2025 &bull; 3ème Sciences de l'Informatique (3STI) &bull; Tous droits réservés.</p>
-      <p class="small text-muted mb-0">Plateforme de Cours &amp; Travaux Pratiques conforme au programme officiel STI.</p>
+      <p class="mb-1 fw-semibold">&copy; 2024-2025 &bull; 3ème Sciences de l'Informatique (3STI) &bull; Tous droits
+        réservés.</p>
+      <p class="small text-muted mb-0">Plateforme de Cours &amp; Travaux Pratiques conforme au programme officiel STI.
+      </p>
     </div>
   </footer>
 
   <!-- Scripts JS CDN -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/highlight.min.js"></script>
-  
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+
   <!-- Scripts Communs & Spécifiques SE -->
   <script src="js/common.js"></script>
   <script src="js/se.js"></script>
 </body>
+
 </html>

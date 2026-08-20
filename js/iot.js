@@ -494,188 +494,234 @@ void loop() {
   }
 
   // =========================================================================
-  // 2. APPLICATION VUE.JS POUR LE QCM IOT (01-iot-exercices.html)
+  // 2. INITIALISATION DU MOTEUR QCM IOT (4 EXERCICES DISTINCTS DE 5 QUESTIONS)
   // =========================================================================
-  const iotAppContainer = document.getElementById('iot-app');
-  if (iotAppContainer && window.Vue) {
-    const { createApp } = window.Vue;
-
-    createApp({
-      data() {
-        return {
-          submitted: false,
-          score: 0,
-          userAnswers: new Array(10).fill(null),
+  if (window.initQCMEngine) {
+    window.initQCMEngine('iot-app', {
+      groups: [
+        {
+          id: "ex1-qcm-fondamentaux-iot",
+          title: "Exercice 1 : Concepts Fondamentaux & Architecture IoT",
+          domain: "Définitions & MCU",
+          description: "Évaluez votre maîtrise des 4 piliers de l'IoT, du rôle du microcontrôleur et des caractéristiques de l'ESP32.",
           questions: [
             {
-              domain: "Architecture SoC",
-              question: "Quelle est la caractéristique principale qui distingue un microcontrôleur (MCU SoC ESP32) d'un microprocesseur classique (CPU de PC) ?",
-              options: [
-                "Le MCU n'a pas besoin d'alimentation électrique pour fonctionner.",
-                "Le MCU intègre sur une seule puce le CPU, la RAM, la mémoire Flash et les contrôleurs d'E/S (GPIO, ADC, Wi-Fi).",
-                "Le MCU ne peut exécuter que du code interprété en Python sans jamais compiler.",
-                "Le MCU possède toujours une fréquence de calcul supérieure à 4.0 GHz."
-              ],
-              correct: 1,
-              explanation: "Un SoC (System on Chip) regroupe processeur, mémoires SRAM/Flash et périphériques d'E/S (GPIO, ADC, Wi-Fi) sur un unique circuit intégré."
-            },
-            {
-              domain: "Conversion ADC",
-              question: "Sur l'ESP32, quelle est la résolution du convertisseur analogique-numérique (ADC) et la plage de valeurs entières générée ?",
-              options: [
-                "8 bits (valeurs de 0 à 255).",
-                "10 bits (valeurs de 0 à 1023).",
-                "12 bits (valeurs de 0 à 4095).",
-                "16 bits (valeurs de 0 à 65535)."
-              ],
+              domain: "Définition IoT",
+              question: "1. Que signifie l'acronyme IoT ?",
+              options: ["Internet of Transmission", "Internal Operating Technology", "Internet of Things", "Interface of Telecommunication"],
               correct: 2,
-              explanation: "L'ADC de l'ESP32 est de 12 bits, ce qui génère 2^12 = 4096 niveaux discrets (de 0 à 4095 pour une tension de 0 à 3.3V)."
+              explanation: "IoT signifie 'Internet of Things' (Internet des Objets)."
             },
             {
-              domain: "Sorties PWM",
-              question: "Quelle est la fréquence standard du signal PWM requise pour piloter la position angulaire d'un servomoteur SG90 ?",
-              options: [
-                "1 Hz (période de 1 seconde).",
-                "50 Hz (période de 20 ms).",
-                "1000 Hz (période de 1 ms).",
-                "40 000 Hz (période de 25 µs)."
-              ],
+              domain: "Architecture Matérielle",
+              question: "2. Quel composant électronique assure le rôle de 'cerveau' dans un objet connecté ?",
+              options: ["Le capteur", "L'actionneur", "Le connecteur RJ45", "Le microcontrôleur"],
+              correct: 3,
+              explanation: "Le microcontrôleur (MCU SoC) exécute le programme et coordonne l'acquisition et l'action."
+            },
+            {
+              domain: "Microcontrôleur ESP32",
+              question: "3. Quelle est la particularité principale de la carte microcontrôleur ESP32 ?",
+              options: ["Elle intègre nativement des modules de communication Wi-Fi et Bluetooth.", "Elle fonctionne sans alimentation électrique.", "Elle remplace un disque dur d'ordinateur de bureau.", "Elle ne peut exécuter que du code binaire sans langage de haut niveau."],
+              correct: 0,
+              explanation: "L'ESP32 intègre nativement les couches radio Wi-Fi 802.11 b/g/n et Bluetooth BLE."
+            },
+            {
+              domain: "Capteurs (Entrées)",
+              question: "4. Lequel des composants suivants est un capteur (entrée) ?",
+              options: ["Un servomoteur", "Une photorésistance (LDR)", "Un buzzer", "Une LED"],
               correct: 1,
-              explanation: "Le servomoteur SG90 requiert un signal PWM à 50 Hz (période de 20 ms), avec des impulsions positives de 1.0 ms (0°) à 2.0 ms (180°)."
+              explanation: "La photorésistance (LDR) capte le flux lumineux et génère une variation de résistance mesurable."
             },
             {
-              domain: "Broches GPIO",
-              question: "Pourquoi est-il strictement déconseillé d'utiliser les broches GPIO 6 à GPIO 11 sur une carte ESP32 DevKit V1 ?",
-              options: [
-                "Elles délivrent une tension dangereuse de 230V.",
-                "Elles sont connectées en interne à la mémoire Flash SPI contenant le programme ; les utiliser fait planter le système.",
-                "Elles ne fonctionnent qu'en mode radio Bluetooth.",
-                "Elles sont réservées exclusivement aux claviers USB."
-              ],
-              correct: 1,
-              explanation: "Les GPIO 6 à 11 sont reliées en interne au bus SPI de la mémoire Flash contenant le firmware."
-            },
-            {
-              domain: "Capteur DHT11",
-              question: "Quel protocole de communication est utilisé par le capteur de température et d'humidité DHT11 pour transmettre ses 40 bits de données ?",
-              options: [
-                "Le bus série asynchrone UART (TX/RX).",
-                "Le protocole propriétaire One-Wire (un seul fil de données bidirectionnel).",
-                "Le bus I2C (SDA/SCL) sur le port 80.",
-                "Le protocole radio Bluetooth Low Energy (BLE)."
-              ],
-              correct: 1,
-              explanation: "Le DHT11 utilise un protocole sur un fil unique (One-Wire) transmettant 40 bits consécutifs après une impulsion de réveil."
-            },
-            {
-              domain: "Télémètre HC-SR04",
-              question: "Dans le télémètre HC-SR04, si la durée de l'écho mesurée sur la broche ECHO est Δt = 2000 µs, quelle est la distance de l'obstacle (avec v = 0.0343 cm/µs) ?",
-              options: [
-                "d = 68.6 cm.",
-                "d = 34.3 cm.",
-                "d = 17.15 cm.",
-                "d = 20.0 cm."
-              ],
-              correct: 1,
-              explanation: "Formule : d = (Δt × 0.0343) / 2 = (2000 × 0.0343) / 2 = 68.6 / 2 = 34.3 cm."
-            },
-            {
-              domain: "Résistances Pull-Up",
-              question: "À quoi sert l'activation d'une résistance interne de Pull-Up sur une broche d'entrée connectée à un bouton-poussoir relié à la masse (GND) ?",
-              options: [
-                "À amplifier le courant pour faire briller une LED.",
-                "À fixer un potentiel électrique stable (3.3V) au repos pour éviter que la broche ne reste 'flottante' (état indéfini).",
-                "À réduire la vitesse du processeur pour économiser la batterie.",
-                "À convertir automatiquement le signal analogique en PWM."
-              ],
-              correct: 1,
-              explanation: "Une broche flottante capte les bruits électromagnétiques ambiants. La résistance de tirage (Pull-Up) maintient l'état logique stable à 1 au repos."
-            },
-            {
-              domain: "Wi-Fi ESP32",
-              question: "Quelle est la différence fondamentale entre le mode Wi-Fi Station (STA) et le mode Point d'Accès (AP) sur l'ESP32 ?",
-              options: [
-                "En mode STA l'ESP32 émet de la 4G, en mode AP il reçoit de la 5G.",
-                "En mode STA l'ESP32 se connecte à un routeur Wi-Fi existant ; en mode AP il crée son propre réseau Wi-Fi autonome.",
-                "Le mode STA est réservé au Bluetooth et le mode AP au câble Ethernet.",
-                "Il n'y a aucune différence, les deux modes sont strictement identiques."
-              ],
-              correct: 1,
-              explanation: "Station (STA) = client connecté au réseau local existant ; Access Point (AP) = point d'accès autonome créant son propre réseau."
-            },
-            {
-              domain: "Serveur Web HTTP",
-              question: "Sur quel port réseau TCP standard un serveur Web embarqué sur l'ESP32 écoute-t-il les requêtes HTTP des navigateurs clients ?",
-              options: [
-                "Port 21 (FTP).",
-                "Port 22 (SSH).",
-                "Port 80 (HTTP).",
-                "Port 443 (HTTPS)."
-              ],
+              domain: "Actionneurs (Sorties)",
+              question: "5. Lequel des composants suivants est un actionneur (sortie) ?",
+              options: ["Le DHT11", "Le capteur d'obstacle infrarouge", "Le moteur pas à pas", "Le capteur à ultrasons HC-SR04"],
               correct: 2,
-              explanation: "Le protocole HTTP non chiffré écoute par convention sur le port TCP 80."
-            },
-            {
-              domain: "Programmation",
-              question: "En MicroPython sur Thonny, quel fichier exécutable spécial est automatiquement exécuté par l'ESP32 à chaque démarrage ou réinitialisation ?",
-              options: [
-                "boot.exe",
-                "index.html",
-                "main.py (ou boot.py)",
-                "config.sys"
-              ],
-              correct: 2,
-              explanation: "L'interpréteur MicroPython exécute d'abord `boot.py` au démarrage, puis lance le script principal de l'application `main.py`."
+              explanation: "Le moteur pas à pas transforme les impulsions électriques en rotation mécanique (actionneur)."
             }
           ]
-        };
-      },
-      methods: {
-        selectAnswer(qIdx, optIdx) {
-          if (!this.submitted) {
-            this.userAnswers[qIdx] = optIdx;
-          }
         },
-        getOptionClass(qIdx, optIdx) {
-          if (!this.submitted) {
-            return this.userAnswers[qIdx] === optIdx ? 'btn-primary text-white fw-bold' : 'btn-outline-secondary';
-          }
-          const correct = this.questions[qIdx].correct;
-          const chosen = this.userAnswers[qIdx];
-          if (optIdx === correct) {
-            return 'btn-success text-white fw-bold';
-          }
-          if (chosen === optIdx && optIdx !== correct) {
-            return 'btn-danger text-white fw-bold';
-          }
-          return 'btn-outline-secondary opacity-50';
-        },
-        submitQcm() {
-          let s = 0;
-          this.questions.forEach((q, idx) => {
-            if (this.userAnswers[idx] === q.correct) {
-              s++;
+        {
+          id: "ex2-qcm-capteurs-adc",
+          title: "Exercice 2 : Capteurs, Signaux Analogiques & Numérisation ADC",
+          domain: "Capteurs & Signaux",
+          description: "Testez vos connaissances sur les capteurs (LDR, Ultrasons HC-SR04, DHT22) et la conversion ADC 12 bits.",
+          questions: [
+            {
+              domain: "Signaux Analogiques",
+              question: "6. Quel type de signal délivre une photorésistance (LDR) branchée en pont diviseur de tension ?",
+              options: ["Un paquet HTTP.", "Une fréquence audio.", "Une trame Ethernet.", "Un signal analogique (tension continue variable)."],
+              correct: 3,
+              explanation: "Le pont diviseur génère une tension analogique continue comprise entre 0V et 3.3V."
+            },
+            {
+              domain: "Convertisseur ADC",
+              question: "7. À quoi sert le convertisseur ADC (Analog-to-Digital Converter) de l'ESP32 ?",
+              options: ["À convertir une tension analogique en une valeur numérique entière.", "À alimenter le moteur en 220 V.", "À éteindre la carte en cas de surchauffe.", "À crypter les données Wi-Fi."],
+              correct: 0,
+              explanation: "L'ADC 12 bits numérise la tension d'entrée continue en un entier de 0 à 4095."
+            },
+            {
+              domain: "Modulation PWM",
+              question: "8. La modulation de largeur d'impulsion (PWM) est principalement utilisée pour :",
+              options: ["Mesurer la température ambiante.", "Faire varier l'intensité lumineuse d'une LED ou l'angle d'un servomoteur.", "Formater une carte mémoire.", "Augmenter la portée du Wi-Fi."],
+              correct: 1,
+              explanation: "La PWM simule une tension variable en ajustant le rapport cyclique (duty cycle)."
+            },
+            {
+              domain: "Capteur Ultrasons",
+              question: "9. Sur le capteur ultrason HC-SR04, à quoi sert la broche Trig ?",
+              options: ["À recevoir l'écho réfléchi par l'obstacle.", "À alimenter le capteur en 12 V.", "À émettre une impulsion sonore ultrasonique.", "À réinitialiser l'ESP32."],
+              correct: 2,
+              explanation: "Une impulsion de 10 µs sur Trig déclenche l'émission du train d'ondes ultrasoniques à 40 kHz."
+            },
+            {
+              domain: "Capteur DHT22",
+              question: "10. Quelle grandeur mesure le capteur DHT22 ?",
+              options: ["La pression atmosphérique et le niveau sonore.", "La distance d'un obstacle.", "La vitesse du vent.", "La température et l'humidité relative."],
+              correct: 3,
+              explanation: "Le DHT22 mesure la température (°C) et le taux d'humidité relative (%) de l'air ambiant."
             }
-          });
-          this.score = s;
-          this.submitted = true;
-
-          // Confettis en cas de bon score (>= 7/10)
-          if (s >= 7 && window.confetti) {
-            window.confetti({
-              particleCount: 100,
-              spread: 70,
-              origin: { y: 0.6 }
-            });
-          }
+          ]
         },
-        resetQcm() {
-          this.submitted = false;
-          this.score = 0;
-          this.userAnswers = new Array(this.questions.length).fill(null);
+        {
+          id: "ex3-qcm-actionneurs-micropython",
+          title: "Exercice 3 : Actionneurs, Servomoteurs & Programmation MicroPython",
+          domain: "Actionneurs & Python",
+          description: "Vérifiez vos compétences sur le pilotage des moteurs (SG90, 28BYJ-48) et le code MicroPython.",
+          questions: [
+            {
+              domain: "Servomoteur",
+              question: "11. Quel servomoteur miniature standard permet un positionnement précis de 0° à 180° ?",
+              options: ["SG90", "ESP32", "DHT11", "ULN2003"],
+              correct: 0,
+              explanation: "Le micro-servomoteur TowerPro SG90 pivote précisément de 0° à 180° grâce à des impulsions PWM à 50 Hz."
+            },
+            {
+              domain: "Pilote Moteur",
+              question: "12. Quel composant additionnel est généralement utilisé pour piloter un moteur pas à pas avec l'ESP32 ?",
+              options: ["Une résistance de 220 ohms.", "Un circuit de puissance / pilote (ex. ULN2003).", "Un condensateur de filtrage seul.", "Un câble HDMI."],
+              correct: 1,
+              explanation: "Le driver ULN2003 amplifie le courant pour alimenter les bobines du moteur 28BYJ-48 sans griller l'ESP32."
+            },
+            {
+              domain: "MicroPython",
+              question: "13. Sous MicroPython, quel fichier s'exécute automatiquement en boucle après le démarrage ?",
+              options: ["index.html", "config.sys", "main.py", "setup.exe"],
+              correct: 2,
+              explanation: "Après l'exécution de `boot.py`, MicroPython lance automatiquement `main.py` en continu."
+            },
+            {
+              domain: "Syntaxe MicroPython",
+              question: "14. En MicroPython, quelle instruction configure la broche 2 en sortie numérique pour une LED ?",
+              options: ["Pin(2, Pin.IN)", "ADC(Pin(2))", "PWM(Pin(2))", "Pin(2, Pin.OUT)"],
+              correct: 3,
+              explanation: "`Pin(2, Pin.OUT)` déclare la broche GPIO 2 en sortie tout-ou-rien (0V / 3.3V)."
+            },
+            {
+              domain: "Modes Wi-Fi",
+              question: "15. Lorsque l'ESP32 fonctionne en mode 'Station' (STA), il :",
+              options: ["Se connecte à un réseau Wi-Fi existant comme un client.", "Génère son propre réseau Wi-Fi comme une box.", "Désactive toutes ses interfaces de communication.", "Ne peut plus exécuter de code Python."],
+              correct: 0,
+              explanation: "En mode STA (Station), l'ESP32 rejoint le réseau local du routeur et obtient une adresse IP locale."
+            }
+          ]
+        },
+        {
+          id: "ex4-qcm-reseau-physique",
+          title: "Exercice 4 : Réseaux Sans Fil, Physique du Son & Tensions Logiques",
+          domain: "Physique, PAN & Wi-Fi",
+          description: "Testez vos acquis sur la vitesse du son, les réseaux sans fil (Bluetooth/Wi-Fi) et le module réseau MicroPython.",
+          questions: [
+            {
+              domain: "Physique du Son",
+              question: "16. Dans le calcul de distance par ultrasons, la vitesse du son dans l'air considérée est d'environ :",
+              options: ["300 000 km/s", "340 m/s (0,034 cm/µs)", "1500 m/s", "10 m/s"],
+              correct: 1,
+              explanation: "La vitesse du son dans l'air à 20°C est d'environ 340 m/s, soit 0.034 cm par microseconde."
+            },
+            {
+              domain: "Calcul de Distance",
+              question: "17. Pourquoi divise-t-on le temps mesuré par 2 lors du calcul de distance avec le capteur HC-SR04 ?",
+              options: ["Car le capteur possède 2 transducteurs.", "Pour convertir les secondes en minutes.", "Car l'onde sonore effectue un trajet aller-retour.", "C'est une constante mathématique arbitraire."],
+              correct: 2,
+              explanation: "L'onde parcourt la distance capteur-obstacle à l'aller ET au retour (trajet double)."
+            },
+            {
+              domain: "Réseaux Sans Fil",
+              question: "18. Lequel de ces réseaux sans fil correspond à un réseau personnel (PAN) pour objets connectés ?",
+              options: ["WAN", "Ethernet filaire", "MAN", "Bluetooth"],
+              correct: 3,
+              explanation: "Le Bluetooth (BLE) est un protocole de réseau personnel sans fil (PAN) à courte portée."
+            },
+            {
+              domain: "Tension Logique",
+              question: "19. Quelle est la tension nominale de fonctionnement des broches logiques de l'ESP32 ?",
+              options: ["3,3 V", "1,5 V", "12 V", "220 V"],
+              correct: 0,
+              explanation: "L'ESP32 fonctionne sous une logique 3.3V (niveau haut = 3.3V, niveau bas = 0V)."
+            },
+            {
+              domain: "Module Réseau",
+              question: "20. Quel module MicroPython permet de gérer les connexions Wi-Fi sur l'ESP32 ?",
+              options: ["math", "network", "time", "machine"],
+              correct: 1,
+              explanation: "Le module `network` (avec `network.WLAN(network.STA_IF)`) gère la pile Wi-Fi de l'ESP32."
+            }
+          ]
         }
-      }
-    }).mount('#iot-app');
+      ],
+      associations: [
+        {
+          id: "assoc-iot-composants",
+          title: "Association A : Composants et Rôles Physiques",
+          badge: "Composants IoT",
+          icon: "bi bi-cpu-fill text-success",
+          description: "Reliez chaque composant IoT à sa fonction exacte :",
+          leftHeader: "Colonne A (Composant)",
+          rightHeader: "Colonne B (Rôle / Grandeur)",
+          items: [
+            { id: "1", text: "1. Photorésistance (LDR)", correctKey: "c", explanation: "La photorésistance voit sa résistance diminuer lorsque l'éclairage ambiant augmente." },
+            { id: "2", text: "2. HC-SR04 (Ultrason)", correctKey: "d", explanation: "Le module ultrason émet des impulsions sonores inaudibles pour calculer la distance d'un obstacle." },
+            { id: "3", text: "3. Servomoteur (SG90)", correctKey: "b", explanation: "Le servomoteur positionne son axe mécanique selon un angle précis de 0° à 180° par modulation PWM." },
+            { id: "4", text: "4. DHT11 / DHT22", correctKey: "e", explanation: "Le capteur numérique DHT mesure simultanément la température et l'humidité de l'air." },
+            { id: "5", text: "5. Buzzer Piézoélectrique", correctKey: "a", explanation: "Le buzzer génère une onde sonore d'alarme sous l'effet d'une oscillation électrique." }
+          ],
+          targets: [
+            { key: "a", text: "Génère un son d'alarme sous l'effet d'une oscillation électrique." },
+            { key: "b", text: "Positionne un axe mécanique selon un angle précis de 0° à 180°." },
+            { key: "c", text: "Mesure l'intensité de l'éclairage ambiant." },
+            { key: "d", text: "Évalue l'éloignement d'un obstacle via des ondes sonores inaudibles." },
+            { key: "e", text: "Mesure simultanément la température et l'humidité de l'air." }
+          ]
+        },
+        {
+          id: "assoc-iot-micropython",
+          title: "Association B : Modules et Fonctions MicroPython",
+          badge: "MicroPython",
+          icon: "bi bi-code-square text-primary",
+          description: "Reliez chaque module ou classe MicroPython à sa description :",
+          leftHeader: "Colonne A (Module / Classe)",
+          rightHeader: "Colonne B (Description de la fonctionnalité)",
+          items: [
+            { id: "1", text: "1. machine.Pin", correctKey: "c", explanation: "Configure et lit/écrit l'état binaire (0 ou 1 / 3.3V) d'une broche GPIO." },
+            { id: "2", text: "2. machine.ADC", correctKey: "d", explanation: "Convertit une tension analogique d'un capteur en valeur numérique (0-4095)." },
+            { id: "3", text: "3. machine.PWM", correctKey: "a", explanation: "Génère un signal carré avec rapport cyclique ajustable (luminosité LED, servomoteur)." },
+            { id: "4", text: "4. time.sleep", correctKey: "b", explanation: "Gère la pause temporelle dans l'exécution du code en secondes." },
+            { id: "5", text: "5. network.WLAN", correctKey: "e", explanation: "Configure et connecte l'ESP32 au réseau Wi-Fi local." }
+          ],
+          targets: [
+            { key: "a", text: "Génère un signal carré avec rapport cyclique ajustable (luminosité, servo)." },
+            { key: "b", text: "Gère la pause temporelle en millisecondes ou secondes." },
+            { key: "c", text: "Configure et lit/écrit l'état binaire d'une broche GPIO." },
+            { key: "d", text: "Convertit une tension analogique d'un capteur en valeur numérique (0-4095)." },
+            { key: "e", text: "Configure et connecte l'ESP32 au réseau Wi-Fi local." }
+          ]
+        }
+      ]
+    });
   }
 
 });
+

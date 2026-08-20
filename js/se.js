@@ -2,7 +2,7 @@
  * js/se.js - Logique interactive pour le Chapitre 2 : Systèmes d'Exploitation (SE)
  * - Modal détaillé des Systèmes d'Exploitation (Windows, Linux, macOS, Android, iOS, FreeRTOS)
  * - Simulateur de Processus & Terminal CLI
- * - Application Vue.js pour les Exercices & QCM SE
+ * - Application Vue.js pour les Exercices & QCM SE (20 Questions officielles)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -226,188 +226,333 @@ Swap:       1048576           0     1048576`;
   }
 
   // =========================================================================
-  // 3. APPLICATION VUE.JS POUR LE QCM SE (01-se-exercices.html)
+  // 3. INITIALISATION DU MOTEUR QCM SE (4 EXERCICES DISTINCTS DE 5 QUESTIONS)
   // =========================================================================
-  const seAppContainer = document.getElementById('se-app');
-  if (seAppContainer && window.Vue) {
-    const { createApp } = window.Vue;
-
-    createApp({
-      data() {
-        return {
-          submitted: false,
-          score: 0,
-          userAnswers: new Array(10).fill(null),
+  if (window.initQCMEngine) {
+    window.initQCMEngine('se-app', {
+      groups: [
+        {
+          id: "ex1-qcm-fondamentaux",
+          title: "Exercice 1 : Rôle, Définitions & Architecture du SE",
+          domain: "Fondamentaux & Noyau",
+          description: "Évaluez votre maîtrise des concepts de base, du rôle du noyau (Kernel) et de la typologie des systèmes d'exploitation.",
           questions: [
             {
               domain: "Rôle du SE",
-              question: "Quel est le rôle fondamental d'un Système d'Exploitation (SE) au sein d'un ordinateur ?",
+              question: "1. Quel est le rôle principal d'un système d'exploitation ?",
               options: [
-                "Créer des pages web et concevoir des bases de données SQL.",
-                "Servir d'intermédiaire d'abstraction entre les composants matériels (CPU, RAM, Disque) et les logiciels applicatifs de l'utilisateur.",
-                "Remplacer les puces physiques de la carte mère par du code logiciel.",
-                "Accélérer le débit de la connexion Internet en compressant les câbles."
+                "Compiler des programmes Python.",
+                "Remplacer la mémoire vive de l'ordinateur.",
+                "Servir d'intermédiaire entre le matériel, les logiciels et l'utilisateur.",
+                "Fabriquer les composants électroniques."
               ],
-              correct: 1,
-              explanation: "Le SE fournit une couche d'abstraction matérielle (HAL) et gère l'allocation équitable et sécurisée des ressources."
+              correct: 2,
+              explanation: "Le SE assure l'interface fondamentale d'abstraction entre le matériel physique, les applications logicielles et l'utilisateur."
             },
             {
-              domain: "Architecture Noyau",
-              question: "Quelle est la différence essentielle entre le Mode Utilisateur (User Mode) et le Mode Noyau (Kernel Mode) d'un processeur ?",
+              domain: "Architecture SE",
+              question: "2. Le composant central du SE chargé en permanence en mémoire vive s'appelle :",
               options: [
-                "Le mode utilisateur est réservé aux jeux vidéo et le mode noyau aux calculs mathématiques.",
-                "En mode noyau, le code dispose d'un accès illimité au matériel et à la mémoire physique ; en mode utilisateur, l'accès est restreint et sécurisé pour éviter les crashs.",
-                "Le mode noyau ne fonctionne que si la souris est débranchée.",
-                "Le mode utilisateur n'utilise jamais de mémoire RAM."
+                "Le Shell.",
+                "Le Pilote.",
+                "Le BIOS.",
+                "Le Noyau (Kernel)."
               ],
-              correct: 1,
-              explanation: "La séparation matériellement assistée (Ring 0 / Ring 3) isole les processus applicatifs du code critique du noyau pour préserver la stabilité."
+              correct: 3,
+              explanation: "Le noyau (Kernel) réside en permanence en RAM et gère le processeur, la mémoire vive et les accès aux ressources critiques en Ring 0."
             },
             {
-              domain: "Typologie des SE",
-              question: "Parmi les caractéristiques suivantes, laquelle définit un Système d'Exploitation Temps Réel (RTOS) comme FreeRTOS ou QNX ?",
+              domain: "Typologie SE",
+              question: "3. Lequel des systèmes suivants est un système d'exploitation pour appareils mobiles ?",
               options: [
-                "Il possède les plus beaux graphismes pour les films 3D.",
-                "Il garantit des temps de réponse et de traitement déterministes et strictement bornés dans le temps pour les tâches critiques.",
-                "Il ne s'exécute que sur des serveurs Cloud disposant de 1 To de RAM.",
-                "Il ne fonctionne qu'avec des écrans tactiles 120 Hz."
+                "iOS.",
+                "Ubuntu Desktop.",
+                "Windows Server.",
+                "macOS."
+              ],
+              correct: 0,
+              explanation: "Apple iOS est un système d'exploitation spécialement optimisé pour les smartphones iPhone et tablettes iPad."
+            },
+            {
+              domain: "SE Embarqués",
+              question: "4. Lequel des systèmes suivants est un système d'exploitation embarqué (Embedded OS) ?",
+              options: [
+                "Windows 11.",
+                "QNX.",
+                "Fedora Linux.",
+                "MS-DOS."
               ],
               correct: 1,
-              explanation: "Le déterminisme temporel (respect strict des échéances sans latence imprévisible) est la définition d'un système temps réel (RTOS)."
+              explanation: "QNX est un micro-noyau temps réel embarqué utilisé dans les systèmes critiques tels que l'automobile et les robots industriels."
+            },
+            {
+              domain: "Licences SE",
+              question: "5. Parmi les systèmes d'exploitation suivants, lequel est Open Source (Libre) ?",
+              options: [
+                "Microsoft Windows.",
+                "Apple macOS.",
+                "GNU/Linux.",
+                "Apple iOS."
+              ],
+              correct: 2,
+              explanation: "GNU/Linux est distribué sous licences libres (ex: GPL) garantissant l'accès complet, la modification et la redistribution du code source."
+            }
+          ]
+        },
+        {
+          id: "ex2-qcm-materiel-boot",
+          title: "Exercice 2 : Gestion du Matériel, Pilotes & Séquence de Boot",
+          domain: "Pilotes, Boot & Mémoire",
+          description: "Testez vos connaissances sur l'amorçage de l'ordinateur (BIOS/UEFI), les pilotes de périphériques et la mémoire virtuelle (Swap).",
+          questions: [
+            {
+              domain: "Périphériques",
+              question: "6. Quel programme permet au système d'exploitation de communiquer avec une imprimante spécifique ?",
+              options: [
+                "Le compilateur.",
+                "L'antivirus.",
+                "Le bootloader.",
+                "Le pilote de périphérique (Driver)."
+              ],
+              correct: 3,
+              explanation: "Le pilote (driver) traduit les requêtes d'impression génériques du SE en instructions physiques compréhensibles par le matériel."
+            },
+            {
+              domain: "Boot Process",
+              question: "7. Le micrologiciel initialisant les composants matériels au démarrage du PC est :",
+              options: [
+                "Le BIOS / UEFI.",
+                "Le Noyau Linux.",
+                "Le Pare-feu.",
+                "L'Explorateur de fichiers."
+              ],
+              correct: 0,
+              explanation: "Le micrologiciel BIOS ou UEFI réside sur la carte mère et effectue le test POST avant de passer la main au chargeur d'amorçage."
             },
             {
               domain: "Mémoire Virtuelle",
-              question: "À quoi sert le mécanisme de Pagination et de Mémoire Virtuelle géré par le SE conjointement avec la puce MMU du processeur ?",
+              question: "8. La mémoire virtuelle (Swap) est utilisée lorsque :",
               options: [
-                "À effacer automatiquement tous les fichiers temporaires à l'extinction du PC.",
-                "À allouer à chaque processus un espace d'adressage virtuel contigu isolé et à déborder sur le disque (Swap / Fichier d'échange) si la RAM est saturée.",
-                "À remplacer le BIOS par un disque dur mécanique.",
-                "À crypter les courriels envoyés via le réseau local."
+                "Le disque dur est éteint.",
+                "La mémoire vive (RAM) est saturée.",
+                "Le processeur n'a plus de courant.",
+                "L'écran est déconnecté."
               ],
               correct: 1,
-              explanation: "La mémoire virtuelle isole les mémoires des processus et permet d'exécuter des programmes dont la taille dépasse la RAM physique disponible via le fichier d'échange (Swap)."
+              explanation: "Lorsque la RAM physique est saturée, le SE transfère des pages de mémoire inactives vers le fichier d'échange (swap) sur le disque de stockage."
             },
             {
-              domain: "Séquence de Boot",
-              question: "Quel est l'ordre chronologique exact des étapes lors de la séquence de démarrage (Boot) d'un ordinateur ?",
+              domain: "Interfaces UI",
+              question: "9. Quel type d'interface utilisateur repose uniquement sur la saisie de texte et de commandes ?",
               options: [
-                "Session utilisateur -> Chargeur de démarrage -> POST -> Noyau SE.",
-                "Mise sous tension -> Auto-test POST (Firmware UEFI/BIOS) -> Chargeur d'amorçage (Bootloader) -> Chargement du Noyau SE -> Initialisation des services.",
-                "Chargement du Noyau -> Montage des disques -> Mise sous tension -> POST.",
-                "Ouverture de session -> Pilotes de périphériques -> UEFI -> Extinction."
+                "GUI (Graphical User Interface).",
+                "HDMI.",
+                "CLI (Command Line Interface).",
+                "USB."
               ],
-              correct: 1,
-              explanation: "Le POST matériel initialise les composants, passe la main au Bootloader qui charge le noyau du SE en RAM avant d'initialiser les services utilisateurs."
-            },
-            {
-              domain: "Systèmes de Fichiers",
-              question: "Quel est le rôle d'un Système de Fichiers (File System) comme NTFS ou ext4 dans un SE ?",
-              options: [
-                "Refroidir le disque SSD lors des transferts volumineux.",
-                "Organiser, structurer, indexer et sécuriser le stockage logique des fichiers et répertoires sur le support physique.",
-                "Calculer l'itinéraire GPS sur une carte routière.",
-                "Augmenter la résolution de l'écran."
-              ],
-              correct: 1,
-              explanation: "Le système de fichiers gère l'arborescence, les métadonnées (droits, dates, tailles) et la table d'allocation des blocs de données sur le disque."
+              correct: 2,
+              explanation: "La CLI (Command Line Interface) est l'interpréteur de commandes en mode texte (terminal Bash, invite CMD, PowerShell)."
             },
             {
               domain: "Virtualisation",
-              question: "Quelle est la distinction principale entre un Hyperviseur de Type 1 (Bare-Metal) et un Hyperviseur de Type 2 (Hosted) ?",
+              question: "10. Lequel des logiciels suivants est un hyperviseur permettant d'exécuter des machines virtuelles ?",
               options: [
-                "Le Type 1 s'installe directement sur le matériel physique nu sans SE hôte ; le Type 2 s'exécute comme une application au-dessus d'un SE hôte préexistant.",
-                "Le Type 1 est uniquement compatible avec macOS, le Type 2 avec Android.",
-                "Le Type 1 nécessite obligatoirement une carte graphique de jeu vidéo.",
-                "Il n'y a aucune différence, les deux fonctionnent de manière identique."
+                "Microsoft Word.",
+                "VLC Media Player.",
+                "Google Chrome.",
+                "VMware Workstation."
+              ],
+              correct: 3,
+              explanation: "VMware Workstation et Oracle VirtualBox sont des hyperviseurs de Type 2 (Hôte) permettant de créer et d'exécuter des machines virtuelles."
+            }
+          ]
+        },
+        {
+          id: "ex3-qcm-virtualisation-processus",
+          title: "Exercice 3 : Virtualisation, Processus & Sécurité Réseau",
+          domain: "VM, Pare-feu & Tâches",
+          description: "Vérifiez vos acquis sur les machines virtuelles, le rôle du pare-feu et l'exécution multitâche des processus.",
+          questions: [
+            {
+              domain: "Virtualisation",
+              question: "11. Dans une machine virtuelle, comment appelle-t-on le système d'exploitation installé dans la VM ?",
+              options: [
+                "Système invité (Guest OS).",
+                "Système hôte (Host OS).",
+                "Système maître (Master OS).",
+                "Système BIOS."
               ],
               correct: 0,
-              explanation: "Les hyperviseurs Type 1 (ESXi, Proxmox) s'exécutent directement sur le matériel (hautes performances serveur) ; les Type 2 (VirtualBox, VMware Workstation) tournent sur un OS existant."
+              explanation: "Le système installé à l'intérieur de la machine virtuelle est le système invité (Guest OS), tandis que l'OS physique principal est l'hôte (Host OS)."
             },
             {
-              domain: "Sauvegarde & Snapshots",
-              question: "Qu'est-ce qu'un 'Snapshot' (Instantané) dans le contexte des machines virtuelles ?",
+              domain: "Sécurité Réseau",
+              question: "12. Quel est le rôle d'un pare-feu (Firewall) ?",
               options: [
-                "Une simple capture d'écran graphique envoyée par courriel.",
-                "Une sauvegarde instantanée de l'état complet (disque, RAM, configuration) d'une VM à un instant $T$, permettant un retour arrière immédiat.",
-                "Une méthode pour supprimer définitivement une machine virtuelle.",
-                "Un mot de passe administrateur temporaire."
+                "Nettoyer la poussière dans l'ordinateur.",
+                "Filtrer et contrôler le trafic réseau entrant et sortant.",
+                "Accélérer la vitesse du processeur.",
+                "Supprimer les fichiers en double."
               ],
               correct: 1,
-              explanation: "Le snapshot fige l'état de la VM et permet de tester des modifications ou mises à jour risquées avec la garantie de pouvoir restaurer l'état exact en un clic."
+              explanation: "Le pare-feu surveille et filtre les flux de paquets réseau selon des règles strictes basées sur les ports, protocoles et adresses IP."
             },
             {
               domain: "Sécurité & Malwares",
-              question: "Comment qualifie-t-on un logiciel malveillant qui chiffre les fichiers de l'utilisateur et exige une rançon financière pour fournir la clé de déchiffrement ?",
+              question: "13. Un malware qui bloque l'accès aux fichiers et demande de l'argent s'appelle :",
               options: [
-                "Un Ver informatique (Worm).",
-                "Un Cheval de Troie (Trojan).",
-                "Un Rançongiciel (Ransomware).",
-                "Un Logiciel espion (Spyware)."
+                "Un Spyware.",
+                "Un Ver.",
+                "Un Ransomware (Rançongiciel).",
+                "Un Adware."
               ],
               correct: 2,
-              explanation: "Le ransomware chiffre les données de la victime (ex: Wannacry, Locky) et exige une rançon pour débloquer les fichiers."
+              explanation: "Le rançongiciel (Ransomware) chiffre les données de la victime et extorque un paiement en cryptomonnaie pour fournir la clé."
             },
             {
-              domain: "Règle 3-2-1",
-              question: "En sécurité informatique, que préconise la règle de sauvegarde professionnelle '3-2-1' ?",
+              domain: "Protection Antivirus",
+              question: "14. Quelle méthode de détection antivirus repose sur la recherche de comportements anormaux ?",
               options: [
-                "3 mots de passe différents, 2 ordinateurs portables, 1 écran.",
-                "3 copies des données, sur 2 supports de stockage de types différents, dont 1 copie conservée hors site (cloud ou site distant).",
-                "Sauvegarder 3 fois par jour pendant 2 semaines sur 1 seule clé USB.",
-                "3 antivirus différents installés sur 2 disques durs."
+                "L'analyse par signature.",
+                "La défragmentation.",
+                "Le formatage.",
+                "L'analyse heuristique."
               ],
-              correct: 1,
-              explanation: "La règle 3-2-1 : 3 copies des données, 2 supports technologiques distincts (ex: NAS + Disque externe), 1 copie hors-site (Cloud / coffre distant) pour parer aux incendies ou vols."
+              correct: 3,
+              explanation: "L'analyse heuristique et comportementale identifie les menaces inconnues ou 'zéro-day' en observant les activités anormales des programmes."
+            },
+            {
+              domain: "Typologie SE",
+              question: "15. Un système d'exploitation capable de faire tourner plusieurs programmes en même temps est dit :",
+              options: [
+                "Multitâche.",
+                "Monotâche.",
+                "Monoutilisateur.",
+                "Séquentiel."
+              ],
+              correct: 0,
+              explanation: "Un SE multitâche partage les cycles processeur entre plusieurs processus simultanés via un ordonnanceur (scheduler)."
             }
           ]
-        };
-      },
-      methods: {
-        selectAnswer(qIdx, optIdx) {
-          if (!this.submitted) {
-            this.userAnswers[qIdx] = optIdx;
-          }
         },
-        getOptionClass(qIdx, optIdx) {
-          if (!this.submitted) {
-            return this.userAnswers[qIdx] === optIdx ? 'btn-primary text-white fw-bold' : 'btn-outline-secondary';
-          }
-          const correct = this.questions[qIdx].correct;
-          const chosen = this.userAnswers[qIdx];
-          if (optIdx === correct) {
-            return 'btn-success text-white fw-bold';
-          }
-          if (chosen === optIdx && optIdx !== correct) {
-            return 'btn-danger text-white fw-bold';
-          }
-          return 'btn-outline-secondary opacity-50';
-        },
-        submitQcm() {
-          let s = 0;
-          this.questions.forEach((q, idx) => {
-            if (this.userAnswers[idx] === q.correct) {
-              s++;
+        {
+          id: "ex4-qcm-securite-maintenance",
+          title: "Exercice 4 : Sécurité, Privilèges, Fichiers & Maintenance",
+          domain: "Droits, FS & Mises à Jour",
+          description: "Testez votre compréhension de la gestion des privilèges root, des snapshots de VM, des systèmes de fichiers et des mises à jour.",
+          questions: [
+            {
+              domain: "Droits & Privilèges",
+              question: "16. Sous Linux, quel utilisateur possède tous les privilèges d'administration ?",
+              options: [
+                "Guest.",
+                "Root.",
+                "Admin.",
+                "Default."
+              ],
+              correct: 1,
+              explanation: "Le super-utilisateur 'root' (UID 0) possède tous les droits de lecture, écriture et modification du système sous Linux."
+            },
+            {
+              domain: "Virtualisation",
+              question: "17. À quoi sert un 'Instantané' (Snapshot) dans un logiciel de virtualisation ?",
+              options: [
+                "Prendre une photo de l'utilisateur avec la webcam.",
+                "Éteindre définitivement la machine virtuelle.",
+                "Sauvegarder l'état exact de la machine virtuelle à un instant donné.",
+                "Augmenter la vitesse d'Internet."
+              ],
+              correct: 2,
+              explanation: "Le Snapshot capture l'état complet (mémoire, disques, configuration) d'une VM, permettant une restauration instantanée en cas de problème."
+            },
+            {
+              domain: "Boot Process",
+              question: "18. Quel chargeur d'amorçage (Bootloader) est couramment utilisé dans les distributions Linux ?",
+              options: [
+                "NTFS.",
+                "FAT32.",
+                "Apache.",
+                "GRUB."
+              ],
+              correct: 3,
+              explanation: "GRUB (GRand Unified Bootloader) est le chargeur d'amorçage le plus populaire dans l'écosystème GNU/Linux."
+            },
+            {
+              domain: "Systèmes de Fichiers",
+              question: "19. Lequel des systèmes de fichiers suivants est le système standard utilisé par Windows moderne ?",
+              options: [
+                "NTFS.",
+                "ext4.",
+                "HFS+.",
+                "APFS."
+              ],
+              correct: 0,
+              explanation: "NTFS (New Technology File System) est le système de fichiers journalisé standard utilisé par Windows 10, 11 et Windows Server."
+            },
+            {
+              domain: "Maintenance & Sécurité",
+              question: "20. Pourquoi est-il crucial d'appliquer régulièrement les mises à jour du système d'exploitation ?",
+              options: [
+                "Pour changer obligatoirement le fond d'écran.",
+                "Pour corriger les failles de sécurité et améliorer la stabilité.",
+                "Pour effacer les disques durs.",
+                "Pour désinstaller les périphériques."
+              ],
+              correct: 1,
+              explanation: "Les mises à jour de sécurité (patches) corrigent les vulnérabilités découvertes et renforcent la stabilité et la performance du SE."
             }
-          });
-          this.score = s;
-          this.submitted = true;
-
-          // Confettis en cas de bon score (>= 7/10)
-          if (s >= 7 && window.confetti) {
-            window.confetti({
-              particleCount: 100,
-              spread: 70,
-              origin: { y: 0.6 }
-            });
-          }
-        },
-        resetQcm() {
-          this.submitted = false;
-          this.score = 0;
-          this.userAnswers = new Array(this.questions.length).fill(null);
+          ]
         }
-      }
-    }).mount('#se-app');
+      ],
+      associations: [
+        {
+          id: "assoc-se-concepts",
+          title: "Association A : Concepts et Définitions",
+          badge: "Concepts SE",
+          icon: "bi bi-puzzle-fill text-primary",
+          description: "Reliez chaque composant ou notion de la Colonne A à sa définition correspondante dans la Colonne B :",
+          leftHeader: "Colonne A (Composant / Notion)",
+          rightHeader: "Colonne B (Définition)",
+          items: [
+            { id: "1", text: "1. Noyau (Kernel)", correctKey: "c", explanation: "Le noyau est le cœur du SE gérant directement le processeur, la RAM et les périphériques." },
+            { id: "2", text: "2. Pilote (Driver)", correctKey: "a", explanation: "Le pilote logiciel traduit les commandes génériques du SE en instructions pour le matériel spécifique." },
+            { id: "3", text: "3. Mémoire virtuelle", correctKey: "b", explanation: "Espace d'échange (swap/fichier de pagination) sur disque pour suppléer la RAM saturée." },
+            { id: "4", text: "4. Pare-feu (Firewall)", correctKey: "d", explanation: "Filtre et surveille le trafic réseau selon des règles d'autorisation strictes." },
+            { id: "5", text: "5. Hyperviseur", correctKey: "e", explanation: "Plateforme logicielle permettant de créer et d'exécuter des machines virtuelles isolées." }
+          ],
+          targets: [
+            { key: "a", text: "Programme assurant la traduction entre le SE et un matériel spécifique." },
+            { key: "b", text: "Espace disque utilisé pour suppléer une mémoire vive saturée." },
+            { key: "c", text: "Cœur du SE assurant la gestion directe des ressources matérielles." },
+            { key: "d", text: "Logiciel de surveillance et de filtrage des flux réseau." },
+            { key: "e", text: "Logiciel permettant de créer et d'exécuter des machines virtuelles." }
+          ]
+        },
+        {
+          id: "assoc-se-categories",
+          title: "Association B : Systèmes d'Exploitation et Catégories",
+          badge: "Typologie SE",
+          icon: "bi bi-tags-fill text-info",
+          description: "Reliez chaque système d'exploitation à sa catégorie ou caractéristique principale :",
+          leftHeader: "Colonne A (Système d'exploitation)",
+          rightHeader: "Colonne B (Catégorie / Caractéristique)",
+          items: [
+            { id: "1", text: "1. Ubuntu Linux", correctKey: "c", explanation: "Ubuntu est une distribution GNU/Linux libre et open source largement utilisée sur PC et serveurs." },
+            { id: "2", text: "2. WatchOS", correctKey: "d", explanation: "WatchOS est le système embarqué propriétaire développé par Apple pour montres connectées." },
+            { id: "3", text: "3. iOS", correctKey: "a", explanation: "iOS est le système d'exploitation propriétaire développé par Apple pour les iPhone." },
+            { id: "4", text: "4. Windows 11", correctKey: "b", explanation: "Windows 11 est le système d'exploitation grand public propriétaire développé par Microsoft pour PC." },
+            { id: "5", text: "5. QNX", correctKey: "e", explanation: "QNX est un SE temps réel à micro-noyau pour les systèmes critiques (automobile, industrie)." }
+          ],
+          targets: [
+            { key: "a", text: "SE pour smartphone développé par Apple (Propriétaire)." },
+            { key: "b", text: "SE pour ordinateurs personnels développé par Microsoft (Propriétaire)." },
+            { key: "c", text: "SE libre et open source pour PC et serveurs." },
+            { key: "d", text: "SE embarqué dédié aux montres connectées." },
+            { key: "e", text: "SE temps réel embarqué dans les systèmes critiques (automobile, industrie)." }
+          ]
+        }
+      ]
+    });
   }
 
 });

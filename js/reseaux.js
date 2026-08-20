@@ -51,263 +51,259 @@ createApp({
       };
     });
 
-    // 2. QCM Complet 20 Questions (Conforme à 02-réseaux.md)
-    const questions = ref([
+    // 2. Les 4 Groupes de QCM Réseaux (5 Questions chacun)
+    const groups = ref([
       {
-        question: "1. Un réseau informatique reliant des ordinateurs à l'échelle d'une salle de classe est un :",
-        options: [
-          { text: "A. WAN.", correct: false },
-          { text: "B. LAN.", correct: true },
-          { text: "C. MAN.", correct: false },
-          { text: "D. PAN.", correct: false }
+        id: "ex1-qcm-typologie-topologie",
+        title: "Exercice 1 : Typologie, Topologies & Architecture Réseau",
+        domain: "Typologie & Modèles",
+        description: "Évaluez votre compréhension des étendues de réseaux (LAN, WAN, PAN), des topologies physiques et du modèle Client/Serveur.",
+        questions: [
+          {
+            domain: "Étendue Réseau",
+            question: "1. Un réseau informatique reliant des ordinateurs à l'échelle d'une salle de classe est un :",
+            options: ["WAN.", "MAN.", "LAN.", "PAN."],
+            correct: 2,
+            explanation: "Un LAN (Local Area Network) couvre une salle, un bâtiment ou un établissement scolaire."
+          },
+          {
+            domain: "Adressage Physique",
+            question: "2. L'adresse physique gravée sur la carte réseau est appelée :",
+            options: ["Adresse MAC.", "Adresse IP.", "Adresse URL.", "Port TCP."],
+            correct: 0,
+            explanation: "L'adresse MAC (Media Access Control) est l'adresse physique unique codée sur 48 bits."
+          },
+          {
+            domain: "Format IPv4",
+            question: "3. Quelle est la taille d'une adresse IPv4 standard ?",
+            options: ["16 bits.", "48 bits.", "128 bits.", "32 bits (4 octets)."],
+            correct: 3,
+            explanation: "Une adresse IPv4 est codée sur 32 bits, notée sous forme de 4 octets décimaux."
+          },
+          {
+            domain: "Interconnexion",
+            question: "4. Quel équipement d'interconnexion permet de relier un réseau local (LAN) à Internet ?",
+            options: ["Un concentrateur (Hub).", "Un routeur (Passerelle).", "Un commutateur (Switch).", "Une imprimante réseau."],
+            correct: 1,
+            explanation: "Le routeur permet d'interconnecter des réseaux différents et d'acheminer les paquets IP."
+          },
+          {
+            domain: "Attribution IP",
+            question: "5. Quel protocole attribue automatiquement les adresses IP aux machines d'un réseau ?",
+            options: ["DNS.", "HTTP.", "DHCP.", "FTP."],
+            correct: 2,
+            explanation: "Le serveur DHCP (Dynamic Host Configuration Protocol) délivre automatiquement les baux IP."
+          }
         ],
-        selected: null, validated: false,
-        explanation: "Un LAN (Local Area Network) couvre une salle, un bâtiment ou un lycée."
+        userAnswers: [null, null, null, null, null],
+        submitted: false,
+        score: 0
       },
       {
-        question: "2. L'adresse physique gravée sur la carte réseau est appelée :",
-        options: [
-          { text: "A. Adresse IP.", correct: false },
-          { text: "B. Adresse URL.", correct: false },
-          { text: "C. Adresse MAC.", correct: true },
-          { text: "D. Port TCP.", correct: false }
+        id: "ex2-qcm-adressage-dns",
+        title: "Exercice 2 : Adressage IPv4, Classes, Masques & Résolution DNS",
+        domain: "IP & Résolution",
+        description: "Testez vos compétences sur la résolution DNS, les plages IP privées et le calcul des adresses de diffusion.",
+        questions: [
+          {
+            domain: "Résolution de Noms",
+            question: "6. Quel serveur traduit un nom de domaine (ex. google.com) en adresse IP ?",
+            options: ["Le serveur DNS.", "Le serveur DHCP.", "Le serveur Web Apache.", "Le serveur MySQL."],
+            correct: 0,
+            explanation: "Le DNS (Domain Name System) résout les noms de domaines alphabétiques en adresses IP."
+          },
+          {
+            domain: "Classes d'Adresses",
+            question: "7. Laquelle des adresses suivantes est une adresse IPv4 privée de classe C ?",
+            options: ["8.8.8.8", "300.1.2.3", "127.0.0.1", "192.168.1.50"],
+            correct: 3,
+            explanation: "192.168.0.0 à 192.168.255.255 est la plage privée officielle de classe C (/16)."
+          },
+          {
+            domain: "Architecture Client/Serveur",
+            question: "8. Dans une architecture Client / Serveur :",
+            options: ["Tous les ordinateurs ont exactement les mêmes rôles.", "Le serveur fournit des services et centralise les ressources pour les clients.", "Aucun câble réseau n'est nécessaire.", "Internet est obligatoire."],
+            correct: 1,
+            explanation: "Le serveur centralise les données et répond aux requêtes des postes clients."
+          },
+          {
+            domain: "Diffusion Broadcast",
+            question: "9. Quelle est l'adresse de diffusion (broadcast) pour le réseau 192.168.10.0/24 ?",
+            options: ["192.168.10.0", "192.168.10.255", "192.168.10.1", "255.255.255.255"],
+            correct: 1,
+            explanation: "Avec un masque /24, tous les bits d'hôtes mis à 1 donnent 192.168.10.255."
+          },
+          {
+            domain: "Topologie Étoile",
+            question: "10. L'équipement central reliant tous les postes en topologie physique en étoile dans un LAN est :",
+            options: ["Le modem 56k.", "Le disque dur.", "Le commutateur (Switch).", "La carte son."],
+            correct: 2,
+            explanation: "Le Switch est le nœud central de raccordement des postes en topologie en étoile."
+          }
         ],
-        selected: null, validated: false,
-        explanation: "L'adresse MAC (Media Access Control) est l'adresse physique unique sur 48 bits."
+        userAnswers: [null, null, null, null, null],
+        submitted: false,
+        score: 0
       },
       {
-        question: "3. Quelle est la taille d'une adresse IPv4 standard ?",
-        options: [
-          { text: "A. 16 bits.", correct: false },
-          { text: "B. 32 bits (4 octets).", correct: true },
-          { text: "C. 48 bits (6 octets).", correct: false },
-          { text: "D. 128 bits.", correct: false }
+        id: "ex3-qcm-equipements-mac",
+        title: "Exercice 3 : Équipements d'Interconnexion, Adressage MAC & Câblage",
+        domain: "Matériel & Connecteurs",
+        description: "Vérifiez vos connaissances sur les trames Ethernet, la structure des adresses MAC et la connectique RJ45.",
+        questions: [
+          {
+            domain: "Format MAC",
+            question: "11. Quelle est la taille d'une adresse MAC ?",
+            options: ["32 bits.", "64 bits.", "128 bits.", "48 bits (6 octets)."],
+            correct: 3,
+            explanation: "L'adresse MAC comporte 48 bits (6 octets) notés en 6 paires hexadécimales."
+          },
+          {
+            domain: "Notation MAC",
+            question: "12. Laquelle de ces notations représente une adresse MAC valide ?",
+            options: ["00:1B:44:11:3A:B7", "192.168.1.1", "ZZ:FF:12:34:56:78", "www.edunet.tn"],
+            correct: 0,
+            explanation: "00:1B:44:11:3A:B7 est une adresse hexadécimale valide de 6 octets séparés par deux-points."
+          },
+          {
+            domain: "Diagnostic Réseau",
+            question: "13. Quelle commande permet de tester la connectivité réseau entre deux machines ?",
+            options: ["dir ou ls", "format", "ping", "mkdir"],
+            correct: 2,
+            explanation: "La commande 'ping' envoie des requêtes ICMP Echo pour vérifier la joignabilité."
+          },
+          {
+            domain: "Passerelle",
+            question: "14. À quoi sert la passerelle par défaut (Default Gateway) ?",
+            options: ["À acheminer les paquets vers les réseaux extérieurs au LAN.", "À éteindre le réseau.", "À stocker les mots de passe.", "À attribuer les adresses MAC."],
+            correct: 0,
+            explanation: "La passerelle (interface du routeur) relaie les paquets vers les réseaux distants et Internet."
+          },
+          {
+            domain: "Connectique",
+            question: "15. Quel est le connecteur standard utilisé à l'extrémité des câbles réseau en cuivre ?",
+            options: ["HDMI.", "USB Type-C.", "VGA.", "RJ45."],
+            correct: 3,
+            explanation: "Le connecteur RJ45 est le standard universel des câbles à paires torsadées Ethernet."
+          }
         ],
-        selected: null, validated: false,
-        explanation: "Une adresse IPv4 est codée sur 32 bits, notée sous forme de 4 octets décimaux."
+        userAnswers: [null, null, null, null, null],
+        submitted: false,
+        score: 0
       },
       {
-        question: "4. Quel équipement d'interconnexion permet de relier un réseau local (LAN) à Internet ?",
-        options: [
-          { text: "A. Un concentrateur (Hub).", correct: false },
-          { text: "B. Un commutateur (Switch).", correct: false },
-          { text: "C. Un routeur (Passerelle).", correct: true },
-          { text: "D. Une imprimante réseau.", correct: false }
+        id: "ex4-qcm-securite-acl-ports",
+        title: "Exercice 4 : Sécurité, Filtrage ACL, Ports & Fonctionnement Switch",
+        domain: "Sécurité & Ports",
+        description: "Testez vos connaissances sur le filtrage par listes de contrôle d'accès (ACL), les ports de service et la table MAC.",
+        questions: [
+          {
+            domain: "Filtrage ACL",
+            question: "16. Dans une liste de contrôle d'accès (ACL), la règle DENY signifie :",
+            options: ["Autoriser le paquet à passer.", "Bloquer et rejeter le paquet.", "Dupliquer le paquet.", "Chiffrer le paquet."],
+            correct: 1,
+            explanation: "DENY bloque et détruit les paquets réseau correspondants aux critères de la règle."
+          },
+          {
+            domain: "Ports de Services",
+            question: "17. Quel port standard est utilisé par le protocole sécurisé HTTPS pour le web ?",
+            options: ["21", "80", "443", "25"],
+            correct: 2,
+            explanation: "Le port 443 est réservé au trafic web chiffré HTTPS (80 pour HTTP, 21 pour FTP, 25 pour SMTP)."
+          },
+          {
+            domain: "Réseaux Sans Fil",
+            question: "18. Un réseau reliant deux téléphones via Bluetooth est classé comme un :",
+            options: ["PAN.", "WAN.", "MAN.", "SAN."],
+            correct: 0,
+            explanation: "Bluetooth est une technologie sans fil de réseau personnel à courte portée (PAN - Personal Area Network)."
+          },
+          {
+            domain: "Boucle Locale",
+            question: "19. L'adresse IP 127.0.0.1 est appelée :",
+            options: ["Adresse de broadcast.", "Adresse de passerelle.", "Adresse MAC.", "Adresse de boucle locale (Localhost / Loopback)."],
+            correct: 3,
+            explanation: "127.0.0.1 teste la boucle locale de la pile réseau de la machine hôte."
+          },
+          {
+            domain: "Commutation",
+            question: "20. Quel est le rôle du commutateur (Switch) par rapport au concentrateur (Hub) ?",
+            options: ["Le switch diffuse les données à tout le monde aveuglément.", "Le switch dirige les trames uniquement vers le port destinataire grâce à sa table MAC.", "Le switch ralentit le réseau.", "Le switch remplace le serveur Web."],
+            correct: 1,
+            explanation: "Le switch filtre et achemine intelligemment les trames vers le destinataire selon sa table MAC."
+          }
         ],
-        selected: null, validated: false,
-        explanation: "Le routeur permet d'interconnecter des réseaux différents et d'acheminer les paquets IP."
-      },
-      {
-        question: "5. Quel protocole attribue automatiquement les adresses IP aux machines d'un réseau ?",
-        options: [
-          { text: "A. DNS.", correct: false },
-          { text: "B. HTTP.", correct: false },
-          { text: "C. DHCP.", correct: true },
-          { text: "D. FTP.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "Le serveur DHCP (Dynamic Host Configuration Protocol) délivre automatiquement les baux IP."
-      },
-      {
-        question: "6. Quel serveur traduit un nom de domaine (ex. google.com) en adresse IP ?",
-        options: [
-          { text: "A. Le serveur DNS.", correct: true },
-          { text: "B. Le serveur DHCP.", correct: false },
-          { text: "C. Le serveur Web Apache.", correct: false },
-          { text: "D. Le serveur MySQL.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "Le DNS (Domain Name System) résout les noms de domaines en adresses IP."
-      },
-      {
-        question: "7. Laquelle des adresses suivantes est une adresse IPv4 privée de classe C ?",
-        options: [
-          { text: "A. 8.8.8.8", correct: false },
-          { text: "B. 192.168.1.50", correct: true },
-          { text: "C. 300.1.2.3", correct: false },
-          { text: "D. 127.0.0.1", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "192.168.0.0 à 192.168.255.255 est la plage privée de classe C."
-      },
-      {
-        question: "8. Dans une architecture Client / Serveur :",
-        options: [
-          { text: "A. Tous les ordinateurs ont exactement les mêmes rôles.", correct: false },
-          { text: "B. Le serveur fournit des services et centralise les ressources pour les clients.", correct: true },
-          { text: "C. Aucun câble réseau n'est nécessaire.", correct: false },
-          { text: "D. Internet est obligatoire.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "Le serveur centralise les données et répond aux requêtes des postes clients."
-      },
-      {
-        question: "9. Quelle est l'adresse de diffusion (broadcast) pour le réseau 192.168.10.0/24 ?",
-        options: [
-          { text: "A. 192.168.10.0", correct: false },
-          { text: "B. 192.168.10.1", correct: false },
-          { text: "C. 192.168.10.255", correct: true },
-          { text: "D. 255.255.255.255", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "Avec un masque /24, tous les bits d'hôtes mis à 1 donnent 192.168.10.255."
-      },
-      {
-        question: "10. L'équipement central reliant tous les postes en topologie physique en étoile dans un LAN est :",
-        options: [
-          { text: "A. Le commutateur (Switch).", correct: true },
-          { text: "B. Le modem 56k.", correct: false },
-          { text: "C. Le disque dur.", correct: false },
-          { text: "D. La carte son.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "Le Switch est le nœud central de raccordement des postes en étoile."
-      },
-      {
-        question: "11. Quelle est la taille d'une adresse MAC ?",
-        options: [
-          { text: "A. 32 bits.", correct: false },
-          { text: "B. 48 bits (6 octets).", correct: true },
-          { text: "C. 64 bits.", correct: false },
-          { text: "D. 128 bits.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "L'adresse MAC comporte 48 bits notés en 6 paires hexadécimales."
-      },
-      {
-        question: "12. Laquelle de ces notations représente une adresse MAC valide ?",
-        options: [
-          { text: "A. 192.168.1.1", correct: false },
-          { text: "B. 00:1B:44:11:3A:B7", correct: true },
-          { text: "C. ZZ:FF:12:34:56:78", correct: false },
-          { text: "D. www.edunet.tn", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "00:1B:44:11:3A:B7 est une adresse hexadécimale valide de 6 octets."
-      },
-      {
-        question: "13. Quelle commande permet de tester la connectivité réseau entre deux machines ?",
-        options: [
-          { text: "A. dir ou ls", correct: false },
-          { text: "B. ping", correct: true },
-          { text: "C. format", correct: false },
-          { text: "D. mkdir", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "La commande 'ping' envoie des requêtes ICMP Echo pour vérifier la joignabilité."
-      },
-      {
-        question: "14. À quoi sert la passerelle par défaut (Default Gateway) ?",
-        options: [
-          { text: "A. À éteindre le réseau.", correct: false },
-          { text: "B. À acheminer les paquets vers les réseaux extérieurs au LAN.", correct: true },
-          { text: "C. À stocker les mots de passe.", correct: false },
-          { text: "D. À attribuer les adresses MAC.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "La passerelle (interface du routeur) relaie les paquets vers l'extérieur."
-      },
-      {
-        question: "15. Quel est le connecteur standard utilisé à l'extrémité des câbles réseau en cuivre ?",
-        options: [
-          { text: "A. HDMI.", correct: false },
-          { text: "B. USB Type-C.", correct: false },
-          { text: "C. RJ45.", correct: true },
-          { text: "D. VGA.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "Le connecteur RJ45 est le standard des câbles à paires torsadées Ethernet."
-      },
-      {
-        question: "16. Dans une liste de contrôle d'accès (ACL), la règle DENY signifie :",
-        options: [
-          { text: "A. Autoriser le paquet à passer.", correct: false },
-          { text: "B. Bloquer et rejeter le paquet.", correct: true },
-          { text: "C. Dupliquer le paquet.", correct: false },
-          { text: "D. Chiffrer le paquet.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "DENY bloque le passage des paquets correspondants."
-      },
-      {
-        question: "17. Quel port standard est utilisé par le protocole sécurisé HTTPS pour le web ?",
-        options: [
-          { text: "A. 21", correct: false },
-          { text: "B. 80", correct: false },
-          { text: "C. 443", correct: true },
-          { text: "D. 25", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "Le port 443 est réservé au trafic web sécurisé HTTPS (80 pour HTTP)."
-      },
-      {
-        question: "18. Un réseau reliant deux téléphones via Bluetooth est classé comme un :",
-        options: [
-          { text: "A. WAN.", correct: false },
-          { text: "B. MAN.", correct: false },
-          { text: "C. PAN.", correct: true },
-          { text: "D. SAN.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "Bluetooth est une technologie de réseau personnel (PAN)."
-      },
-      {
-        question: "19. L'adresse IP 127.0.0.1 est appelée :",
-        options: [
-          { text: "A. Adresse de broadcast.", correct: false },
-          { text: "B. Adresse de boucle locale (Localhost / Loopback).", correct: true },
-          { text: "C. Adresse de passerelle.", correct: false },
-          { text: "D. Adresse MAC.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "127.0.0.1 teste la boucle locale de la pile réseau de la machine."
-      },
-      {
-        question: "20. Quel est le rôle du commutateur (Switch) par rapport au concentrateur (Hub) ?",
-        options: [
-          { text: "A. Le switch diffuse les données à tout le monde aveuglément.", correct: false },
-          { text: "B. Le switch dirige les trames uniquement vers le port destinataire grâce à sa table MAC.", correct: true },
-          { text: "C. Le switch ralentit le réseau.", correct: false },
-          { text: "D. Le switch remplace le serveur Web.", correct: false }
-        ],
-        selected: null, validated: false,
-        explanation: "Le switch filtre et achemine intelligemment les trames vers le destinataire selon sa table MAC."
+        userAnswers: [null, null, null, null, null],
+        submitted: false,
+        score: 0
       }
     ]);
 
-    const selectOption = (qIndex, oIndex) => {
-      if (questions.value[qIndex].validated) return;
-      questions.value[qIndex].selected = oIndex;
+    const selectAnswer = (gIdx, qIdx, optIdx) => {
+      if (groups.value[gIdx].submitted) return;
+      groups.value[gIdx].userAnswers[qIdx] = optIdx;
     };
 
-    const validateQuiz = () => {
+    const getOptionClass = (gIdx, qIdx, optIdx) => {
+      const g = groups.value[gIdx];
+      const chosen = g.userAnswers[qIdx];
+      const correct = g.questions[qIdx].correct;
+
+      if (!g.submitted) {
+        return chosen === optIdx ? 'btn-info text-dark fw-bold shadow-sm' : 'btn-outline-secondary';
+      }
+      if (optIdx === correct) {
+        return 'btn-success text-white fw-bold shadow-sm';
+      }
+      if (chosen === optIdx && optIdx !== correct) {
+        return 'btn-danger text-white fw-bold shadow-sm';
+      }
+      return 'btn-outline-secondary opacity-50';
+    };
+
+    const submitGroup = (gIdx) => {
+      const g = groups.value[gIdx];
       let sc = 0;
-      questions.value.forEach(q => {
-        q.validated = true;
-        if (q.selected !== null && q.options[q.selected].correct) {
-          sc++;
-        }
+      g.questions.forEach((q, idx) => {
+        if (g.userAnswers[idx] === q.correct) sc++;
       });
-      if (sc === questions.value.length && typeof confetti !== 'undefined') {
-        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+      g.score = sc;
+      g.submitted = true;
+      if (sc >= 4 && typeof confetti !== 'undefined') {
+        confetti({ particleCount: 80, spread: 70, origin: { y: 0.65 } });
       }
     };
 
-    const score = computed(() => {
-      return questions.value.filter(q => q.validated && q.selected !== null && q.options[q.selected].correct).length;
-    });
+    const resetGroup = (gIdx) => {
+      const g = groups.value[gIdx];
+      g.userAnswers = [null, null, null, null, null];
+      g.submitted = false;
+      g.score = 0;
+    };
 
-    const isQuizValidated = computed(() => questions.value.some(q => q.validated));
+    const totalQuestions = computed(() => groups.value.reduce((acc, g) => acc + g.questions.length, 0));
+    const totalScore = computed(() => groups.value.reduce((acc, g) => acc + (g.submitted ? g.score : 0), 0));
+    const allSubmitted = computed(() => groups.value.every(g => g.submitted));
+    const globalProgressPercentage = computed(() => totalQuestions.value > 0 ? Math.round((totalScore.value / totalQuestions.value) * 100) : 0);
+
+    const resetAll = () => {
+      groups.value.forEach((_, idx) => resetGroup(idx));
+    };
 
     return {
       ipInput,
       cidrInput,
       subnetInfo,
-      questions,
-      selectOption,
-      validateQuiz,
-      score,
-      isQuizValidated
+      groups,
+      selectAnswer,
+      getOptionClass,
+      submitGroup,
+      resetGroup,
+      totalQuestions,
+      totalScore,
+      allSubmitted,
+      globalProgressPercentage,
+      resetAll
     };
   }
 }).mount('#reseaux-app');

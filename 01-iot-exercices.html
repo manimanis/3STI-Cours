@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exercices &amp; TP &bull; Objets Connectés &amp; Systèmes Programmables (IoT) | 3STI</title>
-  <meta name="description" content="Exercices interactifs, QCM corrigés, calculs de distance ultrasons, conversions ADC 12-bit et travaux pratiques IoT ESP32 pour les élèves de 3STI.">
+  <title>Exercices &amp; TP &bull; Objets Connectés (IoT) | 3STI</title>
+  <meta name="description" content="Exercices interactifs, QCM officiel 20 questions, calculs de distance ultrasons, conversions ADC 12 bits, analyse de code MicroPython et 10 ateliers pratiques ESP32 pour les élèves de 3STI.">
   
   <!-- CSS CDN Libraries -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -22,28 +22,37 @@
       <a class="navbar-brand brand-badge" href="index.html">
         <i class="bi bi-cpu-fill"></i> 3STI Cours
       </a>
-      
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarMain">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-iot.html"><i class="bi bi-wifi"></i> 01. IoT &amp; Embarqué</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> 02. Systèmes d'Exploitation</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 03. Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 04. Web HTML/CSS/JS</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 05. BDR &amp; SQL</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i>
+              Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i
+                class="bi bi-motherboard"></i> SE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i
+                class="bi bi-diagram-3"></i> Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i>
+              Web</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i>
+              BDR</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i
+                class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
 
         <div class="d-flex align-items-center gap-2">
-          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal"
+            data-bs-target="#searchModal">
             <i class="bi bi-search"></i>
             <span class="d-none d-md-inline">Rechercher...</span>
           </button>
-          
+
           <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
             <i class="bi bi-moon-stars-fill text-primary"></i>
           </button>
@@ -71,13 +80,13 @@
             <i class="bi bi-pencil-square me-1"></i> Évaluation Interactive &bull; 3STI
           </span>
           <h1 class="h2 text-heading fw-bold mb-1">Exercices &amp; Travaux Pratiques : Objets Connectés (IoT)</h1>
-          <p class="text-muted mb-0">QCM interactif (10 questions), études de cas, calculs de capteurs et ateliers pratiques ESP32.</p>
+          <p class="text-muted mb-0">QCM officiel (20 questions), exercices d'association, calculs de capteurs, analyse de code et 10 ateliers pratiques guidés.</p>
         </div>
         <div class="d-flex gap-2">
           <a href="01-iot.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
-            <i class="bi bi-arrow-left me-1"></i> Revenir au Cours
+            <i class="bi bi-arrow-left me-1"></i> Revenir au Cours IoT
           </a>
-          <a href="01-iot-exercices.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">
+          <a href="01-iot-exercices.html" class="btn btn-sm btn-success rounded-pill px-3 fw-bold">
             <i class="bi bi-check2-circle me-1"></i> Page d'Exercices
           </a>
         </div>
@@ -95,17 +104,21 @@
             <nav id="toc-list" class="d-flex flex-column gap-1">
               <!-- Rempli par common.js -->
             </nav>
-            <div class="mt-4 p-3 bg-body-tertiary rounded-3 border">
-              <h6 class="fw-bold small mb-2"><i class="bi bi-trophy-fill text-warning me-1"></i> Score QCM IoT</h6>
+            <div class="mt-4 p-3 bg-body-tertiary rounded-3 border shadow-sm">
+              <h6 class="fw-bold small mb-2"><i class="bi bi-trophy-fill text-warning me-1"></i> Score Global IoT (20 Q)</h6>
               <div class="d-flex align-items-baseline gap-1">
-                <span class="display-6 fw-bold text-success">{{ score }}</span>
-                <span class="text-muted">/ {{ questions.length }}</span>
+                <span class="display-6 fw-bold text-success">{{ totalScore }}</span>
+                <span class="text-muted fs-5">/ {{ totalQuestions }}</span>
               </div>
-              <div class="progress mt-2" style="height: 6px;">
-                <div class="progress-bar bg-success" role="progressbar" :style="{ width: (score / questions.length * 100) + '%' }"></div>
+              <div class="progress mt-2" style="height: 8px;">
+                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" :style="{ width: globalProgressPercentage + '%' }"></div>
               </div>
-              <button class="btn btn-sm btn-outline-danger w-100 mt-3 fw-bold" @click="resetQcm" v-if="submitted">
-                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer le test
+              <div class="small text-muted mt-2 d-flex justify-content-between">
+                <span>Progression totale :</span>
+                <strong>{{ globalProgressPercentage }}%</strong>
+              </div>
+              <button class="btn btn-sm btn-outline-danger w-100 mt-3 fw-bold" @click="resetAll" v-if="allSubmitted">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer tous les QCM
               </button>
             </div>
           </div>
@@ -114,166 +127,925 @@
         <!-- Contenu des Exercices -->
         <div class="col-lg-9 course-content">
 
-          <!-- SECTION 1 : QCM INTERACTIF (10 Questions IoT) -->
-          <article class="course-section" id="qcm-interactif-iot">
-            <h2><i class="bi bi-patch-question-fill text-primary"></i> 1. QCM Interactif : Objets Connectés &amp; ESP32 (10 Questions)</h2>
-            <p class="text-muted">Testez vos connaissances sur l'architecture IoT, le microcontrôleur ESP32, les broches GPIO, ADC, PWM et la programmation :</p>
+          <!-- EXERCICE 1 : QCM Concepts Fondamentaux & Architecture IoT -->
+          <article class="course-section mb-5" id="ex1-qcm-concepts-iot" v-if="groups && groups[0]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-success me-2"></i> 1. QCM : Concepts Fondamentaux & Architecture IoT</h2>
+                <p class="text-muted mb-0">{{ groups[0].description }}</p>
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fw-bold">
+                {{ groups[0].domain }} &bull; 5 Questions
+              </span>
+            </div>
 
-            <div class="qcm-container my-4">
-              <div v-for="(q, idx) in questions" :key="idx" class="card card-custom mb-3" :class="{ 'border-success': submitted &amp;&amp; userAnswers[idx] === q.correct, 'border-danger': submitted &amp;&amp; userAnswers[idx] !== null &amp;&amp; userAnswers[idx] !== q.correct }">
+            <!-- Résultat de l'exercice 1 -->
+            <div v-if="groups[0].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[0].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[0].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[0].score }} / {{ groups[0].questions.length }}</strong>
+                ({{ Math.round(groups[0].score / groups[0].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(0)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 1 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[0].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[0].submitted && groups[0].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[0].submitted && groups[0].userAnswers[qIdx] !== null && groups[0].userAnswers[qIdx] !== q.correct 
+                   }">
                 <div class="card-body">
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="badge bg-primary-subtle text-primary fw-bold">Question {{ idx + 1 }} / {{ questions.length }}</span>
+                    <span class="badge bg-success-subtle text-success fw-bold">Question {{ qIdx + 1 }} / 20</span>
                     <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
                   </div>
                   <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
 
-                  <!-- Options -->
+                  <!-- Options A, B, C, D -->
                   <div class="d-flex flex-column gap-2 mb-3">
                     <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
                             type="button" 
-                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between"
-                            :class="getOptionClass(idx, optIdx)"
-                            :disabled="submitted"
-                            @click="selectAnswer(idx, optIdx)">
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(0, qIdx, optIdx)"
+                            :disabled="groups[0].submitted"
+                            @click="selectAnswer(0, qIdx, optIdx)">
                       <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
-                      <i v-if="submitted &amp;&amp; optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
-                      <i v-else-if="submitted &amp;&amp; userAnswers[idx] === optIdx &amp;&amp; optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                      <i v-if="groups[0].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[0].submitted && groups[0].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
                     </button>
                   </div>
 
-                  <!-- Feedback après validation -->
-                  <div v-if="submitted" class="p-3 rounded-3 small" :class="userAnswers[idx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
-                    <i :class="userAnswers[idx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                  <!-- Feedback -->
+                  <div v-if="groups[0].submitted" class="p-3 rounded-3 small"
+                       :class="groups[0].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[0].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
                     <strong>Explication :</strong> {{ q.explanation }}
                   </div>
                 </div>
               </div>
 
-              <!-- Bouton de validation globale -->
-              <div class="text-center mt-4">
-                <button v-if="!submitted" class="btn btn-primary btn-lg px-5 shadow-sm fw-bold" @click="submitQcm">
-                  <i class="bi bi-send-check me-2"></i> Valider mes réponses
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[0].submitted" class="btn btn-success px-4 py-2 shadow-sm fw-bold" @click="submitGroup(0)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 1 (5 Q)
                 </button>
-                <button v-else class="btn btn-outline-secondary btn-lg px-5 fw-bold" @click="resetQcm">
-                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'évaluation
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(0)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 1
                 </button>
               </div>
             </div>
           </article>
 
-          <!-- SECTION 2 : ÉTUDES DE CAS & CALCULS SCIENTIFIQUES -->
-          <article class="course-section" id="etudes-de-cas-iot">
-            <h2><i class="bi bi-calculator text-success"></i> 2. Exercices d'Application &amp; Calculs Numériques</h2>
+          <!-- EXERCICE 2 : QCM Capteurs, Signaux Analogiques & ADC -->
+          <article class="course-section mb-5" id="ex2-qcm-capteurs-adc" v-if="groups && groups[1]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-success me-2"></i> 2. QCM : Capteurs, Signaux Analogiques & Numérisation ADC</h2>
+                <p class="text-muted mb-0">{{ groups[1].description }}</p>
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fw-bold">
+                {{ groups[1].domain }} &bull; 5 Questions
+              </span>
+            </div>
+
+            <!-- Résultat de l'exercice 2 -->
+            <div v-if="groups[1].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[1].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[1].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[1].score }} / {{ groups[1].questions.length }}</strong>
+                ({{ Math.round(groups[1].score / groups[1].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(1)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 2 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[1].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[1].submitted && groups[1].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[1].submitted && groups[1].userAnswers[qIdx] !== null && groups[1].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-success-subtle text-success fw-bold">Question {{ qIdx + 6 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(1, qIdx, optIdx)"
+                            :disabled="groups[1].submitted"
+                            @click="selectAnswer(1, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[1].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[1].submitted && groups[1].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[1].submitted" class="p-3 rounded-3 small"
+                       :class="groups[1].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[1].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[1].submitted" class="btn btn-success px-4 py-2 shadow-sm fw-bold" @click="submitGroup(1)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 2 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(1)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 2
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- EXERCICE 3 : QCM Actionneurs, Servomoteurs & MicroPython -->
+          <article class="course-section mb-5" id="ex3-qcm-actionneurs-micropython" v-if="groups && groups[2]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-success me-2"></i> 3. QCM : Actionneurs, Servomoteurs & Programmation MicroPython</h2>
+                <p class="text-muted mb-0">{{ groups[2].description }}</p>
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fw-bold">
+                {{ groups[2].domain }} &bull; 5 Questions
+              </span>
+            </div>
+
+            <!-- Résultat de l'exercice 3 -->
+            <div v-if="groups[2].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[2].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[2].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[2].score }} / {{ groups[2].questions.length }}</strong>
+                ({{ Math.round(groups[2].score / groups[2].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(2)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 3 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[2].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[2].submitted && groups[2].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[2].submitted && groups[2].userAnswers[qIdx] !== null && groups[2].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-success-subtle text-success fw-bold">Question {{ qIdx + 11 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(2, qIdx, optIdx)"
+                            :disabled="groups[2].submitted"
+                            @click="selectAnswer(2, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[2].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[2].submitted && groups[2].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[2].submitted" class="p-3 rounded-3 small"
+                       :class="groups[2].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[2].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[2].submitted" class="btn btn-success px-4 py-2 shadow-sm fw-bold" @click="submitGroup(2)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 3 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(2)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 3
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- EXERCICE 4 : QCM Réseaux Sans Fil, Son & Niveaux Logiques -->
+          <article class="course-section mb-5" id="ex4-qcm-reseaux-physique" v-if="groups && groups[3]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-success me-2"></i> 4. QCM : Réseaux Sans Fil, Physique du Son & Tensions Logiques</h2>
+                <p class="text-muted mb-0">{{ groups[3].description }}</p>
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fw-bold">
+                {{ groups[3].domain }} &bull; 5 Questions
+              </span>
+            </div>
+
+            <!-- Résultat de l'exercice 4 -->
+            <div v-if="groups[3].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[3].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[3].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[3].score }} / {{ groups[3].questions.length }}</strong>
+                ({{ Math.round(groups[3].score / groups[3].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(3)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 4 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[3].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[3].submitted && groups[3].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[3].submitted && groups[3].userAnswers[qIdx] !== null && groups[3].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-success-subtle text-success fw-bold">Question {{ qIdx + 16 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(3, qIdx, optIdx)"
+                            :disabled="groups[3].submitted"
+                            @click="selectAnswer(3, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[3].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[3].submitted && groups[3].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[3].submitted" class="p-3 rounded-3 small"
+                       :class="groups[3].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[3].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[3].submitted" class="btn btn-success px-4 py-2 shadow-sm fw-bold" @click="submitGroup(3)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 4 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(3)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 4
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 5 : EXERCICES D'ASSOCIATION ("RELIER PAR UNE FLÈCHE") -->
+          <article class="course-section" id="exercices-association-iot">
+            <h2><i class="bi bi-link-45deg text-primary"></i> 5. Exercices d'Association ("Relier par une flèche")</h2>
             
-            <!-- Exercice 1 : HC-SR04 -->
+            <div v-for="(assoc, aIdx) in associations" :key="aIdx" class="card card-custom mb-4 shadow-sm assoc-card" :id="assoc.id">
+              <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+                <div class="fw-bold fs-6">
+                  <i :class="assoc.icon" class="me-2"></i> {{ assoc.title }}
+                </div>
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 fw-bold">
+                  {{ assoc.badge }} &bull; {{ assoc.items.length }} paires
+                </span>
+              </div>
+
+              <div class="card-body">
+                <p class="small text-muted mb-3">{{ assoc.description }}</p>
+
+                <!-- Tableau initial des propositions -->
+                <div class="table-responsive">
+                  <table class="table table-bordered table-sm align-middle small mb-3">
+                    <thead class="table-light">
+                      <tr>
+                        <th style="width: 45%;">{{ assoc.leftHeader || 'Colonne A (Composant)' }}</th>
+                        <th class="text-center" style="width: 30px;"></th>
+                        <th style="width: 52%;">{{ assoc.rightHeader || 'Colonne B (Rôle / Grandeur)' }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(item, iIdx) in assoc.items" :key="iIdx">
+                        <td class="fw-bold">{{ item.text }}</td>
+                        <td class="text-center text-muted">&bull;</td>
+                        <td>
+                          <span v-if="assoc.targets[iIdx]">
+                            <strong>{{ assoc.targets[iIdx].key.toLowerCase() }}.</strong> {{ assoc.targets[iIdx].text }}
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Zone de Sélection interactive à la suite du tableau -->
+                <div class="p-3 bg-body-tertiary rounded-3 border mb-3">
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <span class="fw-bold small text-primary">
+                      <i class="bi bi-pencil-square me-1"></i> Réponse : Associez chaque numéro (1 à {{ assoc.items.length }}) à sa lettre correspondante :
+                    </span>
+                    <span v-if="assoc.submitted" class="badge" :class="assoc.score >= 4 ? 'bg-success' : 'bg-warning text-dark'">
+                      Score : {{ assoc.score }} / {{ assoc.items.length }} ({{ Math.round((assoc.score / assoc.items.length) * 100) }}%)
+                    </span>
+                  </div>
+
+                  <div class="d-flex flex-wrap align-items-center gap-3 py-1">
+                    <div v-for="(item, iIdx) in assoc.items" :key="iIdx" class="d-flex align-items-center gap-2">
+                      <label class="fw-bold small mb-0">{{ iIdx + 1 }}.</label>
+                      <select class="form-select form-select-sm fw-bold text-center" 
+                              style="width: 80px;" 
+                              v-model="item.selectedKey" 
+                              :disabled="assoc.submitted"
+                              :class="getAssocSelectClass(assoc, item)">
+                        <option value="">--</option>
+                        <option v-for="t in assoc.targets" :key="t.key" :value="t.key.toLowerCase()">
+                          {{ t.key.toUpperCase() }}
+                        </option>
+                      </select>
+                      <span v-if="assoc.submitted" class="small">
+                        <i v-if="item.selectedKey === item.correctKey" class="bi bi-check-circle-fill text-success fs-6"></i>
+                        <span v-else class="text-danger fw-bold">
+                          <i class="bi bi-x-circle-fill"></i> ({{ item.correctKey.toUpperCase() }})
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Boutons d'Action -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 pt-2 border-top">
+                  <div class="d-flex gap-2">
+                    <button v-if="!assoc.submitted" class="btn btn-primary px-4 fw-bold shadow-sm" @click="submitAssoc(aIdx)">
+                      <i class="bi bi-send-check me-2"></i> Valider l'association
+                    </button>
+                    <button v-else class="btn btn-outline-secondary px-4 fw-bold" @click="resetAssoc(aIdx)">
+                      <i class="bi bi-arrow-clockwise me-2"></i> Recommencer
+                    </button>
+                  </div>
+
+                  <!-- Solution toggle -->
+                  <button class="btn btn-sm btn-outline-info" type="button" @click="assoc.showSolution = !assoc.showSolution">
+                    <i class="bi" :class="assoc.showSolution ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+                    {{ assoc.showSolution ? 'Masquer le corrigé' : 'Afficher la solution attendue' }}
+                  </button>
+                </div>
+
+                <!-- Corrigé détaillé -->
+                <div v-if="assoc.showSolution" class="mt-3 p-3 bg-success-subtle border border-success-subtle rounded-3 small">
+                  <h6 class="fw-bold text-success-emphasis mb-2"><i class="bi bi-check2-all me-1"></i> Solution officielle attendue :</h6>
+                  <ul class="mb-0 ps-3 text-success-emphasis">
+                    <li v-for="(item, iIdx) in assoc.items" :key="iIdx" class="mb-1">
+                      <strong>{{ item.text }}</strong> &rarr; <span class="badge bg-success">{{ item.correctKey.toUpperCase() }}</span>
+                      <span class="text-muted ms-1">({{ getAssocTargetText(assoc, item.correctKey) }})</span>
+                      <div v-if="item.explanation" class="text-dark-emphasis small fst-italic mt-1">
+                        {{ item.explanation }}
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 6 : CALCULS PHYSIQUES & NUMÉRIQUES -->
+          <article class="course-section" id="calculs-physiques-iot">
+            <h2><i class="bi bi-calculator-fill text-warning-emphasis"></i> 6. Interprétation et Calculs Physiques / Numériques</h2>
+            
+            <!-- Situation 1 : HC-SR04 -->
             <div class="card card-custom mb-4">
               <div class="card-header bg-body-tertiary fw-bold">
-                <i class="bi bi-broadcast text-info me-1"></i> Exercice 2.1 : Calcul de Distance par Télémètre à Ultrasons HC-SR04
+                <i class="bi bi-soundwave text-info me-1"></i> Situation 1 : Mesure de distance par Ultrason (HC-SR04)
               </div>
               <div class="card-body">
                 <p>
-                  Un télémètre HC-SR04 connecté aux broches <code>TRIG (GPIO 5)</code> et <code>ECHO (GPIO 18)</code> de l'ESP32 émet une impulsion de 10 &mu;s. La broche ECHO renvoie une impulsion haute d'une durée mesurée &Delta;t = <strong>1166 &mu;s</strong>.
+                  Un capteur à ultrasons HC-SR04 connecté à une carte ESP32 émet une impulsion. Le microcontrôleur mesure un temps de retour de l'écho de $t = 882\,\mu\text{s}$ ($882 \times 10^{-6}\text{ s}$).
+                  La vitesse du son dans l'air est $v = 340\text{ m/s} = 0{,}034\text{ cm/\mu s}$.
                 </p>
                 <ol>
-                  <li>Rappeler la vitesse de propagation du son dans l'air ambiant à 20&deg;C (en cm/&mu;s et en m/s).</li>
-                  <li>Calculer la distance physique $d$ séparant le capteur de l'obstacle.</li>
-                  <li>Pourquoi divise-t-on le temps mesuré par 2 dans l'équation de calcul ?</li>
+                  <li>Donnez la formule littérale permettant de calculer la distance $D$ en fonction de $v$ et de $t$.</li>
+                  <li>Calculez la distance $D$ séparant le capteur de l'obstacle en centimètres.</li>
+                  <li>Si un obstacle est situé à $10\text{ cm}$, quelle sera la durée $t$ de l'impulsion mesurée sur la broche <code>Echo</code> ?</li>
                 </ol>
                 <details class="p-3 bg-body-tertiary rounded-3 mt-3">
                   <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir la solution détaillée</summary>
                   <div class="mt-2 small">
-                    <p><strong>1. Vitesse du son :</strong> $v = 343\text{ m/s} = 0.0343\text{ cm/}\mu\text{s}$.</p>
-                    <p><strong>2. Calcul de la distance :</strong></p>
-                    <p class="font-monospace">d = (\Delta t \times v) / 2 = (1166 \times 0.0343) / 2 = 39.9942 / 2 \approx 20.0 \text{ cm}.</p>
-                    <p><strong>3. Division par 2 :</strong> L'onde sonore effectue un trajet <em>aller-retour</em> (capteur &rarr; obstacle &rarr; capteur). La distance simple est donc la moitié du trajet total.</p>
+                    <p><strong>1. Formule :</strong> $D = \frac{v \times t}{2}$</p>
+                    <p><strong>2. Calcul distance :</strong> $D = \frac{0{,}034\text{ cm/\mu s} \times 882\,\mu\text{s}}{2} = \frac{29{,}988}{2} \approx \mathbf{15\text{ cm}}$.</p>
+                    <p><strong>3. Durée pour 10 cm :</strong> $t = \frac{2 \times D}{v} = \frac{2 \times 10}{0{,}034} \approx \mathbf{588{,}24\,\mu\text{s}}$.</p>
                   </div>
                 </details>
               </div>
             </div>
 
-            <!-- Exercice 2 : ADC 12-bit LDR -->
+            <!-- Situation 2 : ADC LDR -->
             <div class="card card-custom mb-4">
               <div class="card-header bg-body-tertiary fw-bold">
-                <i class="bi bi-sun text-warning me-1"></i> Exercice 2.2 : Conversion Analogique-Numérique (ADC 12-bit) et Capteur LDR
+                <i class="bi bi-sun text-warning-emphasis me-1"></i> Situation 2 : Lecture Analogique (ADC 12-bit) d'une Photorésistance (LDR)
               </div>
               <div class="card-body">
                 <p>
-                  Une photorésistance LDR est connectée sur l'entrée analogique <code>GPIO 34</code> de l'ESP32. La fonction <code>analogRead(34)</code> retourne une valeur brute de <strong>2048</strong>.
+                  L'ADC de l'ESP32 possède une résolution de 12 bits (valeurs comprises entre 0 et $2^{12}-1 = 4095$) pour une plage de tension d'entrée de 0 à $3{,}3\text{ V}$.
                 </p>
                 <ol>
-                  <li>Quelle est la résolution numérique du convertisseur ADC de l'ESP32 et le nombre de valeurs distinctes possibles ?</li>
-                  <li>Calculer la tension électrique $V_{in}$ correspondante présente sur la broche GPIO 34 (avec une tension de référence de 3.3V).</li>
-                  <li>Si la valeur lue passe à <strong>3800</strong>, la pièce est-elle devenue plus obscure ou plus éclairée (pour un montage LDR en pied de diviseur) ?</li>
+                  <li>Quelle valeur numérique $N$ lira l'ADC si la tension délivrée par le pont diviseur de la LDR est de $1{,}65\text{ V}$ ?</li>
+                  <li>Si le programme lit la valeur numérique $N = 1024$, quelle est la tension correspondante $U$ ?</li>
                 </ol>
                 <details class="p-3 bg-body-tertiary rounded-3 mt-3">
                   <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir la solution détaillée</summary>
                   <div class="mt-2 small">
-                    <p><strong>1. Résolution :</strong> L'ADC de l'ESP32 est de 12 bits, soit $2^{12} = 4096$ niveaux discrets (valeurs de 0 à 4095).</p>
-                    <p><strong>2. Tension correspondante :</strong></p>
-                    <p class="font-monospace">V_{in} = (Valeur / 4095) \times 3.3V = (2048 / 4095) \times 3.3V \approx 1.65\text{ V} \text{ (soit exactement la moitié de 3.3V)}.</p>
-                    <p><strong>3. Interprétation :</strong> Une augmentation de la tension mesurée correspond à une plus grande intensité lumineuse sur la photorésistance.</p>
+                    <p><strong>1. Valeur numérique :</strong> $N = \frac{1{,}65\text{ V}}{3{,}3\text{ V}} \times 4095 = 0{,}5 \times 4095 \approx \mathbf{2047}$ (ou 2048).</p>
+                    <p><strong>2. Tension correspondante :</strong> $U = \frac{1024}{4095} \times 3{,}3\text{ V} \approx \mathbf{0{,}825\text{ V}}$.</p>
                   </div>
                 </details>
               </div>
             </div>
           </article>
 
-          <!-- SECTION 3 : ATELIERS PRATIQUES (TP) -->
+          <!-- SECTION 7 : VRAI / FAUX AVEC JUSTIFICATION -->
+          <article class="course-section" id="vrai-faux-iot">
+            <h2><i class="bi bi-check-all text-success"></i> 7. Vrai / Faux avec Justification</h2>
+            
+            <div class="card card-custom mb-4">
+              <div class="card-body">
+                <div class="mb-3 pb-3 border-bottom">
+                  <p class="fw-bold mb-1">1. Un microcontrôleur comme l'ESP32 intègre son processeur, sa mémoire vive et ses interfaces d'entrées/sorties sur un seul circuit intégré.</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-success fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-success fw-bold">Vrai.</span> C'est la définition fondamentale d'un microcontrôleur (<em>SoC - System on Chip</em>).
+                  </details>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                  <p class="fw-bold mb-1">2. On peut brancher directement un servomoteur ou un moteur pas à pas de forte puissance sur une broche GPIO sans alimentation dédiée.</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-success fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-danger fw-bold">Faux.</span> Les broches GPIO fournissent un courant très faible (&approx; 12 mA). Les moteurs nécessitent une alimentation externe adaptée et/ou un pilote de puissance (driver).
+                  </details>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                  <p class="fw-bold mb-1">3. Le signal PWM est un signal analogique pur généré par une résistance variable.</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-success fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-danger fw-bold">Faux.</span> Le PWM est un signal numérique carré dont on fait varier le rapport cyclique (temps à l'état haut / période) pour simuler une tension moyenne variable.
+                  </details>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                  <p class="fw-bold mb-1">4. En MicroPython, la méthode <code>Pin.value(1)</code> permet d'appliquer une tension de 3,3 V sur la broche configurée en sortie.</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-success fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-success fw-bold">Vrai.</span> L'état logique 1 correspond au niveau haut (3,3 V sur l'ESP32).
+                  </details>
+                </div>
+
+                <div>
+                  <p class="fw-bold mb-1">5. Le protocole Wi-Fi de l'ESP32 ne peut fonctionner que si l'ordinateur de programmation reste branché en USB.</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-success fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-danger fw-bold">Faux.</span> Une fois le programme téléversé dans <code>main.py</code>, l'ESP32 est totalement autonome et communique en Wi-Fi dès qu'il est alimenté (batterie ou adaptateur secteur).
+                  </details>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 8 : ANALYSE ET CORRECTION DE SCRIPT -->
+          <article class="course-section" id="analyse-script-iot">
+            <h2><i class="bi bi-bug-fill text-danger"></i> 8. Analyse et Correction d'un Script MicroPython</h2>
+            
+            <div class="card card-custom mb-4">
+              <div class="card-body">
+                <p>
+                  Un élève a écrit le script MicroPython suivant pour faire clignoter une LED et émettre un bip sonore lorsqu'un obstacle est détecté à moins de 10 cm :
+                </p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython (Script à analyser)</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
+                  </div>
+                  <pre><code class="language-python">from machine import Pin
+import time
+
+led = Pin(2, Pin.IN)          # Ligne 3
+buzzer = Pin(4, Pin.OUT)
+capteur_obs = Pin(5, Pin.IN)
+
+while True:
+    if capteur_obs.value() == 0:   # Obstacle détecté (capteur IR actif à l'état bas)
+        led.value(1)
+        buzzer.value(1)
+        time.sleep(0.5)
+        led.value(0)
+        buzzer.value(0)
+        time.sleep(0.5)
+    else:
+        led.value(0)
+        buzzer.value(1)            # Ligne 16</code></pre>
+                </div>
+
+                <ol>
+                  <li>Quelle erreur de configuration de broche a été commise à la <strong>Ligne 3</strong> ?</li>
+                  <li>Quelle anomalie de fonctionnement se produit à la <strong>Ligne 16</strong> lorsque aucun obstacle n'est présent ?</li>
+                  <li>Proposez le code corrigé pour ces deux lignes.</li>
+                </ol>
+
+                <details class="p-3 bg-body-tertiary rounded-3 mt-3">
+                  <summary class="fw-bold text-success cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir la solution et le code corrigé</summary>
+                  <div class="mt-2 small">
+                    <p><strong>1. Erreur Ligne 3 :</strong> La LED est un actionneur (sortie), elle doit être déclarée avec <code>Pin.OUT</code> et non <code>Pin.IN</code>.</p>
+                    <p><strong>2. Anomalie Ligne 16 :</strong> Le buzzer est activé (<code>buzzer.value(1)</code>) en l'absence d'obstacle, ce qui déclenche une alarme permanente quand tout va bien !</p>
+                    <p><strong>3. Lignes corrigées :</strong></p>
+                    <ul>
+                      <li>Ligne 3 : <code>led = Pin(2, Pin.OUT)</code></li>
+                      <li>Ligne 16 : <code>buzzer.value(0)</code></li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 9 : LES 10 ATELIERS PRATIQUES DÉTAILLÉS -->
           <article class="course-section" id="ateliers-pratiques-iot">
-            <h2><i class="bi bi-tools text-warning"></i> 3. Travaux Pratiques &amp; Ateliers de Laboratoire</h2>
+            <h2><i class="bi bi-tools text-warning"></i> 9. Les 10 Ateliers Pratiques Guidés (TP)</h2>
             
-            <div class="row g-3 my-2">
-              
-              <!-- TP 1 -->
-              <div class="col-md-4">
-                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
-                  <div>
-                    <span class="badge bg-primary mb-2">TP 1</span>
-                    <h5 class="fw-bold">Station Météo Web Wi-Fi</h5>
-                    <p class="small text-muted">
-                      Programmer l'ESP32 en serveur Web HTTP autonome (STA), lire en continu un capteur DHT11 et afficher une page HTML dynamique avec rafraîchissement automatique.
-                    </p>
+            <!-- Atelier 1 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-primary text-white fw-bold">
+                Atelier 1 : Prise en main de l'ESP32 et Clignotement d'une LED (Blink)
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Configurer l'environnement Thonny IDE, téléverser un programme et contrôler l'état binaire du GPIO 2.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
                   </div>
-                  <span class="badge bg-success-subtle text-success w-100 py-2">MicroPython / Arduino C++</span>
+                  <pre><code class="language-python">from machine import Pin
+import time
+
+led = Pin(2, Pin.OUT)
+
+while True:
+    led.value(1)   # Allume la LED (3.3V)
+    time.sleep(1)  # Pause de 1 seconde
+    led.value(0)   # Éteint la LED (0V)
+    time.sleep(1)  # Pause de 1 seconde</code></pre>
                 </div>
               </div>
+            </div>
 
-              <!-- TP 2 -->
-              <div class="col-md-4">
-                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
-                  <div>
-                    <span class="badge bg-success mb-2">TP 2</span>
-                    <h5 class="fw-bold">Radar de Recul Ultrasons</h5>
-                    <p class="small text-muted">
-                      Mesurer la distance d'un obstacle avec le HC-SR04 et moduler la fréquence des bips du Buzzer et le clignotement d'une LED rouge en fonction de la proximité.
-                    </p>
+            <!-- Atelier 2 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-primary text-white fw-bold">
+                Atelier 2 : Variation d'Intensité Lumineuse par PWM
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Faire varier progressivement la luminosité de la LED avec un signal PWM à 1000 Hz.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
                   </div>
-                  <span class="badge bg-primary-subtle text-primary w-100 py-2">GPIO &amp; Timers</span>
+                  <pre><code class="language-python">from machine import Pin, PWM
+import time
+
+led_pwm = PWM(Pin(2), freq=1000)
+
+while True:
+    for duty in range(0, 1024, 32):
+        led_pwm.duty(duty)
+        time.sleep(0.03)
+    for duty in range(1023, -1, -32):
+        led_pwm.duty(duty)
+        time.sleep(0.03)</code></pre>
                 </div>
               </div>
+            </div>
 
-              <!-- TP 3 -->
-              <div class="col-md-4">
-                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
-                  <div>
-                    <span class="badge bg-warning text-dark mb-2">TP 3</span>
-                    <h5 class="fw-bold">Barrière Automatique SG90</h5>
-                    <p class="small text-muted">
-                      Générer un signal PWM à 50 Hz sur GPIO 13 pour piloter l'ouverture d'une barrière (0&deg; à 90&deg;) dès qu'un obstacle est détecté par le capteur de présence.
-                    </p>
+            <!-- Atelier 3 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-success text-white fw-bold">
+                Atelier 3 : Mesure de Luminosité avec Photorésistance (LDR) et ADC
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Lire une valeur analogique variable (0-4095) sur GPIO 34 et allumer automatiquement la LED la nuit.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
                   </div>
-                  <span class="badge bg-warning-subtle text-warning-emphasis w-100 py-2">PWM 50Hz</span>
+                  <pre><code class="language-python">from machine import Pin, ADC
+import time
+
+ldr = ADC(Pin(34))
+ldr.atten(ADC.ATTN_11DB)  # Plage 0-3.3V
+led = Pin(2, Pin.OUT)
+
+while True:
+    valeur = ldr.read()
+    print("Niveau de lumière :", valeur)
+    if valeur &lt; 1500:
+        led.value(1)  # Allumage automatique la nuit
+    else:
+        led.value(0)
+    time.sleep(0.5)</code></pre>
                 </div>
               </div>
+            </div>
 
+            <!-- Atelier 4 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-danger text-white fw-bold">
+                Atelier 4 : Avertisseur Sonore et Alarme avec Buzzer Piézoélectrique
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Générer différentes tonalités sonores en pilotant un buzzer piézoélectrique par PWM sur GPIO 4.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
+                  </div>
+                  <pre><code class="language-python">from machine import Pin, PWM
+import time
+
+buzzer = PWM(Pin(4))
+
+def emettre_son(frequence, duree):
+    buzzer.freq(frequence)
+    buzzer.duty(512)
+    time.sleep(duree)
+    buzzer.duty(0)
+
+for _ in range(5):
+    emettre_son(880, 0.2)   # Note La aigu (880 Hz)
+    time.sleep(0.05)
+    emettre_son(440, 0.2)   # Note La grave (440 Hz)
+    time.sleep(0.05)
+
+buzzer.deinit()</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Atelier 5 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-info text-dark fw-bold">
+                Atelier 5 : Station Météo — Mesure de Température et Humidité (DHT11/DHT22)
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Interroger le capteur numérique d'environnement sur GPIO 15 et afficher la température et l'humidité.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
+                  </div>
+                  <pre><code class="language-python">from machine import Pin
+import dht, time
+
+capteur = dht.DHT11(Pin(15))
+
+while True:
+    try:
+        capteur.measure()
+        print("Température :", capteur.temperature(), "°C")
+        print("Humidité    :", capteur.humidity(), "%")
+    except OSError:
+        print("Erreur de lecture DHT.")
+    time.sleep(2)</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Atelier 6 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-info text-dark fw-bold">
+                Atelier 6 : Mesure de Distance et Radar avec Capteur Ultrasons HC-SR04
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Mesurer la durée d'écho avec <code>time.ticks_us()</code> pour calculer précisément la distance.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
+                  </div>
+                  <pre><code class="language-python">from machine import Pin
+import time
+
+trig = Pin(5, Pin.OUT)
+echo = Pin(18, Pin.IN)
+
+def mesurer_distance():
+    trig.value(0); time.sleep_us(2)
+    trig.value(1); time.sleep_us(10); trig.value(0)
+    while echo.value() == 0: pass
+    debut = time.ticks_us()
+    while echo.value() == 1: pass
+    fin = time.ticks_us()
+    duree = time.ticks_diff(fin, debut)
+    return (duree * 0.034) / 2
+
+while True:
+    print("Distance : {:.1f} cm".format(mesurer_distance()))
+    time.sleep(0.5)</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Atelier 7 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-warning text-dark fw-bold">
+                Atelier 7 : Contrôle Angulaire d'un Servomoteur (0° à 180°)
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Positionner l'axe du servomoteur SG90 à 0°, 90° et 180° par PWM à 50 Hz sur GPIO 13.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
+                  </div>
+                  <pre><code class="language-python">from machine import Pin, PWM
+import time
+
+servo = PWM(Pin(13), freq=50)
+
+def regler_angle(angle):
+    duty = int(26 + (angle / 180.0) * (123 - 26))
+    servo.duty(duty)
+
+while True:
+    regler_angle(0);   time.sleep(1.5)
+    regler_angle(90);  time.sleep(1.5)
+    regler_angle(180); time.sleep(1.5)</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Atelier 8 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-dark text-white fw-bold">
+                Atelier 8 : Pilotage d'un Moteur Pas à Pas avec Driver ULN2003
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Générer une séquence de demi-pas sur 4 broches pour le moteur 28BYJ-48.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
+                  </div>
+                  <pre><code class="language-python">from machine import Pin
+import time
+
+broches = [Pin(19, Pin.OUT), Pin(21, Pin.OUT), Pin(22, Pin.OUT), Pin(23, Pin.OUT)]
+sequence = [
+    [1,0,0,0], [1,1,0,0], [0,1,0,0], [0,1,1,0],
+    [0,0,1,0], [0,0,1,1], [0,0,0,1], [1,0,0,1]
+]
+
+def tourner_moteur(nb_pas, delai=0.002):
+    for _ in range(nb_pas):
+        for etape in sequence:
+            for i in range(4): broches[i].value(etape[i])
+            time.sleep(delai)
+
+tourner_moteur(512)
+for p in broches: p.value(0)</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Atelier 9 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-success text-white fw-bold">
+                Atelier 9 : Projet Domotique Intégré — Barrière de Parking Automatique
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Combiner détection ultrasons, servomoteur, feux LED et alarme sonore buzzer.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
+                  </div>
+                  <pre><code class="language-python">from machine import Pin, PWM
+import time
+
+trig, echo = Pin(5, Pin.OUT), Pin(18, Pin.IN)
+led_rouge, led_verte = Pin(2, Pin.OUT), Pin(4, Pin.OUT)
+buzzer = Pin(14, Pin.OUT)
+servo = PWM(Pin(13), freq=50)
+
+def set_angle(angle):
+    servo.duty(int(26 + (angle / 180.0) * (123 - 26)))
+
+def get_distance():
+    trig.value(0); time.sleep_us(2)
+    trig.value(1); time.sleep_us(10); trig.value(0)
+    while echo.value() == 0: pass
+    t1 = time.ticks_us()
+    while echo.value() == 1: pass
+    t2 = time.ticks_us()
+    return (time.ticks_diff(t2, t1) * 0.034) / 2
+
+set_angle(0); led_rouge.value(1); led_verte.value(0)
+
+while True:
+    d = get_distance()
+    if d &lt; 10:  # Véhicule détecté
+        led_rouge.value(0); led_verte.value(1)
+        buzzer.value(1); time.sleep(0.1); buzzer.value(0)
+        set_angle(90); time.sleep(4)  # Ouverture
+        set_angle(0); led_verte.value(0); led_rouge.value(1)
+    time.sleep(0.5)</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Atelier 10 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-success text-white fw-bold">
+                Atelier 10 : Serveur Web Embarqué pour Télémesure et Télécommande
+              </div>
+              <div class="card-body">
+                <p class="small text-muted"><strong>Objectif :</strong> Héberger un serveur Web HTTP autonome sur l'ESP32 pour lire la température et télécommander une lampe.</p>
+                <div class="code-wrapper">
+                  <div class="code-header">
+                    <span class="code-lang-tag"><i class="bi bi-filetype-py"></i> MicroPython</span>
+                    <button class="btn-copy-code" type="button"><i class="bi bi-clipboard"></i> Copier</button>
+                  </div>
+                  <pre><code class="language-python">import network, socket, dht, time
+from machine import Pin
+
+led = Pin(2, Pin.OUT)
+capteur_dht = dht.DHT11(Pin(15))
+
+station = network.WLAN(network.STA_IF)
+station.active(True)
+station.connect("Nom_Du_Wifi", "Mot_De_Passe")
+while not station.isconnected(): time.sleep(0.5)
+print("Serveur prêt sur http://{}".format(station.ifconfig()[0]))
+
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.bind(('', 80)); s.listen(5)
+
+def generer_page(temp, hum, etat):
+    return """&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;ESP32 3SI&lt;/title&gt;&lt;/head&gt;
+    &lt;body style="text-align:center;font-family:Arial;margin-top:50px;"&gt;
+    &lt;h2&gt;Serveur IoT ESP32 - 3STI&lt;/h2&gt;
+    &lt;p&gt;&lt;b&gt;Température :&lt;/b&gt; {} °C | &lt;b&gt;Humidité :&lt;/b&gt; {} %&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Lampe :&lt;/b&gt; {}&lt;/p&gt;
+    &lt;a href="/?led=on"&gt;&lt;button style="padding:10px 20px;background:green;color:white;"&gt;Allumer&lt;/button&gt;&lt;/a&gt;
+    &lt;a href="/?led=off"&gt;&lt;button style="padding:10px 20px;background:red;color:white;"&gt;Éteindre&lt;/button&gt;&lt;/a&gt;
+    &lt;/body&gt;&lt;/html&gt;""".format(temp, hum, "ALLUMÉE" if etat else "ÉTEINTE")
+
+while True:
+    conn, addr = s.accept()
+    req = conn.recv(1024).decode('utf-8')
+    if '/?led=on' in req: led.value(1)
+    elif '/?led=off' in req: led.value(0)
+    try:
+        capteur_dht.measure()
+        t, h = capteur_dht.temperature(), capteur_dht.humidity()
+    except: t, h = 0, 0
+    conn.send('HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\n\r\n')
+    conn.sendall(generer_page(t, h, led.value()))
+    conn.close()</code></pre>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- Pagination -->
           <div class="course-pagination mt-5 pt-4 border-top">
             <a href="01-iot.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Revenir au Cours IoT</a>
-            <a href="01-se.html" class="pagination-btn">Cours Suivant : 02. Systèmes d'Exploitation <i class="bi bi-arrow-right"></i></a>
+            <a href="01-se.html" class="pagination-btn">Chapitre Suivant : 02. Systèmes d'Exploitation <i class="bi bi-arrow-right"></i></a>
           </div>
 
         </div>
@@ -288,7 +1060,7 @@
         <div class="modal-header border-0 pb-0">
           <div class="input-group">
             <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted fs-5"></i></span>
-            <input type="text" class="form-control form-control-lg border-0 shadow-none" id="searchInput" placeholder="Rechercher une notion IoT, ESP32, DHT11...">
+            <input type="text" class="form-control form-control-lg border-0 shadow-none" id="searchInput" placeholder="Rechercher une notion IoT, ESP32, DHT11, PWM, ADC...">
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
@@ -305,6 +1077,7 @@
   <footer class="footer-custom mt-5">
     <div class="container text-center">
       <p class="mb-1 fw-semibold">&copy; 2024-2025 &bull; 3ème Sciences de l'Informatique (3STI) &bull; Tous droits réservés.</p>
+      <p class="small text-muted mb-0">Plateforme de Cours &amp; Travaux Pratiques conforme au programme officiel STI.</p>
     </div>
   </footer>
 
@@ -312,10 +1085,11 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
   
   <!-- Scripts Communs & Spécifiques IoT -->
   <script src="js/common.js"></script>
+  <script src="js/qcm-engine.js"></script>
   <script src="js/iot.js"></script>
 </body>
 </html>

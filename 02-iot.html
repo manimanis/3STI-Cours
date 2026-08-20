@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapitre 1 : Objets Connectés &amp; Systèmes Programmables (IoT) | 3STI</title>
+  <meta name="description" content="Cours complet et officiel sur les Objets Connectés (IoT), le microcontrôleur ESP32, les capteurs (DHT11, LDR, HC-SR04, IR), les actionneurs (LED, Buzzer, Servomoteur SG90, Moteur Pas à Pas), la programmation MicroPython et le serveur web embarqué pour les élèves de 3ème Sciences de l'Informatique.">
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun -->
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i>
+              Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i
+                class="bi bi-motherboard"></i> SE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i
+                class="bi bi-diagram-3"></i> Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i>
+              Web</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i>
+              BDR</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i
+                class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal"
+            data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper">
+    <div class="container">
+      
+      <!-- En-tête du Chapitre & Fil d'Ariane -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item active" aria-current="page">01. Objets Connectés &amp; Systèmes Programmables (IoT)</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-bold mb-2">
+            <i class="bi bi-wifi me-1"></i> Domaine 1.A &bull; Systèmes, Technologies et Internet
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">Chapitre 1 : Objets Connectés &amp; Systèmes Programmables (IoT)</h1>
+          <p class="text-muted mb-0">Microcontrôleur ESP32 &bull; Capteurs &amp; Actionneurs &bull; MicroPython &amp; C++ &bull; Serveur Web Embarqué</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="01-iot.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">
+            <i class="bi bi-book-half me-1"></i> Cours Complet
+          </a>
+          <a href="01-iot-exercices.html" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold">
+            <i class="bi bi-check2-circle me-1"></i> Exercices &amp; TP (10 Ateliers)
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout Grille 2 Colonnes : Sommaire + Contenu -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral (TOC) -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire du cours
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli dynamiquement par js/common.js -->
+            </nav>
+
+            <div class="mt-4 p-3 bg-body-tertiary rounded-3 border">
+              <h6 class="fw-bold small mb-2 text-success"><i class="bi bi-cpu-fill me-1"></i> Activités Pratiques</h6>
+              <ul class="list-unstyled small text-muted mb-3">
+                <li class="mb-1"><i class="bi bi-check2-square text-success me-1"></i> QCM 20 Questions</li>
+                <li class="mb-1"><i class="bi bi-sliders text-primary me-1"></i> Simulateur ESP32 Interactif</li>
+                <li class="mb-1"><i class="bi bi-calculator text-info me-1"></i> Calculs Ultrasons &amp; ADC</li>
+                <li><i class="bi bi-tools text-warning me-1"></i> 10 Ateliers Pratiques Guidés</li>
+              </ul>
+              <a href="01-iot-exercices.html" class="btn btn-sm btn-outline-success w-100 fw-bold">
+                <i class="bi bi-pencil-square me-1"></i> Ouvrir les Exercices &amp; TP
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu du Cours -->
+        <div class="col-lg-9 course-content">
+
+          <!-- CHAPITRE 1 : CONCEPTS FONDAMENTAUX DE L'IOT -->
+          <article class="course-section" id="iot-concepts-fondamentaux">
+            <h2><i class="bi bi-router-fill text-success"></i> 1. Concepts Fondamentaux de l'IoT</h2>
+            
+            <h3>1.1. Qu'est-ce qu'un Objet Connecté / l'IoT ?</h3>
+            <p>
+              L'<strong>Internet des Objets</strong> (<em>Internet of Things - IoT</em>) désigne un réseau d'équipements physiques (« objets ») dotés de capteurs, d'actionneurs, d'une unité de traitement et d'une connectivité réseau (Wi-Fi, Bluetooth, etc.). Ces objets sont capables de :
+            </p>
+            <ol>
+              <li><strong>Capter :</strong> Mesurer des grandeurs physiques réelles de leur environnement (température, luminosité, obstacle, présence).</li>
+              <li><strong>Traiter :</strong> Exécuter localement des algorithmes de calcul à l'aide d'un programme informatique embarqué.</li>
+              <li><strong>Agir :</strong> Modifier l'état du monde physique via des actionneurs (allumer une LED, déplacer un moteur, émettre un son d'alarme).</li>
+              <li><strong>Communiquer :</strong> Échanger des données et des commandes au sein d'un réseau local (LAN/PAN) ou à distance sur Internet.</li>
+            </ol>
+
+            <!-- Schéma ASCII d'Architecture Globale -->
+            <div class="card bg-dark text-light border-0 shadow-sm my-3 font-monospace small">
+              <div class="card-body p-3">
+                <div class="text-center text-success fw-bold mb-1">┌─────────────────────────────────────────────────────────────────────────┐</div>
+                <div class="text-center text-success fw-bold mb-1">│                  ARCHITECTURE GLOBALE D'UN SYSTÈME IoT                  │</div>
+                <div class="text-center text-success fw-bold mb-2">└─────────────────────────────────────────────────────────────────────────┘</div>
+                <div class="text-center text-info mb-2">[ ENVIRONNEMENT PHYSIQUE ]</div>
+                <div class="text-center text-muted mb-1">│ (Grandeurs physiques)           ▲ (Actions mécaniques / lumineuses / sonores)</div>
+                <div class="text-center text-muted mb-2">▼                                 │</div>
+                <div class="d-flex justify-content-center gap-4 mb-2">
+                  <span class="badge bg-primary px-3 py-2">CAPTEURS (Entrées)</span>
+                  <span class="badge bg-danger px-3 py-2">ACTIONNEURS (Sorties)</span>
+                </div>
+                <div class="text-center text-muted mb-2">│                                 ▲</div>
+                <div class="text-center text-muted mb-2">▼                                 │</div>
+                <div class="p-2 border border-success rounded text-center text-success fw-bold">
+                  UNITÉ DE TRAITEMENT : Microcontrôleur ESP32 (SoC 240 MHz)<br>
+                  <span class="small text-white fw-normal">&lt;─── Connexion Réseau ───&gt; [ MODULE Wi-Fi / Bluetooth (Réseau Local) ]</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Figure Chaîne de traitement IoT -->
+            <figure class="figure-custom my-4">
+              <img src="img/01-se/iot-architecture-chain.svg" alt="Chaîne de Traitement d'un Système IoT" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-diagram-3-fill text-success me-1"></i> <strong>Figure 1.1</strong> : Chaîne de traitement d'un système IoT (Acquisition &rarr; Traitement MCU SoC &rarr; Actionneurs &amp; Télémétrie Web).
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- CHAPITRE 2 : ARCHITECTURE MATÉRIELLE -->
+          <article class="course-section" id="iot-architecture-materielle">
+            <h2><i class="bi bi-motherboard-fill text-primary"></i> 2. Architecture Matérielle d'un Objet Connecté</h2>
+            <p>
+              Un système embarqué connecté s'articule autour de 4 composants matériels essentiels :
+            </p>
+
+            <h3>2.1. L'Unité de Traitement : Le Microcontrôleur (Carte ESP32)</h3>
+            <p>
+              Un <strong>Microcontrôleur (MCU)</strong> est un circuit intégré compact regroupant sur une seule puce en silicium (<em>SoC - System on Chip</em>) : le processeur (CPU), la mémoire vive (RAM), la mémoire morte/Flash (ROM), et des interfaces d'entrées/sorties (GPIO).
+            </p>
+
+            <div class="p-3 border-start border-success border-4 bg-body-tertiary rounded-end my-3">
+              <h5 class="fw-bold text-success mb-2"><i class="bi bi-cpu me-1"></i> Caractéristiques Clés de l'ESP32 NodeMCU DevKit V1 :</h5>
+              <ul class="small text-muted mb-0 ps-3">
+                <li><strong>Processeur :</strong> Xtensa Dual-Core 32 bits cadencé jusqu'à <strong>240 MHz</strong> (puissance de calcul élevée).</li>
+                <li><strong>Mémoires :</strong> <strong>520 Ko de SRAM</strong> (variables d'exécution) et <strong>4 Mo de mémoire Flash SPI</strong> (stockage du code).</li>
+                <li><strong>Connectivité sans fil native :</strong> <strong>Wi-Fi</strong> 802.11 b/g/n (2.4 GHz) et <strong>Bluetooth</strong> v4.2 BR/EDR &amp; BLE.</li>
+                <li><strong>Broches GPIO :</strong> Broches d'E/S configurables en entrée/sortie numérique, avec résistances de tirage (*Pull-up / Pull-down*).</li>
+                <li><strong>Convertisseur ADC 12 bits :</strong> Lit des tensions analogiques ($0 \rightarrow 3.3\text{V}$) avec une résolution de $2^{12} = 4096$ valeurs ($0 \rightarrow 4095$).</li>
+                <li><strong>Générateur PWM :</strong> Fréquence et rapport cyclique configurables (contrôle des servomoteurs à 50 Hz et variation de luminosité LED).</li>
+              </ul>
+            </div>
+
+            <!-- Schéma de Brochage ESP32 -->
+            <div class="my-4">
+              <h4 class="h6 text-muted text-uppercase fw-bold mb-2"><i class="bi bi-diagram-2 me-1"></i> Brochage Officiel ESP32 DevKit V1 (30 Broches)</h4>
+              <div class="border rounded-3 p-3 bg-body-tertiary text-center">
+                <a href="img/01-se/esp32-pinout-large.svg" target="_blank" title="Ouvrir le schéma vectoriel en grand">
+                  <img src="img/01-se/esp32-pinout-large.svg" alt="Brochage Officiel ESP32 NodeMCU DevKit V1" class="img-fluid rounded-2 w-100" style="max-height: 500px; object-fit: contain;">
+                </a>
+                <p class="small text-muted mt-2 mb-0"><i class="bi bi-zoom-in me-1"></i> Cliquez sur l'image pour l'agrandir en plein écran vectoriel.</p>
+              </div>
+            </div>
+
+            <h3>2.2. Les Entrées : Les Capteurs (Sensors)</h3>
+            <p>
+              Un capteur transforme une grandeur physique en un signal électrique interprétable par le microcontrôleur :
+            </p>
+
+            <div class="table-responsive my-3">
+              <table class="table table-bordered table-hover align-middle small">
+                <thead class="table-success">
+                  <tr>
+                    <th scope="col" style="width: 22%;">Capteur Recommandé</th>
+                    <th scope="col" style="width: 25%;">Grandeur Physique</th>
+                    <th scope="col" style="width: 20%;">Type de Signal</th>
+                    <th scope="col">Principe de Fonctionnement</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-thermometer-half text-danger me-1"></i> DHT11 / DHT22</td>
+                    <td>Température ($^\circ\text{C}$) &amp; Humidité ($\%$)</td>
+                    <td><span class="badge bg-primary">Numérique (1-Wire)</span></td>
+                    <td>Mesure la température ambiante et le taux d'humidité relative de l'air via un protocole numérique propriétaire sur 1 broche.</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-sun text-warning-emphasis me-1"></i> Photorésistance (LDR)</td>
+                    <td>Éclairement lumineux (Lux)</td>
+                    <td><span class="badge bg-warning text-dark">Analogique (0-3.3V)</span></td>
+                    <td>Sa résistance électrique diminue lorsque la luminosité augmente (montage en pont diviseur lu par l'ADC 12 bits).</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-soundwave text-info me-1"></i> HC-SR04 (Ultrason)</td>
+                    <td>Distance / Obstacle ($\text{cm}$)</td>
+                    <td><span class="badge bg-info text-dark">Impulsion Temporelle</span></td>
+                    <td>Émet une onde sonore ultrasonique (broche <code>Trig</code>) et mesure la durée d'écho de retour (broche <code>Echo</code>).</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-broadcast text-danger me-1"></i> Capteur Infrarouge (IR)</td>
+                    <td>Présence / Proximité</td>
+                    <td><span class="badge bg-secondary">Binaire (0 ou 1)</span></td>
+                    <td>Émet un faisceau IR et détecte sa réflexion immédiate sur un obstacle proche (état bas 0 si obstacle détecté).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Formules Clés -->
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h6 class="fw-bold text-primary mb-1"><i class="bi bi-calculator me-1"></i> Calcul de Distance (HC-SR04)</h6>
+                  <p class="small text-muted mb-2">Vitesse du son dans l'air : $v = 340\text{ m/s} = 0{,}034\text{ cm/\mu s}$.</p>
+                  <div class="p-2 bg-dark text-warning font-monospace text-center rounded small">
+                    Distance (cm) = (Durée Echo (µs) × 0.034) / 2
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h6 class="fw-bold text-success mb-1"><i class="bi bi-cpu me-1"></i> Conversion Tension ADC 12 bits</h6>
+                  <p class="small text-muted mb-2">Plage de 0 à $3{,}3\text{V}$ numérisée de 0 à 4095 ($2^{12}-1$).</p>
+                  <div class="p-2 bg-dark text-info font-monospace text-center rounded small">
+                    Tension (V) = (Valeur ADC / 4095) × 3.3 V
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="mt-4">2.3. Les Sorties : Les Actionneurs (Actuators)</h3>
+            <p>
+              Un actionneur transforme un signal électrique de commande en une action physique ou une signalisation :
+            </p>
+
+            <div class="table-responsive my-3">
+              <table class="table table-bordered table-hover align-middle small">
+                <thead class="table-primary">
+                  <tr>
+                    <th scope="col" style="width: 22%;">Actionneur Recommandé</th>
+                    <th scope="col" style="width: 25%;">Action Produite</th>
+                    <th scope="col" style="width: 20%;">Type de Commande</th>
+                    <th scope="col">Utilisation Type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-lightbulb-fill text-warning me-1"></i> LED (Diode Électroluminescente)</td>
+                    <td>Émission lumineuse</td>
+                    <td><span class="badge bg-secondary">Binaire (ON/OFF) / PWM</span></td>
+                    <td>Voyant d'état système, éclairage intelligent, signalisation.</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-volume-up-fill text-danger me-1"></i> Buzzer Piézoélectrique</td>
+                    <td>Émission sonore / Alarme</td>
+                    <td><span class="badge bg-danger">Signal Fréquentiel PWM</span></td>
+                    <td>Avertisseur sonore d'alerte, alarme anti-intrusion, bip de validation.</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-arrow-repeat text-primary me-1"></i> Servomoteur SG90</td>
+                    <td>Position angulaire ($0^\circ$ à $180^\circ$)</td>
+                    <td><span class="badge bg-primary">PWM 50 Hz (20 ms)</span></td>
+                    <td>Ouverture de barrière automatique, verrouillage de porte, bras robotisé.</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold"><i class="bi bi-gear-wide-connected text-dark me-1"></i> Moteur Pas à Pas (28BYJ-48)</td>
+                    <td>Rotation précise pas par pas</td>
+                    <td><span class="badge bg-dark">Séquence 4 phases (ULN2003)</span></td>
+                    <td>Positionnement micrométrique, imprimantes 3D, volets roulants domotiques.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 3 : PROGRAMMATION ET TÉLÉVERSEMENT -->
+          <article class="course-section" id="iot-programmation-televersement">
+            <h2><i class="bi bi-code-square text-warning-emphasis"></i> 3. Programmation et Téléversement</h2>
+            
+            <h3>3.1. Langages de Programmation : MicroPython vs Arduino C++</h3>
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-success"><i class="bi bi-filetype-py me-1"></i> MicroPython (Recommandé)</h5>
+                  <p class="small text-muted mb-2">Implémentation allégée de Python 3 optimisée pour microcontrôleurs :</p>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li>Syntaxe claire et expressive, très rapide à développer.</li>
+                    <li>Environnement de travail officiel : <strong>Thonny IDE</strong>.</li>
+                    <li>Exécution interactive directe via le REPL série USB.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-primary"><i class="bi bi-filetype-cpp me-1"></i> Arduino C++</h5>
+                  <p class="small text-muted mb-2">Langage compilé haute performance basé sur le C/C++ :</p>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li>Structure autour de <code>setup()</code> (initialisation) et <code>loop()</code> (boucle infinie).</li>
+                    <li>Environnement : <strong>Arduino IDE</strong>.</li>
+                    <li>Compilation binaire ultra-rapide et contrôle bas niveau des registres.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="mt-4">3.2. Le Cycle de Développement sous MicroPython</h3>
+            <ol class="small text-muted">
+              <li><strong>Écriture du code :</strong> Saisie du script Python dans l'éditeur Thonny.</li>
+              <li><strong>Connexion USB :</strong> Liaison de l'ESP32 à l'ordinateur via le câble USB (détection du port série <code>COMx</code> sous Windows ou <code>ttyUSB0</code> sous Linux).</li>
+              <li><strong>Téléversement des fichiers :</strong>
+                <ul>
+                  <li><code>boot.py</code> : Script de configuration exécuté <strong>une seule fois</strong> à la mise sous tension.</li>
+                  <li><code>main.py</code> : Script principal de l'application exécuté <strong>automatiquement en boucle infinie</strong>.</li>
+                </ul>
+              </li>
+            </ol>
+          </article>
+
+          <!-- CHAPITRE 4 : COMMUNICATION RÉSEAU & SERVEUR WEB -->
+          <article class="course-section" id="iot-communication-serveur-web">
+            <h2><i class="bi bi-wifi text-success"></i> 4. Communication Réseau et Serveur Web Embarqué</h2>
+            
+            <h3>4.1. Les Deux Modes Réseau de l'ESP32</h3>
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-primary"><i class="bi bi-router me-1"></i> 1. Mode Station (STA)</h5>
+                  <p class="small text-muted mb-0">
+                    L'ESP32 se connecte en tant que client à un point d'accès Wi-Fi existant (la box Internet ou le routeur du lycée) et obtient une adresse IP locale (ex: <code>192.168.1.50</code>).
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <h5 class="fw-bold text-success"><i class="bi bi-broadcast-pin me-1"></i> 2. Mode Point d'Accès (AP)</h5>
+                  <p class="small text-muted mb-0">
+                    L'ESP32 génère son propre réseau Wi-Fi autonome (SSID indépendant) auquel des smartphones ou ordinateurs peuvent se connecter directement sans routeur externe.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="mt-4">4.2. Le Serveur Web Embarqué HTTP</h3>
+            <p>
+              En hébergeant un micro-serveur HTTP sur le port 80, l'ESP32 permet à tout navigateur web connecté au même réseau :
+            </p>
+            <ul>
+              <li><strong>De faire de la Télémesure :</strong> Visualiser en direct sur un tableau de bord HTML les valeurs mesurées par les capteurs (température, humidité, luminosité).</li>
+              <li><strong>De faire de la Télécommande :</strong> Envoyer des ordres d'actionnement via des requêtes HTTP (ex: <code>GET /?led=on</code> ou <code>GET /?servo=open</code>).</li>
+            </ul>
+          </article>
+
+          <!-- CHAPITRE 5 : SIMULATEUR INTERACTIF ESP32 -->
+          <article class="course-section" id="iot-simulateur-interactif">
+            <h2><i class="bi bi-sliders text-primary"></i> 5. Simulateur Interactif ESP32 Multi-Scénarios</h2>
+            <p class="text-muted">Testez en direct les 6 scénarios majeurs du programme STI avec comparaison synchrone MicroPython &amp; C++ :</p>
+
+            <div id="esp32-live-simulator" class="card card-custom p-3 my-3">
+              
+              <!-- Sélecteur de Scénarios -->
+              <div class="d-flex flex-wrap gap-2 mb-3" id="sim-scenario-selector">
+                <button class="btn btn-sm btn-primary active fw-bold" data-scenario="1">1. LED &amp; Bouton</button>
+                <button class="btn btn-sm btn-outline-secondary fw-bold" data-scenario="2">2. DHT11 Temp/Hum</button>
+                <button class="btn btn-sm btn-outline-secondary fw-bold" data-scenario="3">3. LDR &amp; PWM</button>
+                <button class="btn btn-sm btn-outline-secondary fw-bold" data-scenario="4">4. Buzzer Alarme</button>
+                <button class="btn btn-sm btn-outline-secondary fw-bold" data-scenario="5">5. Radar Ultrasons</button>
+                <button class="btn btn-sm btn-outline-secondary fw-bold" data-scenario="6">6. Servomoteur SG90</button>
+              </div>
+
+              <div class="row g-3">
+                <!-- Panneau de Contrôle Interactif -->
+                <div class="col-lg-5">
+                  <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
+                    <div id="sim-interactive-controls">
+                      <!-- Rempli dynamiquement par js/iot.js -->
+                    </div>
+                    
+                    <!-- Moniteur Série Virtuel -->
+                    <div class="mt-3">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="small font-monospace text-muted"><i class="bi bi-terminal me-1"></i> Moniteur Série (115200 baud)</span>
+                        <span id="sim-status-led" class="badge bg-success small">En ligne</span>
+                      </div>
+                      <div id="sim-serial-monitor" class="p-2 bg-dark text-success font-monospace rounded small" style="height: 120px; overflow-y: auto;">
+                        [ESP32 Boot] Initialisation du système...<br>
+                        [Prêt] En attente d'événements.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panneau de Code Source Synchrone -->
+                <div class="col-lg-7">
+                  <div class="card bg-dark text-white border-0 h-100">
+                    <div class="card-header bg-black d-flex justify-content-between align-items-center py-2">
+                      <div class="btn-group btn-group-sm">
+                        <button id="btn-lang-python" class="btn btn-success fw-bold px-3">MicroPython</button>
+                        <button id="btn-lang-cpp" class="btn btn-outline-secondary fw-bold px-3">Arduino C++</button>
+                      </div>
+                      <span id="sim-code-label" class="small font-monospace text-muted">main.py</span>
+                    </div>
+                    <div class="card-body p-0 position-relative">
+                      <pre class="m-0 p-3 font-monospace small" style="max-height: 380px; overflow-y: auto;"><code id="sim-code-content" class="language-python"># Code en cours de chargement...</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 6 : SYNTHÈSE DES 10 ATELIERS PRATIQUES -->
+          <article class="course-section" id="iot-ateliers-pratiques">
+            <h2><i class="bi bi-tools text-warning"></i> 6. Guide des 10 Ateliers Pratiques (TP)</h2>
+            <p class="text-muted">
+              Le programme officiel comporte 10 ateliers pratiques détaillés à réaliser en salle de travaux pratiques :
+            </p>
+
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-primary mb-2">Atelier 1</span>
+                  <h6 class="fw-bold mb-1">Prise en main ESP32 &amp; Clignotement LED (Blink)</h6>
+                  <p class="small text-muted mb-0">Contrôler l'état binaire (0/1) du GPIO 2 sous Thonny IDE.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-primary mb-2">Atelier 2</span>
+                  <h6 class="fw-bold mb-1">Variation d'Intensité Lumineuse par PWM</h6>
+                  <p class="small text-muted mb-0">Moduler le rapport cyclique (*duty cycle* de 0 à 1023) à 1000 Hz.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-success mb-2">Atelier 3</span>
+                  <h6 class="fw-bold mb-1">Mesure de Luminosité avec Photorésistance (LDR)</h6>
+                  <p class="small text-muted mb-0">Lire une tension analogique via l'ADC 12 bits sur GPIO 34 (plage 0-4095).</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-danger mb-2">Atelier 4</span>
+                  <h6 class="fw-bold mb-1">Avertisseur Sonore et Alarme avec Buzzer</h6>
+                  <p class="small text-muted mb-0">Générer des fréquences sonores variables par signal PWM sur GPIO 4.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-info text-dark mb-2">Atelier 5</span>
+                  <h6 class="fw-bold mb-1">Station Météo : Température &amp; Humidité (DHT11)</h6>
+                  <p class="small text-muted mb-0">Interroger le capteur numérique d'environnement et afficher les mesures.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-info text-dark mb-2">Atelier 6</span>
+                  <h6 class="fw-bold mb-1">Mesure de Distance et Radar avec HC-SR04</h6>
+                  <p class="small text-muted mb-0">Calculer la distance $D = (t \times 0.034) / 2$ avec `time.ticks_us()`.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-warning text-dark mb-2">Atelier 7</span>
+                  <h6 class="fw-bold mb-1">Contrôle Angulaire d'un Servomoteur SG90</h6>
+                  <p class="small text-muted mb-0">Positionner l'axe à 0°, 90° et 180° par signal PWM 50 Hz (20 ms).</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-dark mb-2">Atelier 8</span>
+                  <h6 class="fw-bold mb-1">Pilotage d'un Moteur Pas à Pas (ULN2003)</h6>
+                  <p class="small text-muted mb-0">Générer une séquence de demi-pas sur 4 broches pour le moteur 28BYJ-48.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-success mb-2">Atelier 9</span>
+                  <h6 class="fw-bold mb-1">Projet Intégré : Barrière de Parking Automatique</h6>
+                  <p class="small text-muted mb-0">Associer capteur ultrasons, servomoteur, feux LED et alarme buzzer.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                  <span class="badge bg-success mb-2">Atelier 10</span>
+                  <h6 class="fw-bold mb-1">Serveur Web Embarqué (Télémesure &amp; Télécommande)</h6>
+                  <p class="small text-muted mb-0">Héberger un serveur HTTP avec sockets pour piloter une LED et lire le DHT11.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <a href="01-iot-exercices.html" class="btn btn-success btn-lg px-4 shadow-sm fw-bold">
+                <i class="bi bi-pencil-square me-2"></i> Accéder aux 10 Ateliers &amp; au QCM (20 Questions)
+              </a>
+            </div>
+          </article>
+
+          <!-- Boutons de Pagination Bas de Page -->
+          <div class="course-pagination mt-5 pt-4 border-top">
+            <a href="index.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Accueil</a>
+            <a href="01-iot-exercices.html" class="pagination-btn">Exercices IoT &amp; TP <i class="bi bi-pencil-square"></i></a>
+            <a href="01-se.html" class="pagination-btn">Suivant : 02. Systèmes d'Exploitation <i class="bi bi-arrow-right"></i></a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted fs-5"></i></span>
+            <input type="text" class="form-control form-control-lg border-0 shadow-none" id="searchInput" placeholder="Rechercher une notion IoT, ESP32, DHT11, PWM, ADC...">
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="searchResults" class="search-results-list">
+            <div class="text-center text-muted py-4 small">Tapez un mot-clé pour lancer la recherche instantanée...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom mt-5">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">&copy; 2024-2025 &bull; 3ème Sciences de l'Informatique (3STI) &bull; Tous droits réservés.</p>
+      <p class="small text-muted mb-0">Plateforme de Cours &amp; Travaux Pratiques conforme au programme officiel STI.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  
+  <!-- Scripts Communs & Spécifiques IoT -->
+  <script src="js/common.js"></script>
+  <script src="js/iot.js"></script>
+</body>
+</html>

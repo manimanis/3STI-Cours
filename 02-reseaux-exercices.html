@@ -22,28 +22,37 @@
       <a class="navbar-brand brand-badge" href="index.html">
         <i class="bi bi-cpu-fill"></i> 3STI Cours
       </a>
-      
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarMain">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> 01. IoT &amp; Embarqué</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> 02. Systèmes d'Exploitation</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom active" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 03. Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 04. Web HTML/CSS/JS</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 05. BDR &amp; SQL</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i>
+              Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i
+                class="bi bi-motherboard"></i> SE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="02-reseaux.html"><i
+                class="bi bi-diagram-3"></i> Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i>
+              Web</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i>
+              BDR</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i
+                class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
 
         <div class="d-flex align-items-center gap-2">
-          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal"
+            data-bs-target="#searchModal">
             <i class="bi bi-search"></i>
             <span class="d-none d-md-inline">Rechercher...</span>
           </button>
-          
+
           <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
             <i class="bi bi-moon-stars-fill text-primary"></i>
           </button>
@@ -98,6 +107,24 @@
               <!-- Rempli automatiquement -->
             </nav>
             
+            <div class="mt-4 p-3 bg-body-tertiary rounded-3 border shadow-sm">
+              <h6 class="fw-bold small mb-2"><i class="bi bi-trophy-fill text-warning me-1"></i> Score Global Réseaux (20 Q)</h6>
+              <div class="d-flex align-items-baseline gap-1">
+                <span class="display-6 fw-bold text-info">{{ totalScore }}</span>
+                <span class="text-muted fs-5">/ {{ totalQuestions }}</span>
+              </div>
+              <div class="progress mt-2" style="height: 8px;">
+                <div class="progress-bar bg-info progress-bar-striped progress-bar-animated" role="progressbar" :style="{ width: globalProgressPercentage + '%' }"></div>
+              </div>
+              <div class="small text-muted mt-2 d-flex justify-content-between">
+                <span>Progression totale :</span>
+                <strong>{{ globalProgressPercentage }}%</strong>
+              </div>
+              <button class="btn btn-sm btn-outline-danger w-100 mt-3 fw-bold" @click="resetAll" v-if="allSubmitted">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer tous les QCM
+              </button>
+            </div>
+
             <hr class="my-3">
             <div class="p-3 bg-body-tertiary rounded-3 text-center">
               <div class="small fw-bold text-muted mb-2">Besoin d'un rappel ?</div>
@@ -116,50 +143,298 @@
             <i class="bi bi-pencil-square me-2"></i> PARTIE 2 : EXERCICES THÉORIQUES & ÉVALUATION
           </div>
 
-          <!-- QCM 20 Questions -->
-          <article class="course-section" id="ex1-qcm20-reseau">
-            <h2><i class="bi bi-patch-question-fill text-warning"></i> Exercice 1 : QCM d'Évaluation Réseaux (20 Questions)</h2>
-            <p class="text-muted">Testez vos connaissances sur l'ensemble des concepts de réseaux informatiques.</p>
+          <!-- EXERCICE 1 : QCM Typologie & Topologies Réseau -->
+          <article class="course-section mb-5" id="ex1-qcm-typologie-topologie" v-if="groups && groups[0]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-warning me-2"></i> 1. QCM : Typologie, Topologies & Architecture Réseau</h2>
+                <p class="text-muted mb-0">{{ groups[0].description }}</p>
+              </div>
+              <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 fw-bold">
+                {{ groups[0].domain }} &bull; 5 Questions
+              </span>
+            </div>
 
-            <div class="accordion" id="accordionQCMR">
-              <div class="accordion-item" v-for="(q, qIndex) in questions" :key="qIndex">
-                <h3 class="accordion-header" :id="'headingQR' + qIndex">
-                  <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" :data-bs-target="'#collapseQR' + qIndex">
-                    <span class="badge bg-info text-dark me-2">Q{{ qIndex + 1 }}</span> {{ q.question }}
-                  </button>
-                </h3>
-                <div :id="'collapseQR' + qIndex" class="accordion-collapse collapse" data-bs-parent="#accordionQCMR">
-                  <div class="accordion-body">
-                    <div class="d-flex flex-column gap-2 mb-3">
-                      <div 
-                        v-for="(opt, oIndex) in q.options" 
-                        :key="oIndex" 
-                        class="qcm-option"
-                        :class="{
-                          'selected': q.selected === oIndex && !q.validated,
-                          'correct': q.validated && opt.correct,
-                          'incorrect': q.validated && q.selected === oIndex && !opt.correct
-                        }"
-                        @click="selectOption(qIndex, oIndex)"
-                      >
-                        <i class="bi" :class="q.selected === oIndex ? 'bi-check-circle-fill text-info' : 'bi-circle text-muted'"></i>
-                        <span class="ms-2">{{ opt.text }}</span>
-                      </div>
-                    </div>
-                    <div v-if="q.validated" class="alert alert-info py-2 small mb-0">
-                      <strong>Explication :</strong> {{ q.explanation }}
-                    </div>
+            <!-- Résultat de l'exercice 1 -->
+            <div v-if="groups[0].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[0].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[0].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[0].score }} / {{ groups[0].questions.length }}</strong>
+                ({{ Math.round(groups[0].score / groups[0].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(0)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 1 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[0].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[0].submitted && groups[0].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[0].submitted && groups[0].userAnswers[qIdx] !== null && groups[0].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-info-subtle text-info-emphasis fw-bold">Question {{ qIdx + 1 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(0, qIdx, optIdx)"
+                            :disabled="groups[0].submitted"
+                            @click="selectAnswer(0, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[0].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[0].submitted && groups[0].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[0].submitted" class="p-3 rounded-3 small"
+                       :class="groups[0].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[0].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
                   </div>
                 </div>
               </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[0].submitted" class="btn btn-info text-dark px-4 py-2 shadow-sm fw-bold" @click="submitGroup(0)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 1 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(0)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 1
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- EXERCICE 2 : QCM Adressage IPv4, Classes, Masques & DNS -->
+          <article class="course-section mb-5" id="ex2-qcm-adressage-dns" v-if="groups && groups[1]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-warning me-2"></i> 2. QCM : Adressage IPv4, Classes, Masques & Résolution DNS</h2>
+                <p class="text-muted mb-0">{{ groups[1].description }}</p>
+              </div>
+              <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 fw-bold">
+                {{ groups[1].domain }} &bull; 5 Questions
+              </span>
             </div>
 
-            <div class="d-flex justify-content-between align-items-center mt-3">
-              <button class="btn btn-info text-dark fw-bold" @click="validateQuiz">
-                <i class="bi bi-check2-all"></i> Valider mes réponses
+            <!-- Résultat de l'exercice 2 -->
+            <div v-if="groups[1].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[1].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[1].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[1].score }} / {{ groups[1].questions.length }}</strong>
+                ({{ Math.round(groups[1].score / groups[1].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(1)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
               </button>
-              <div v-if="isQuizValidated" class="fw-bold fs-5 text-info">
-                Score : {{ score }} / {{ questions.length }}
+            </div>
+
+            <!-- 5 questions Exercice 2 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[1].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[1].submitted && groups[1].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[1].submitted && groups[1].userAnswers[qIdx] !== null && groups[1].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-info-subtle text-info-emphasis fw-bold">Question {{ qIdx + 6 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(1, qIdx, optIdx)"
+                            :disabled="groups[1].submitted"
+                            @click="selectAnswer(1, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[1].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[1].submitted && groups[1].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[1].submitted" class="p-3 rounded-3 small"
+                       :class="groups[1].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[1].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[1].submitted" class="btn btn-info text-dark px-4 py-2 shadow-sm fw-bold" @click="submitGroup(1)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 2 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(1)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 2
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- EXERCICE 3 : QCM Équipements d'Interconnexion, MAC & Câblage -->
+          <article class="course-section mb-5" id="ex3-qcm-equipements-mac" v-if="groups && groups[2]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-warning me-2"></i> 3. QCM : Équipements d'Interconnexion, Adressage MAC & Câblage</h2>
+                <p class="text-muted mb-0">{{ groups[2].description }}</p>
+              </div>
+              <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 fw-bold">
+                {{ groups[2].domain }} &bull; 5 Questions
+              </span>
+            </div>
+
+            <!-- Résultat de l'exercice 3 -->
+            <div v-if="groups[2].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[2].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[2].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[2].score }} / {{ groups[2].questions.length }}</strong>
+                ({{ Math.round(groups[2].score / groups[2].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(2)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 3 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[2].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[2].submitted && groups[2].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[2].submitted && groups[2].userAnswers[qIdx] !== null && groups[2].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-info-subtle text-info-emphasis fw-bold">Question {{ qIdx + 11 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(2, qIdx, optIdx)"
+                            :disabled="groups[2].submitted"
+                            @click="selectAnswer(2, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[2].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[2].submitted && groups[2].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[2].submitted" class="p-3 rounded-3 small"
+                       :class="groups[2].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[2].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[2].submitted" class="btn btn-info text-dark px-4 py-2 shadow-sm fw-bold" @click="submitGroup(2)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 3 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(2)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 3
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- EXERCICE 4 : QCM Sécurité, Filtrage ACL & Ports -->
+          <article class="course-section mb-5" id="ex4-qcm-securite-acl-ports" v-if="groups && groups[3]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-warning me-2"></i> 4. QCM : Sécurité, Filtrage ACL, Ports & Fonctionnement Switch</h2>
+                <p class="text-muted mb-0">{{ groups[3].description }}</p>
+              </div>
+              <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 fw-bold">
+                {{ groups[3].domain }} &bull; 5 Questions
+              </span>
+            </div>
+
+            <!-- Résultat de l'exercice 4 -->
+            <div v-if="groups[3].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[3].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[3].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[3].score }} / {{ groups[3].questions.length }}</strong>
+                ({{ Math.round(groups[3].score / groups[3].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(3)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 4 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[3].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[3].submitted && groups[3].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[3].submitted && groups[3].userAnswers[qIdx] !== null && groups[3].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-info-subtle text-info-emphasis fw-bold">Question {{ qIdx + 16 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(3, qIdx, optIdx)"
+                            :disabled="groups[3].submitted"
+                            @click="selectAnswer(3, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[3].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[3].submitted && groups[3].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[3].submitted" class="p-3 rounded-3 small"
+                       :class="groups[3].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[3].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[3].submitted" class="btn btn-info text-dark px-4 py-2 shadow-sm fw-bold" @click="submitGroup(3)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 4 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(3)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 4
+                </button>
               </div>
             </div>
           </article>
@@ -271,6 +546,7 @@ python -m http.server 8080
   
   <!-- Scripts JS Dédiés -->
   <script src="js/common.js"></script>
+  <script src="js/qcm-engine.js"></script>
   <script src="js/reseaux.js"></script>
 </body>
 </html>

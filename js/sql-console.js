@@ -124,8 +124,8 @@ createApp({
       {
         question: "1. Quelle clause SQL permet de trier les résultats par ordre décroissant ?",
         options: [
-          { text: "GROUP BY ... DESC", correct: false },
           { text: "ORDER BY ... DESC", correct: true },
+          { text: "GROUP BY ... DESC", correct: false },
           { text: "SORT BY ... DOWN", correct: false },
           { text: "ARRANGE BY ... DECR", correct: false }
         ],
@@ -137,8 +137,8 @@ createApp({
         question: "2. Quelle instruction SQL (DDL) permet d'ajouter une nouvelle colonne dans une table existante ?",
         options: [
           { text: "UPDATE TABLE Eleve ADD COLUMN ...", correct: false },
-          { text: "ALTER TABLE Eleve ADD COLUMN ...", correct: true },
           { text: "MODIFY TABLE Eleve INSERT ...", correct: false },
+          { text: "ALTER TABLE Eleve ADD COLUMN ...", correct: true },
           { text: "INSERT INTO Eleve (colonne)", correct: false }
         ],
         selected: null,
@@ -161,9 +161,9 @@ createApp({
         question: "4. Pour rechercher tous les élèves dont le prénom commence par la lettre 'S', quelle condition WHERE utilise-t-on ?",
         options: [
           { text: "WHERE prenom = 'S*'", correct: false },
-          { text: "WHERE prenom LIKE 'S%'", correct: true },
           { text: "WHERE prenom IN ('S')", correct: false },
-          { text: "WHERE prenom CONTAINS 'S'", correct: false }
+          { text: "WHERE prenom CONTAINS 'S'", correct: false },
+          { text: "WHERE prenom LIKE 'S%'", correct: true }
         ],
         selected: null,
         validated: false,

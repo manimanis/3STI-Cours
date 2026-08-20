@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exercices &amp; TP &bull; Systèmes d'Exploitation (SE) | 3STI</title>
-  <meta name="description" content="Exercices interactifs, QCM corrigés, études de cas sur les malwares et la virtualisation, et ateliers pratiques CLI Linux pour les élèves de 3STI.">
+  <meta name="description" content="Évaluation complète et ateliers pratiques pour le cours de Systèmes d'Exploitation (3STI) : QCM 20 questions, exercices d'association, études de cas, Vrai/Faux et 5 ateliers pratiques en CLI.">
   
   <!-- CSS CDN Libraries -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -22,28 +22,37 @@
       <a class="navbar-brand brand-badge" href="index.html">
         <i class="bi bi-cpu-fill"></i> 3STI Cours
       </a>
-      
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarMain">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> 01. IoT &amp; Embarqué</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-se.html"><i class="bi bi-motherboard"></i> 02. Systèmes d'Exploitation</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> 03. Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> 04. Web HTML/CSS/JS</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> 05. BDR &amp; SQL</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i>
+              Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="01-se.html"><i
+                class="bi bi-motherboard"></i> SE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i
+                class="bi bi-diagram-3"></i> Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i>
+              Web</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i>
+              BDR</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i
+                class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
 
         <div class="d-flex align-items-center gap-2">
-          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal"
+            data-bs-target="#searchModal">
             <i class="bi bi-search"></i>
             <span class="d-none d-md-inline">Rechercher...</span>
           </button>
-          
+
           <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
             <i class="bi bi-moon-stars-fill text-primary"></i>
           </button>
@@ -71,7 +80,7 @@
             <i class="bi bi-pencil-square me-1"></i> Évaluation Interactive &bull; 3STI
           </span>
           <h1 class="h2 text-heading fw-bold mb-1">Exercices &amp; Travaux Pratiques : Systèmes d'Exploitation (SE)</h1>
-          <p class="text-muted mb-0">QCM interactif (10 questions), analyse de scénarios de sécurité, virtualisation et ateliers CLI.</p>
+          <p class="text-muted mb-0">QCM officiel (20 questions), exercices d'association, études de cas réelles, Vrai/Faux et 5 ateliers pratiques en ligne de commande.</p>
         </div>
         <div class="d-flex gap-2">
           <a href="01-se.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
@@ -95,17 +104,21 @@
             <nav id="toc-list" class="d-flex flex-column gap-1">
               <!-- Rempli par common.js -->
             </nav>
-            <div class="mt-4 p-3 bg-body-tertiary rounded-3 border">
-              <h6 class="fw-bold small mb-2"><i class="bi bi-trophy-fill text-warning me-1"></i> Score QCM SE</h6>
+            <div class="mt-4 p-3 bg-body-tertiary rounded-3 border shadow-sm">
+              <h6 class="fw-bold small mb-2"><i class="bi bi-trophy-fill text-warning me-1"></i> Score Global SE (20 Q)</h6>
               <div class="d-flex align-items-baseline gap-1">
-                <span class="display-6 fw-bold text-primary">{{ score }}</span>
-                <span class="text-muted">/ {{ questions.length }}</span>
+                <span class="display-6 fw-bold text-primary">{{ totalScore }}</span>
+                <span class="text-muted fs-5">/ {{ totalQuestions }}</span>
               </div>
-              <div class="progress mt-2" style="height: 6px;">
-                <div class="progress-bar bg-primary" role="progressbar" :style="{ width: (score / questions.length * 100) + '%' }"></div>
+              <div class="progress mt-2" style="height: 8px;">
+                <div class="progress-bar bg-primary progress-bar-striped progress-bar-animated" role="progressbar" :style="{ width: globalProgressPercentage + '%' }"></div>
               </div>
-              <button class="btn btn-sm btn-outline-danger w-100 mt-3 fw-bold" @click="resetQcm" v-if="submitted">
-                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer le test
+              <div class="small text-muted mt-2 d-flex justify-content-between">
+                <span>Progression totale :</span>
+                <strong>{{ globalProgressPercentage }}%</strong>
+              </div>
+              <button class="btn btn-sm btn-outline-danger w-100 mt-3 fw-bold" @click="resetAll" v-if="allSubmitted">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer tous les QCM
               </button>
             </div>
           </div>
@@ -114,146 +127,647 @@
         <!-- Contenu des Exercices -->
         <div class="col-lg-9 course-content">
 
-          <!-- SECTION 1 : QCM INTERACTIF (10 Questions SE) -->
-          <article class="course-section" id="qcm-interactif-se">
-            <h2><i class="bi bi-patch-question-fill text-primary"></i> 1. QCM Interactif : Systèmes d'Exploitation (10 Questions)</h2>
-            <p class="text-muted">Testez votre maîtrise de l'architecture des SE, de la gestion des ressources, de la séquence de boot et de la virtualisation :</p>
+          <!-- EXERCICE 1 : QCM Rôle, Définitions & Architecture -->
+          <article class="course-section mb-5" id="ex1-qcm-fondamentaux" v-if="groups && groups[0]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-primary me-2"></i> 1. QCM : Rôle, Définitions & Architecture du SE</h2>
+                <p class="text-muted mb-0">{{ groups[0].description }}</p>
+              </div>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fw-bold">
+                {{ groups[0].domain }} &bull; 5 Questions
+              </span>
+            </div>
 
-            <div class="qcm-container my-4">
-              <div v-for="(q, idx) in questions" :key="idx" class="card card-custom mb-3" :class="{ 'border-success': submitted &amp;&amp; userAnswers[idx] === q.correct, 'border-danger': submitted &amp;&amp; userAnswers[idx] !== null &amp;&amp; userAnswers[idx] !== q.correct }">
+            <!-- Résultat de l'exercice 1 -->
+            <div v-if="groups[0].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[0].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[0].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[0].score }} / {{ groups[0].questions.length }}</strong>
+                ({{ Math.round(groups[0].score / groups[0].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(0)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 1 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[0].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[0].submitted && groups[0].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[0].submitted && groups[0].userAnswers[qIdx] !== null && groups[0].userAnswers[qIdx] !== q.correct 
+                   }">
                 <div class="card-body">
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="badge bg-primary-subtle text-primary fw-bold">Question {{ idx + 1 }} / {{ questions.length }}</span>
+                    <span class="badge bg-primary-subtle text-primary fw-bold">Question {{ qIdx + 1 }} / 20</span>
                     <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
                   </div>
                   <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
 
-                  <!-- Options -->
+                  <!-- Options A, B, C, D -->
                   <div class="d-flex flex-column gap-2 mb-3">
                     <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
                             type="button" 
-                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between"
-                            :class="getOptionClass(idx, optIdx)"
-                            :disabled="submitted"
-                            @click="selectAnswer(idx, optIdx)">
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(0, qIdx, optIdx)"
+                            :disabled="groups[0].submitted"
+                            @click="selectAnswer(0, qIdx, optIdx)">
                       <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
-                      <i v-if="submitted &amp;&amp; optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
-                      <i v-else-if="submitted &amp;&amp; userAnswers[idx] === optIdx &amp;&amp; optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                      <i v-if="groups[0].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[0].submitted && groups[0].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
                     </button>
                   </div>
 
-                  <!-- Feedback après validation -->
-                  <div v-if="submitted" class="p-3 rounded-3 small" :class="userAnswers[idx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
-                    <i :class="userAnswers[idx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                  <!-- Feedback -->
+                  <div v-if="groups[0].submitted" class="p-3 rounded-3 small"
+                       :class="groups[0].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[0].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
                     <strong>Explication :</strong> {{ q.explanation }}
                   </div>
                 </div>
               </div>
 
-              <!-- Bouton de validation globale -->
-              <div class="text-center mt-4">
-                <button v-if="!submitted" class="btn btn-primary btn-lg px-5 shadow-sm fw-bold" @click="submitQcm">
-                  <i class="bi bi-send-check me-2"></i> Valider mes réponses
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[0].submitted" class="btn btn-primary px-4 py-2 shadow-sm fw-bold" @click="submitGroup(0)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 1 (5 Q)
                 </button>
-                <button v-else class="btn btn-outline-secondary btn-lg px-5 fw-bold" @click="resetQcm">
-                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'évaluation
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(0)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 1
                 </button>
               </div>
             </div>
           </article>
 
-          <!-- SECTION 2 : ÉTUDES DE CAS & ANALYSE DE SITUATIONS -->
-          <article class="course-section" id="etudes-de-cas-se">
-            <h2><i class="bi bi-shield-exclamation text-danger"></i> 2. Études de Cas &amp; Analyse de Scénarios Réels</h2>
+          <!-- EXERCICE 2 : QCM Gestion du Matériel, Pilotes & Boot -->
+          <article class="course-section mb-5" id="ex2-qcm-materiel" v-if="groups && groups[1]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-primary me-2"></i> 2. QCM : Gestion du Matériel, Pilotes & Séquence de Boot</h2>
+                <p class="text-muted mb-0">{{ groups[1].description }}</p>
+              </div>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fw-bold">
+                {{ groups[1].domain }} &bull; 5 Questions
+              </span>
+            </div>
+
+            <!-- Résultat de l'exercice 2 -->
+            <div v-if="groups[1].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[1].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[1].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[1].score }} / {{ groups[1].questions.length }}</strong>
+                ({{ Math.round(groups[1].score / groups[1].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(1)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 2 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[1].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[1].submitted && groups[1].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[1].submitted && groups[1].userAnswers[qIdx] !== null && groups[1].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary-subtle text-primary fw-bold">Question {{ qIdx + 6 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(1, qIdx, optIdx)"
+                            :disabled="groups[1].submitted"
+                            @click="selectAnswer(1, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[1].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[1].submitted && groups[1].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[1].submitted" class="p-3 rounded-3 small"
+                       :class="groups[1].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[1].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[1].submitted" class="btn btn-primary px-4 py-2 shadow-sm fw-bold" @click="submitGroup(1)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 2 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(1)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 2
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- EXERCICE 3 : QCM Virtualisation, Processus & Sécurité Réseau -->
+          <article class="course-section mb-5" id="ex3-qcm-virtualisation" v-if="groups && groups[2]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-primary me-2"></i> 3. QCM : Virtualisation, Processus & Sécurité Réseau</h2>
+                <p class="text-muted mb-0">{{ groups[2].description }}</p>
+              </div>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fw-bold">
+                {{ groups[2].domain }} &bull; 5 Questions
+              </span>
+            </div>
+
+            <!-- Résultat de l'exercice 3 -->
+            <div v-if="groups[2].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[2].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[2].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[2].score }} / {{ groups[2].questions.length }}</strong>
+                ({{ Math.round(groups[2].score / groups[2].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(2)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 3 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[2].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[2].submitted && groups[2].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[2].submitted && groups[2].userAnswers[qIdx] !== null && groups[2].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary-subtle text-primary fw-bold">Question {{ qIdx + 11 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(2, qIdx, optIdx)"
+                            :disabled="groups[2].submitted"
+                            @click="selectAnswer(2, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[2].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[2].submitted && groups[2].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[2].submitted" class="p-3 rounded-3 small"
+                       :class="groups[2].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[2].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[2].submitted" class="btn btn-primary px-4 py-2 shadow-sm fw-bold" @click="submitGroup(2)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 3 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(2)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 3
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- EXERCICE 4 : QCM Sécurité, Privilèges, Fichiers & Maintenance -->
+          <article class="course-section mb-5" id="ex4-qcm-securite" v-if="groups && groups[3]">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <h2><i class="bi bi-patch-question-fill text-primary me-2"></i> 4. QCM : Sécurité, Privilèges, Fichiers & Maintenance</h2>
+                <p class="text-muted mb-0">{{ groups[3].description }}</p>
+              </div>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fw-bold">
+                {{ groups[3].domain }} &bull; 5 Questions
+              </span>
+            </div>
+
+            <!-- Résultat de l'exercice 4 -->
+            <div v-if="groups[3].submitted" class="alert d-flex justify-content-between align-items-center py-2 px-3 my-3 rounded-3"
+                 :class="groups[3].score >= 4 ? 'alert-success border-success' : 'alert-warning border-warning'">
+              <div>
+                <i :class="groups[3].score >= 4 ? 'bi bi-trophy-fill text-success' : 'bi bi-info-circle-fill text-warning'" class="me-2 fs-5"></i>
+                <strong>Résultat de l'exercice :</strong> Vous avez obtenu <strong>{{ groups[3].score }} / {{ groups[3].questions.length }}</strong>
+                ({{ Math.round(groups[3].score / groups[3].questions.length * 100) }}%)
+              </div>
+              <button class="btn btn-sm btn-outline-dark fw-bold" @click="resetGroup(3)">
+                <i class="bi bi-arrow-clockwise me-1"></i> Recommencer cet exercice
+              </button>
+            </div>
+
+            <!-- 5 questions Exercice 4 -->
+            <div class="qcm-container my-3">
+              <div v-for="(q, qIdx) in groups[3].questions" :key="qIdx" class="card card-custom mb-3 shadow-sm"
+                   :class="{ 
+                     'border-success': groups[3].submitted && groups[3].userAnswers[qIdx] === q.correct, 
+                     'border-danger': groups[3].submitted && groups[3].userAnswers[qIdx] !== null && groups[3].userAnswers[qIdx] !== q.correct 
+                   }">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary-subtle text-primary fw-bold">Question {{ qIdx + 16 }} / 20</span>
+                    <span class="badge bg-secondary-subtle text-secondary small">{{ q.domain }}</span>
+                  </div>
+                  <h5 class="card-title fw-bold fs-6 mb-3">{{ q.question }}</h5>
+
+                  <!-- Options A, B, C, D -->
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <button v-for="(opt, optIdx) in q.options" :key="optIdx" 
+                            type="button" 
+                            class="btn text-start p-2 rounded-2 small d-flex align-items-center justify-content-between transition-all"
+                            :class="getOptionClass(3, qIdx, optIdx)"
+                            :disabled="groups[3].submitted"
+                            @click="selectAnswer(3, qIdx, optIdx)">
+                      <span><strong class="me-2">{{ ['A', 'B', 'C', 'D'][optIdx] }}.</strong> {{ opt }}</span>
+                      <i v-if="groups[3].submitted && optIdx === q.correct" class="bi bi-check-circle-fill text-success fs-5"></i>
+                      <i v-else-if="groups[3].submitted && groups[3].userAnswers[qIdx] === optIdx && optIdx !== q.correct" class="bi bi-x-circle-fill text-danger fs-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Feedback -->
+                  <div v-if="groups[3].submitted" class="p-3 rounded-3 small"
+                       :class="groups[3].userAnswers[qIdx] === q.correct ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'">
+                    <i :class="groups[3].userAnswers[qIdx] === q.correct ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill'" class="me-1"></i>
+                    <strong>Explication :</strong> {{ q.explanation }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation -->
+              <div class="text-center mt-3">
+                <button v-if="!groups[3].submitted" class="btn btn-primary px-4 py-2 shadow-sm fw-bold" @click="submitGroup(3)">
+                  <i class="bi bi-send-check me-2"></i> Valider l'Exercice 4 (5 Q)
+                </button>
+                <button v-else class="btn btn-outline-secondary px-4 py-2 fw-bold" @click="resetGroup(3)">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Recommencer l'Exercice 4
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 5 : EXERCICES D'ASSOCIATION ("RELIER PAR UNE FLÈCHE") -->
+          <article class="course-section" id="exercices-association-se">
+            <h2><i class="bi bi-link-45deg text-primary"></i> 5. Exercices d'Association ("Relier par une flèche")</h2>
             
-            <!-- Cas 1 : Ransomware & Snapshot -->
+            <div v-for="(assoc, aIdx) in associations" :key="aIdx" class="card card-custom mb-4 shadow-sm assoc-card" :id="assoc.id">
+              <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+                <div class="fw-bold fs-6">
+                  <i :class="assoc.icon" class="me-2"></i> {{ assoc.title }}
+                </div>
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 fw-bold">
+                  {{ assoc.badge }} &bull; {{ assoc.items.length }} paires
+                </span>
+              </div>
+
+              <div class="card-body">
+                <p class="small text-muted mb-3">{{ assoc.description }}</p>
+
+                <!-- Tableau initial des propositions -->
+                <div class="table-responsive">
+                  <table class="table table-bordered table-sm align-middle small mb-3">
+                    <thead class="table-light">
+                      <tr>
+                        <th style="width: 45%;">{{ assoc.leftHeader || 'Colonne A (Composant / Notion)' }}</th>
+                        <th class="text-center" style="width: 30px;"></th>
+                        <th style="width: 52%;">{{ assoc.rightHeader || 'Colonne B (Définition / Rôle)' }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(item, iIdx) in assoc.items" :key="iIdx">
+                        <td class="fw-bold">{{ item.text }}</td>
+                        <td class="text-center text-muted">&bull;</td>
+                        <td>
+                          <span v-if="assoc.targets[iIdx]">
+                            <strong>{{ assoc.targets[iIdx].key.toLowerCase() }}.</strong> {{ assoc.targets[iIdx].text }}
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Zone de Sélection interactive à la suite du tableau -->
+                <div class="p-3 bg-body-tertiary rounded-3 border mb-3">
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <span class="fw-bold small text-primary">
+                      <i class="bi bi-pencil-square me-1"></i> Réponse : Associez chaque numéro (1 à {{ assoc.items.length }}) à sa lettre correspondante :
+                    </span>
+                    <span v-if="assoc.submitted" class="badge" :class="assoc.score >= 4 ? 'bg-success' : 'bg-warning text-dark'">
+                      Score : {{ assoc.score }} / {{ assoc.items.length }} ({{ Math.round((assoc.score / assoc.items.length) * 100) }}%)
+                    </span>
+                  </div>
+
+                  <div class="d-flex flex-wrap align-items-center gap-3 py-1">
+                    <div v-for="(item, iIdx) in assoc.items" :key="iIdx" class="d-flex align-items-center gap-2">
+                      <label class="fw-bold small mb-0">{{ iIdx + 1 }}.</label>
+                      <select class="form-select form-select-sm fw-bold text-center" 
+                              style="width: 80px;" 
+                              v-model="item.selectedKey" 
+                              :disabled="assoc.submitted"
+                              :class="getAssocSelectClass(assoc, item)">
+                        <option value="">--</option>
+                        <option v-for="t in assoc.targets" :key="t.key" :value="t.key.toLowerCase()">
+                          {{ t.key.toUpperCase() }}
+                        </option>
+                      </select>
+                      <span v-if="assoc.submitted" class="small">
+                        <i v-if="item.selectedKey === item.correctKey" class="bi bi-check-circle-fill text-success fs-6"></i>
+                        <span v-else class="text-danger fw-bold">
+                          <i class="bi bi-x-circle-fill"></i> ({{ item.correctKey.toUpperCase() }})
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Boutons d'Action -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 pt-2 border-top">
+                  <div class="d-flex gap-2">
+                    <button v-if="!assoc.submitted" class="btn btn-primary px-4 fw-bold shadow-sm" @click="submitAssoc(aIdx)">
+                      <i class="bi bi-send-check me-2"></i> Valider l'association
+                    </button>
+                    <button v-else class="btn btn-outline-secondary px-4 fw-bold" @click="resetAssoc(aIdx)">
+                      <i class="bi bi-arrow-clockwise me-2"></i> Recommencer
+                    </button>
+                  </div>
+
+                  <!-- Solution toggle -->
+                  <button class="btn btn-sm btn-outline-info" type="button" @click="assoc.showSolution = !assoc.showSolution">
+                    <i class="bi" :class="assoc.showSolution ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+                    {{ assoc.showSolution ? 'Masquer le corrigé' : 'Afficher la solution attendue' }}
+                  </button>
+                </div>
+
+                <!-- Corrigé détaillé -->
+                <div v-if="assoc.showSolution" class="mt-3 p-3 bg-success-subtle border border-success-subtle rounded-3 small">
+                  <h6 class="fw-bold text-success-emphasis mb-2"><i class="bi bi-check2-all me-1"></i> Solution officielle attendue :</h6>
+                  <ul class="mb-0 ps-3 text-success-emphasis">
+                    <li v-for="(item, iIdx) in assoc.items" :key="iIdx" class="mb-1">
+                      <strong>{{ item.text }}</strong> &rarr; <span class="badge bg-success">{{ item.correctKey.toUpperCase() }}</span>
+                      <span class="text-muted ms-1">({{ getAssocTargetText(assoc, item.correctKey) }})</span>
+                      <div v-if="item.explanation" class="text-dark-emphasis small fst-italic mt-1">
+                        {{ item.explanation }}
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 6 : ANALYSES DE SITUATIONS & ÉTUDES DE CAS -->
+          <article class="course-section" id="etudes-de-cas-se">
+            <h2><i class="bi bi-shield-exclamation text-danger"></i> 6. Exercices d'Interprétation et d'Analyse de Cas</h2>
+            
+            <!-- Situation 1 : Gestionnaire des tâches -->
             <div class="card card-custom mb-4">
               <div class="card-header bg-body-tertiary fw-bold">
-                <i class="bi bi-bug text-danger me-1"></i> Étude de Cas 2.1 : Infection par Rançongiciel et Stratégie de Résilience
+                <i class="bi bi-speedometer2 text-warning me-1"></i> Situation 1 : Analyse des performances sous le Gestionnaire des tâches
               </div>
               <div class="card-body">
                 <p>
-                  Dans une entreprise, un employé ouvre une pièce jointe frauduleuse dans un courriel. En quelques minutes, tous les documents du serveur de fichiers se retrouvent chiffrés avec l'extension <code>.locked</code> et un message exige une rançon en cryptomonnaie.
+                  Un utilisateur constate que son ordinateur sous Windows est devenu extrêmement lent. Il ouvre le Gestionnaire des tâches et relève les informations suivantes :
                 </p>
+                <div class="p-3 bg-dark text-light rounded-3 font-monospace small mb-3">
+                  Processeur (CPU) : 12% d'utilisation<br>
+                  Mémoire (RAM)    : 98% d'utilisation (7.8 Go / 8.0 Go utilisés)<br>
+                  Disque (HDD)     : 100% d'activité constante (Temps de réponse : 850 ms)<br>
+                  Processus actif  : "Navigateur_Web (42 onglets ouverts)" -&gt; utilise 5.2 Go
+                </div>
                 <ol>
-                  <li>Identifier la catégorie exacte de ce logiciel malveillant.</li>
-                  <li>Expliquer pourquoi il ne faut <strong>jamais payer la rançon</strong> réclamée par les cybercriminels.</li>
-                  <li>Si le serveur était hébergé sous forme de Machine Virtuelle avec des instantanés (<em>Snapshots</em>) automatiques quotidiens et une sauvegarde conforme à la <strong>Règle 3-2-1</strong>, décrire la procédure de remise en service sans perte de données.</li>
+                  <li>Quel composant matériel est saturé et cause le ralentissement de l'ordinateur ?</li>
+                  <li>Expliquez pourquoi l'activité du disque dur atteint 100 % alors que le processeur n'est utilisé qu'à 12 %. <em>(Indice : quel mécanisme du SE entre en jeu ?)</em></li>
+                  <li>Proposez deux actions immédiates pour rétablir des performances normales.</li>
                 </ol>
                 <details class="p-3 bg-body-tertiary rounded-3 mt-3">
-                  <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir la solution détaillée</summary>
+                  <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir les éléments de réponse</summary>
                   <div class="mt-2 small">
-                    <p><strong>1. Catégorie :</strong> Il s'agit d'un <em>Ransomware</em> (Rançongiciel cryptographique).</p>
-                    <p><strong>2. Pourquoi ne pas payer :</strong> Rien ne garantit l'obtention de la clé de déchiffrement, cela finance le cybercrime organisé et fait de la victime une cible prioritaire pour de futures attaques.</p>
-                    <p><strong>3. Procédure de restauration :</strong> Isoler la VM du réseau &rarr; Restaurer l'instantané (Snapshot) sain de la veille ou la sauvegarde hors-site (Règle 3-2-1) &rarr; Appliquer les correctifs de sécurité et changer tous les identifiants.</p>
+                    <p><strong>1. Composant saturé :</strong> La mémoire vive (<strong>RAM</strong>) est saturée à 98 %.</p>
+                    <p><strong>2. Explication du disque à 100% :</strong> Lorsque la RAM est pleine, le SE déclenche la <strong>mémoire virtuelle (Swap / fichier d'échange)</strong> en déplaçant continuellement des pages mémoire vers le disque dur. Le disque étant des centaines de fois plus lent que la RAM, cela provoque un engorgement permanent (<em>Thrashing</em>).</p>
+                    <p><strong>3. Actions correctives :</strong> Fermer les 42 onglets du navigateur, arrêter les processus lourds inutiles, ou augmenter physiquement la capacité de la mémoire RAM de la machine.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- Situation 2 : Ransomware double extension -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-body-tertiary fw-bold">
+                <i class="bi bi-bug text-danger me-1"></i> Situation 2 : Interprétation d'un incident de sécurité (Ransomware)
+              </div>
+              <div class="card-body">
+                <p>
+                  Un employé d'une entreprise reçoit un courriel contenant une pièce jointe nommée <code>Facture_Urgent.pdf.exe</code>. Après avoir double-cliqué dessus :
+                </p>
+                <ul>
+                  <li>Ses fichiers personnels prennent l'extension <code>.locked</code>.</li>
+                  <li>Un fichier texte s'ouvre sur le bureau exigeant le paiement de 500 $ en cryptomonnaie pour récupérer les données.</li>
+                </ul>
+                <ol>
+                  <li>De quel type précis de logiciel malveillant s'agit-il ?</li>
+                  <li>Pourquoi le fichier avait-il une double extension <code>.pdf.exe</code> ?</li>
+                  <li>Quelles mesures préventives au niveau du SE auraient permis d'éviter cette infection ?</li>
+                </ol>
+                <details class="p-3 bg-body-tertiary rounded-3 mt-3">
+                  <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir les éléments de réponse</summary>
+                  <div class="mt-2 small">
+                    <p><strong>1. Type de malware :</strong> Il s'agit d'un <strong>Rançongiciel (Ransomware)</strong>.</p>
+                    <p><strong>2. Double extension :</strong> Technique d'ingénierie sociale visant à tromper l'utilisateur qui croit ouvrir un PDF alors que Windows masque souvent la dernière extension <code>.exe</code>.</p>
+                    <p><strong>3. Mesures préventives :</strong> Activer l'affichage permanent des extensions de fichiers dans l'Explorateur, utiliser un compte standard sans droits admin (UAC), maintenir l'antivirus avec analyse heuristique actif et disposer de sauvegardes externes hors-ligne (Règle 3-2-1).</p>
                   </div>
                 </details>
               </div>
             </div>
           </article>
 
-          <!-- SECTION 3 : ATELIERS PRATIQUES (TP) -->
-          <article class="course-section" id="ateliers-pratiques-se">
-            <h2><i class="bi bi-tools text-warning"></i> 3. Travaux Pratiques &amp; Ateliers Système</h2>
+          <!-- SECTION 7 : VRAI / FAUX AVEC JUSTIFICATION -->
+          <article class="course-section" id="vrai-faux-se">
+            <h2><i class="bi bi-check-all text-success"></i> 7. Vrai / Faux avec Justification</h2>
             
-            <div class="row g-3 my-2">
-              
-              <!-- TP 1 -->
-              <div class="col-md-6">
-                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
-                  <div>
-                    <span class="badge bg-primary mb-2">Atelier 1</span>
-                    <h5 class="fw-bold">Déploiement VM &amp; Gestion des Snapshots</h5>
-                    <p class="small text-muted">
-                      Installer Ubuntu Server sous Oracle VirtualBox (Hyperviseur Type 2), configurer le réseau en mode Pont (Bridge), créer un Snapshot de référence, simuler une panne et restaurer l'état initial.
-                    </p>
-                  </div>
-                  <span class="badge bg-primary-subtle text-primary w-100 py-2">VirtualBox / Snapshots</span>
+            <div class="card card-custom mb-4">
+              <div class="card-body">
+                <div class="mb-3 pb-3 border-bottom">
+                  <p class="fw-bold mb-1">1. Un système d'exploitation 64 bits peut fonctionner sans aucun pilote de périphérique.</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-primary fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-danger fw-bold">Faux.</span> Les pilotes sont indispensables pour que le noyau puisse dialoguer avec les contrôleurs matériels spécifiques (cartes graphiques, réseau, stockage).
+                  </details>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                  <p class="fw-bold mb-1">2. Android est un système d'exploitation basé sur le noyau Linux.</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-primary fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-success fw-bold">Vrai.</span> Android intègre une version adaptée du noyau open-source Linux pour la gestion du matériel, des pilotes et des processus.
+                  </details>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                  <p class="fw-bold mb-1">3. Dans une machine virtuelle, un virus infectant le système invité peut immédiatement détruire le BIOS physique de la carte mère de l'hôte.</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-primary fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-danger fw-bold">Faux.</span> La machine virtuelle s'exécute dans un bac à sable (sandbox) isolé ; le système invité n'a aucun accès direct au micrologiciel de la carte mère hôte.
+                  </details>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                  <p class="fw-bold mb-1">4. Le système de fichiers NTFS est un système libre développé par la communauté Linux.</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-primary fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-danger fw-bold">Faux.</span> NTFS (New Technology File System) est un système de fichiers propriétaire breveté par Microsoft pour l'environnement Windows.
+                  </details>
+                </div>
+
+                <div>
+                  <p class="fw-bold mb-1">5. Le principe du moindre privilège consiste à toujours exécuter ses applications quotidiennes sous le compte administrateur racine (root).</p>
+                  <details class="p-2 bg-body-tertiary rounded small">
+                    <summary class="text-primary fw-bold cursor-pointer">Afficher la justification</summary>
+                    <span class="text-danger fw-bold">Faux.</span> Le moindre privilège impose d'utiliser un compte standard et de ne basculer en mode root/admin qu'en cas de nécessité absolue pour limiter l'impact d'une infection.
+                  </details>
                 </div>
               </div>
+            </div>
+          </article>
 
-              <!-- TP 2 -->
-              <div class="col-md-6">
-                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
-                  <div>
-                    <span class="badge bg-success mb-2">Atelier 2</span>
-                    <h5 class="fw-bold">Administration CLI Linux &amp; Permissions</h5>
-                    <p class="small text-muted">
-                      Manipuler l'arborescence Linux en ligne de commande, gérer les processus avec <code>ps</code>, <code>top</code> et <code>kill</code>, et configurer les droits d'accès avec <code>chmod 750</code> et <code>chown</code>.
-                    </p>
-                  </div>
-                  <span class="badge bg-success-subtle text-success w-100 py-2">Bash / Commandes POSIX</span>
+          <!-- SECTION 8 : ATELIERS PRATIQUES DÉTAILLÉS -->
+          <article class="course-section" id="ateliers-pratiques-se">
+            <h2><i class="bi bi-tools text-warning"></i> 8. Ateliers Pratiques Détaillés (TP Machine)</h2>
+            
+            <!-- Atelier 1 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-primary text-white fw-bold">
+                <i class="bi bi-box-seam me-1"></i> Atelier Pratique 1 : Déploiement d'un SE dans une Machine Virtuelle (VirtualBox)
+              </div>
+              <div class="card-body">
+                <p><strong>Objectif :</strong> Créer une VM et installer un système d'exploitation GNU/Linux (ex. Ubuntu) avec gestion d'instantanés.</p>
+                <ol class="small text-muted">
+                  <li><strong>Création de la VM :</strong> Nom : <code>VM-Linux-3SI</code>, Type : Linux, Version : Ubuntu 64-bit, RAM : 2048 Mo (2 Go), Disque : 25 Go VDI dynamique.</li>
+                  <li><strong>Média d'installation :</strong> Insérer l'image ISO Linux dans le lecteur optique virtuel.</li>
+                  <li><strong>Paramétrage :</strong> Définir le compte utilisateur <code>eleve3si</code> et finaliser l'installation.</li>
+                  <li><strong>Instantané (Snapshot) :</strong> Éteindre la VM et créer le snapshot <code>Installation_Initiale_Propre</code>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Atelier 2 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-success text-white fw-bold">
+                <i class="bi bi-cpu me-1"></i> Atelier Pratique 2 : Surveillance et Gestion des Processus (Multitâche)
+              </div>
+              <div class="card-body">
+                <p><strong>Objectif :</strong> Analyser le fonctionnement du multitâche sous Windows et sous Linux.</p>
+                
+                <h6 class="fw-bold text-success small">Manipulation sous Windows (CLI &amp; GUI) :</h6>
+                <pre><code class="language-cmd">tasklist
+notepad.exe
+taskkill /IM notepad.exe /F</code></pre>
+
+                <h6 class="fw-bold text-success small mt-3">Manipulation sous Linux (Terminal Bash) :</h6>
+                <pre><code class="language-bash">top
+sleep 300 &amp;
+ps aux | grep sleep
+kill -9 &lt;PID_DU_PROCESSUS&gt;</code></pre>
+              </div>
+            </div>
+
+            <!-- Atelier 3 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-info text-dark fw-bold">
+                <i class="bi bi-people-fill me-1"></i> Atelier Pratique 3 : Gestion des Utilisateurs, Rôles et Permissions
+              </div>
+              <div class="card-body">
+                <p><strong>Objectif :</strong> Mettre en œuvre le contrôle d'accès et la gestion des droits sur le système de fichiers Linux.</p>
+                <pre><code class="language-bash">sudo adduser user_test
+mkdir /home/eleve3si/DossierSecret
+echo "Donnees confidentielles 3SI" > /home/eleve3si/DossierSecret/confidentiel.txt
+chmod 600 /home/eleve3si/DossierSecret/confidentiel.txt
+ls -l /home/eleve3si/DossierSecret/confidentiel.txt
+su - user_test
+cat /home/eleve3si/DossierSecret/confidentiel.txt  # Résultat attendu : Permission non accordée</code></pre>
+              </div>
+            </div>
+
+            <!-- Atelier 4 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-danger text-white fw-bold">
+                <i class="bi bi-shield-lock-fill me-1"></i> Atelier Pratique 4 : Configuration de la Sécurité (Pare-feu / Firewall)
+              </div>
+              <div class="card-body">
+                <p><strong>Objectif :</strong> Configurer les règles de filtrage réseau locales du SE.</p>
+                <h6 class="fw-bold text-danger small">Manipulation sous Linux avec UFW :</h6>
+                <pre><code class="language-bash">sudo ufw status
+sudo ufw enable
+sudo ufw default deny incoming
+sudo ufw allow 22/tcp
+sudo ufw status verbose</code></pre>
+              </div>
+            </div>
+
+            <!-- Atelier 5 -->
+            <div class="card card-custom mb-4">
+              <div class="card-header bg-warning text-dark fw-bold">
+                <i class="bi bi-terminal-split me-1"></i> Atelier Pratique 5 : Diagnostic Système et Réseau en CLI
+              </div>
+              <div class="card-body">
+                <p><strong>Objectif :</strong> Auditer la configuration matérielle, logicielle et réseau avec les commandes intégrées :</p>
+                <div class="table-responsive">
+                  <table class="table table-bordered table-sm small">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Commande Windows</th>
+                        <th>Commande Linux</th>
+                        <th>Rôle / Information retournée</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>systeminfo</code></td>
+                        <td><code>uname -a</code> / <code>hostnamectl</code></td>
+                        <td>Nom de l'OS, version du noyau et caractéristiques matérielles.</td>
+                      </tr>
+                      <tr>
+                        <td><code>ipconfig /all</code></td>
+                        <td><code>ip a</code> / <code>ifconfig</code></td>
+                        <td>Adresse IP, masque, passerelle et adresse MAC.</td>
+                      </tr>
+                      <tr>
+                        <td><code>ping 127.0.0.1</code></td>
+                        <td><code>ping -c 4 127.0.0.1</code></td>
+                        <td>Test de la boucle locale (loopback) de la pile TCP/IP.</td>
+                      </tr>
+                      <tr>
+                        <td><code>netstat -an</code></td>
+                        <td><code>ss -tuln</code></td>
+                        <td>Liste des ports réseau ouverts et en écoute.</td>
+                      </tr>
+                      <tr>
+                        <td><code>getmac</code></td>
+                        <td><code>cat /sys/class/net/*/address</code></td>
+                        <td>Adresse MAC des cartes réseau installées.</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
-
-              <!-- TP 3 -->
-              <div class="col-md-6">
-                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
-                  <div>
-                    <span class="badge bg-danger mb-2">Atelier 3</span>
-                    <h5 class="fw-bold">Sécurisation Pare-feu avec UFW</h5>
-                    <p class="small text-muted">
-                      Configurer les règles de filtrage réseau avec UFW sur Linux : fermer tous les ports entrants par défaut, autoriser le port SSH (22) et le port Web HTTP (80).
-                    </p>
-                  </div>
-                  <span class="badge bg-danger-subtle text-danger w-100 py-2">UFW / iptables</span>
-                </div>
-              </div>
-
-              <!-- TP 4 -->
-              <div class="col-md-6">
-                <div class="p-3 border rounded-3 bg-body-tertiary h-100 d-flex flex-column justify-content-between">
-                  <div>
-                    <span class="badge bg-warning text-dark mb-2">Atelier 4</span>
-                    <h5 class="fw-bold">Sauvegarde Automatisée &amp; Cron</h5>
-                    <p class="small text-muted">
-                      Rédiger un script shell d'archivage avec <code>tar -czf</code> et planifier son exécution quotidienne via le démon <code>cron</code> vers un volume distant.
-                    </p>
-                  </div>
-                  <span class="badge bg-warning-subtle text-warning-emphasis w-100 py-2">Shell / Crontab</span>
-                </div>
-              </div>
-
             </div>
           </article>
 
@@ -292,6 +806,7 @@
   <footer class="footer-custom mt-5">
     <div class="container text-center">
       <p class="mb-1 fw-semibold">&copy; 2024-2025 &bull; 3ème Sciences de l'Informatique (3STI) &bull; Tous droits réservés.</p>
+      <p class="small text-muted mb-0">Plateforme de Cours &amp; Travaux Pratiques conforme au programme officiel STI.</p>
     </div>
   </footer>
 
@@ -299,10 +814,11 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
   
   <!-- Scripts Communs & Spécifiques SE -->
   <script src="js/common.js"></script>
+  <script src="js/qcm-engine.js"></script>
   <script src="js/se.js"></script>
 </body>
 </html>

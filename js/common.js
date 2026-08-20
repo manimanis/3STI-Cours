@@ -92,7 +92,8 @@ function initTableOfContents() {
     return !h.classList.contains('accordion-header') && 
            !h.classList.contains('no-toc') && 
            !h.closest('.accordion') && 
-           !h.closest('.modal');
+           !h.closest('.modal') &&
+           !h.textContent.includes('{{');
   });
 
   if (headings.length === 0) return;
@@ -164,9 +165,9 @@ const COURSE_SEARCH_INDEX = [
   { title: "Exercices & TP : Objets Connectés & ESP32 (10 QCM, Calculs, 3 TP)", url: "01-iot-exercices.html#qcm-interactif-iot", category: "IoT & Embarqué", keywords: "exercices iot qcm 10 questions esp32 dht11 ldr hcsr04 calcul distance adc conversion 12bit station meteo web radar obstacle servo barriere" },
 
   // Systèmes d'Exploitation (SE)
-  { title: "Cours : Systèmes d'Exploitation (SE) & Virtualisation", url: "01-se.html#se-concepts-role", category: "Systèmes d'Exploitation", keywords: "systeme exploitation architecture noyau kernel shell bios uefi virtualisation vmware virtualbox malwares virus ransomware spyware firewall securite process mmu pagination swap" },
+  { title: "Cours : Systèmes d'Exploitation (SE) & Virtualisation", url: "01-se.html#se-definition-role", category: "Systèmes d'Exploitation", keywords: "systeme exploitation architecture noyau kernel shell bios uefi virtualisation vmware virtualbox malwares virus ransomware spyware firewall securite process mmu pagination swap" },
   { title: "Outil : Simulateur de Processus & Terminal CLI", url: "01-se.html#se-terminal-interactif", category: "Systèmes d'Exploitation", keywords: "terminal cli simulateur processus ps top free kill uname linux bash ubuntu se" },
-  { title: "Exercices & TP : Systèmes d'Exploitation (10 QCM, Cas, 4 Ateliers)", url: "01-se-exercices.html#qcm-interactif-se", category: "Systèmes d'Exploitation", keywords: "exercices se qcm 10 questions virtualbox vm snapshot ransomware ufw chmod permissions linux cron" },
+  { title: "Exercices & TP : Systèmes d'Exploitation (20 QCM, Cas, 5 Ateliers)", url: "01-se-exercices.html#qcm-interactif-se", category: "Systèmes d'Exploitation", keywords: "exercices se qcm 20 questions virtualbox vm snapshot ransomware ufw chmod permissions linux cron" },
   
   // Réseaux
   { title: "Cours : Réseaux Informatiques & Adressage IPv4", url: "02-reseaux.html#ch1-notions-reseau", category: "Réseaux", keywords: "reseau pan lan man wan client serveur p2p ipv4 masque sous reseau passerelle dns mac rfc1918 switch routeur" },

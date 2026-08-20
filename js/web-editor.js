@@ -266,8 +266,8 @@ function ajouterLike() {
         question: "1. Quelle balise sémantique HTML5 est recommandée pour le pied de page d'un document ou d'une section ?",
         options: [
           { text: "<bottom>", correct: false },
-          { text: "<footer>", correct: true },
           { text: "<end>", correct: false },
+          { text: "<footer>", correct: true },
           { text: "<footnote>", correct: false }
         ],
         selected: null,
@@ -277,8 +277,8 @@ function ajouterLike() {
       {
         question: "2. En CSS, quelle propriété permet d'espacer l'intérieur d'un élément par rapport à sa bordure ?",
         options: [
-          { text: "margin", correct: false },
           { text: "padding", correct: true },
+          { text: "margin", correct: false },
           { text: "border-spacing", correct: false },
           { text: "outline", correct: false }
         ],
@@ -290,9 +290,9 @@ function ajouterLike() {
         question: "3. En JavaScript, comment accède-t-on à un élément HTML ayant pour attribut id=\"titre\" ?",
         options: [
           { text: "document.selectId('titre')", correct: false },
-          { text: "document.getElementById('titre')", correct: true },
           { text: "document.getId('#titre')", correct: false },
-          { text: "window.fetchElement('titre')", correct: false }
+          { text: "window.fetchElement('titre')", correct: false },
+          { text: "document.getElementById('titre')", correct: true }
         ],
         selected: null,
         validated: false,
@@ -302,8 +302,8 @@ function ajouterLike() {
         question: "4. Quel événement JavaScript se déclenche lorsque la valeur d'un champ de formulaire est modifiée et que le champ perd le focus ?",
         options: [
           { text: "onclick", correct: false },
-          { text: "onload", correct: false },
           { text: "onchange", correct: true },
+          { text: "onload", correct: false },
           { text: "onhover", correct: false }
         ],
         selected: null,
