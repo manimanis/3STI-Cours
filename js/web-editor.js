@@ -1,9 +1,9 @@
 /**
- * Module Spécifique : Développement Web (03-web.html)
- * Gestion du Live Web Playground (HTML/CSS/JS) et du QCM
+ * Module Spécifique : Développement Web (03-web.html, 03-web_css.html, 03-web_js.html)
+ * Gestion du Live Web Playground avec Coloration Syntaxique en Direct
  */
 
-const { createApp, ref, onMounted } = Vue;
+const { createApp, ref, computed, onMounted, nextTick } = Vue;
 
 createApp({
   setup() {
@@ -87,122 +87,96 @@ function validerInscription(e) {
   resDiv.className = "mt-3 alert alert-success d-block";
   resDiv.innerHTML = "<strong>Félicitations " + nom + " !</strong><br>Votre inscription en " + classe + " (" + age + " ans) a été enregistrée avec succès.";
 }`
-      },
-      carte: {
-        name: "Carte Profil CSS3 & Compteur Likes",
-        html: `<div class="profile-card">
-  <div class="avatar-box">
-    <span class="avatar-icon">💻</span>
-  </div>
-  <h3>Élève 3ème STI</h3>
-  <p class="role">Passionné de Code & IoT</p>
-  
-  <div class="stats-row">
-    <div class="stat-item">
-      <strong>4</strong>
-      <span>Modules</span>
-    </div>
-    <div class="stat-item">
-      <strong id="likeCount">12</strong>
-      <span>Projets</span>
-    </div>
-  </div>
-
-  <button class="btn-like" onclick="ajouterLike()">
-    ❤️ Aimer le profil
-  </button>
-</div>`,
-        css: `body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 90vh;
-  background: linear-gradient(135deg, #1e1b4b, #312e81);
-  font-family: sans-serif;
-  color: #fff;
-}
-
-.profile-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  padding: 30px;
-  text-align: center;
-  width: 300px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  transition: transform 0.3s ease;
-}
-
-.profile-card:hover {
-  transform: translateY(-8px);
-}
-
-.avatar-box {
-  width: 70px;
-  height: 70px;
-  background: #3b82f6;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  margin: 0 auto 15px auto;
-}
-
-.role {
-  color: #93c5fd;
-  font-size: 0.9rem;
-  margin-bottom: 20px;
-}
-
-.stats-row {
-  display: flex;
-  justify-content: space-around;
-  margin-bottom: 20px;
-  padding: 10px 0;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-
-.stat-item strong {
-  display: block;
-  font-size: 1.2rem;
-}
-
-.stat-item span {
-  font-size: 0.8rem;
-  color: #cbd5e1;
-}
-
-.btn-like {
-  background: #ec4899;
-  border: none;
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 20px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-like:hover {
-  background: #db2777;
-  transform: scale(1.05);
-}`,
-        js: `let likes = 12;
-
-function ajouterLike() {
-  likes++;
-  document.getElementById('likeCount').textContent = likes;
-  console.log("Nouveau like enregistré ! Total =", likes);
-}`
       }
     };
 
     const htmlCode = ref(templates.formulaire.html);
     const cssCode = ref(templates.formulaire.css);
     const jsCode = ref(templates.formulaire.js);
+
+    // Détection de l'onglet actif au chargement si sur 03-web_css ou 03-web_js
+    onMounted(() => {
+      const path = window.location.pathname.toLowerCase();
+      if (path.includes('web_css')) {
+        activeTab.value = 'css';
+      } else if (path.includes('web_js')) {
+        activeTab.value = 'js';
+      }
+      setTimeout(runCode, 200);
+    });
+
+    // Échappement HTML de sécurité pour la coloration
+    const escapeHtml = (str) => {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    };
+
+    // Calcul de la coloration syntaxique en direct via highlight.js
+    const highlightedCode = computed(() => {
+      let code = '';
+      let lang = 'xml';
+
+      if (activeTab.value === 'html') {
+        code = htmlCode.value || '';
+        lang = 'xml';
+      } else if (activeTab.value === 'css') {
+        code = cssCode.value || '';
+        lang = 'css';
+      } else if (activeTab.value === 'js') {
+        code = jsCode.value || '';
+        lang = 'javascript';
+      }
+
+      const trailingFix = code.endsWith('\n') ? ' ' : '';
+
+      if (window.hljs) {
+        try {
+          return window.hljs.highlight(code, { language: lang, ignoreIllegals: true }).value + trailingFix;
+        } catch (err) {
+          // Utilisation du fallback en cas d'erreur ponctuelle
+        }
+      }
+      return escapeHtml(code) + trailingFix;
+    });
+
+    // Synchronisation du défilement entre le textarea et la couche de coloration
+    const syncScroll = (e) => {
+      const pre = document.querySelector('.editor-highlight-layer');
+      if (pre && e && e.target) {
+        pre.scrollTop = e.target.scrollTop;
+        pre.scrollLeft = e.target.scrollLeft;
+      }
+    };
+
+    // Gestion de la touche Tabulation pour insérer 2 espaces au lieu de perdre le focus
+    const handleKeyDown = (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const textarea = e.target;
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const val = textarea.value;
+
+        textarea.value = val.substring(0, start) + '  ' + val.substring(end);
+        textarea.selectionStart = textarea.selectionEnd = start + 2;
+
+        if (activeTab.value === 'html') htmlCode.value = textarea.value;
+        else if (activeTab.value === 'css') cssCode.value = textarea.value;
+        else if (activeTab.value === 'js') jsCode.value = textarea.value;
+
+        runCode();
+        nextTick(() => syncScroll({ target: textarea }));
+      }
+    };
+
+    const handleCodeInput = (e) => {
+      runCode();
+      syncScroll(e);
+    };
 
     const loadTemplate = (key) => {
       if (templates[key]) {
@@ -229,7 +203,6 @@ function ajouterLike() {
         <body>
           ${htmlCode.value}
           <script>
-            // Redirection des logs console vers le parent
             const _log = console.log;
             console.log = function(...args) {
               _log.apply(console, args);
@@ -256,104 +229,18 @@ function ajouterLike() {
       }
     });
 
-    onMounted(() => {
-      setTimeout(runCode, 200);
-    });
-
-    // 2. QCM Interactif Web
-    const questions = ref([
-      {
-        question: "1. Quelle balise sémantique HTML5 est recommandée pour le pied de page d'un document ou d'une section ?",
-        options: [
-          { text: "<bottom>", correct: false },
-          { text: "<end>", correct: false },
-          { text: "<footer>", correct: true },
-          { text: "<footnote>", correct: false }
-        ],
-        selected: null,
-        validated: false,
-        explanation: "La balise sémantique <footer> est la balise HTML5 officielle conçue pour contenir les informations de bas de page (droits d'auteur, liens légaux, contacts)."
-      },
-      {
-        question: "2. En CSS, quelle propriété permet d'espacer l'intérieur d'un élément par rapport à sa bordure ?",
-        options: [
-          { text: "padding", correct: true },
-          { text: "margin", correct: false },
-          { text: "border-spacing", correct: false },
-          { text: "outline", correct: false }
-        ],
-        selected: null,
-        validated: false,
-        explanation: "Le 'padding' (marge interne) contrôle l'espace entre le contenu et la bordure de la boîte. Le 'margin' (marge externe) gère l'espace extérieur."
-      },
-      {
-        question: "3. En JavaScript, comment accède-t-on à un élément HTML ayant pour attribut id=\"titre\" ?",
-        options: [
-          { text: "document.selectId('titre')", correct: false },
-          { text: "document.getId('#titre')", correct: false },
-          { text: "window.fetchElement('titre')", correct: false },
-          { text: "document.getElementById('titre')", correct: true }
-        ],
-        selected: null,
-        validated: false,
-        explanation: "document.getElementById('id') est la méthode standard du DOM pour cibler un élément unique par son identifiant."
-      },
-      {
-        question: "4. Quel événement JavaScript se déclenche lorsque la valeur d'un champ de formulaire est modifiée et que le champ perd le focus ?",
-        options: [
-          { text: "onclick", correct: false },
-          { text: "onchange", correct: true },
-          { text: "onload", correct: false },
-          { text: "onhover", correct: false }
-        ],
-        selected: null,
-        validated: false,
-        explanation: "L'événement 'onchange' se déclenche dès que l'utilisateur modifie la saisie dans un champ de formulaire (<input>, <select>, <textarea>) et valide son choix."
-      }
-    ]);
-
-    const selectOption = (qIndex, oIndex) => {
-      if (questions.value[qIndex].validated) return;
-      questions.value[qIndex].selected = oIndex;
-    };
-
-    const validateQuiz = () => {
-      let score = 0;
-      questions.value.forEach(q => {
-        q.validated = true;
-        if (q.selected !== null && q.options[q.selected].correct) {
-          score++;
-        }
-      });
-
-      if (score === questions.value.length && typeof confetti !== 'undefined') {
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-      }
-    };
-
-    const resetQuiz = () => {
-      questions.value.forEach(q => {
-        q.selected = null;
-        q.validated = false;
-      });
-    };
-
     return {
       activeTab,
       htmlCode,
       cssCode,
       jsCode,
       logs,
+      highlightedCode,
+      syncScroll,
+      handleKeyDown,
+      handleCodeInput,
       runCode,
-      loadTemplate,
-      questions,
-      selectOption,
-      validateQuiz,
-      resetQuiz
+      loadTemplate
     };
   }
 }).mount('#web-app');

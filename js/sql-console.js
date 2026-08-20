@@ -1,9 +1,9 @@
 /**
  * Module Spécifique : Bases de Données & SQL (04-bd.html)
- * Gestion de la Console SQL Interactive (AlaSQL) et du QCM
+ * Gestion de la Console SQL Interactive (AlaSQL) avec Coloration Syntaxique en Direct
  */
 
-const { createApp, ref, onMounted } = Vue;
+const { createApp, ref, computed, onMounted, nextTick } = Vue;
 
 createApp({
   setup() {
@@ -61,6 +61,60 @@ createApp({
       }
     };
 
+    // Calcul de la coloration syntaxique SQL en temps réel
+    const escapeHtml = (str) => {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    };
+
+    const highlightedSql = computed(() => {
+      const sql = queryInput.value || '';
+      const trailingFix = sql.endsWith('\n') ? ' ' : '';
+      if (window.hljs) {
+        try {
+          return window.hljs.highlight(sql, { language: 'sql', ignoreIllegals: true }).value + trailingFix;
+        } catch (e) {
+          // fallback
+        }
+      }
+      return escapeHtml(sql) + trailingFix;
+    });
+
+    const syncScroll = (e) => {
+      const pre = document.querySelector('.sql-highlight-layer');
+      if (pre && e && e.target) {
+        pre.scrollTop = e.target.scrollTop;
+        pre.scrollLeft = e.target.scrollLeft;
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const textarea = e.target;
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const val = textarea.value;
+
+        textarea.value = val.substring(0, start) + '  ' + val.substring(end);
+        textarea.selectionStart = textarea.selectionEnd = start + 2;
+        queryInput.value = textarea.value;
+
+        nextTick(() => syncScroll({ target: textarea }));
+      } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        executeQuery();
+      }
+    };
+
+    const handleInput = (e) => {
+      syncScroll(e);
+    };
+
     // Exécution d'une requête SQL
     const executeQuery = () => {
       const sql = queryInput.value.trim();
@@ -102,6 +156,10 @@ createApp({
     const setQuery = (sql) => {
       queryInput.value = sql;
       executeQuery();
+      nextTick(() => {
+        const ta = document.querySelector('.sql-input-area');
+        if (ta) syncScroll({ target: ta });
+      });
     };
 
     const showTable = (tableName) => {
@@ -111,95 +169,13 @@ createApp({
 
     const resetDatabase = () => {
       initDatabase();
-      showTable('Eleve');
+      setQuery("SELECT * FROM Eleve;");
     };
 
     onMounted(() => {
       initDatabase();
       executeQuery();
     });
-
-    // 2. QCM Interactif BDR & SQL
-    const questions = ref([
-      {
-        question: "1. Quelle clause SQL permet de trier les résultats par ordre décroissant ?",
-        options: [
-          { text: "ORDER BY ... DESC", correct: true },
-          { text: "GROUP BY ... DESC", correct: false },
-          { text: "SORT BY ... DOWN", correct: false },
-          { text: "ARRANGE BY ... DECR", correct: false }
-        ],
-        selected: null,
-        validated: false,
-        explanation: "La clause 'ORDER BY nom_colonne DESC' trie les lignes du résultat par ordre décroissant (du plus grand au plus petit ou de Z à A)."
-      },
-      {
-        question: "2. Quelle instruction SQL (DDL) permet d'ajouter une nouvelle colonne dans une table existante ?",
-        options: [
-          { text: "UPDATE TABLE Eleve ADD COLUMN ...", correct: false },
-          { text: "MODIFY TABLE Eleve INSERT ...", correct: false },
-          { text: "ALTER TABLE Eleve ADD COLUMN ...", correct: true },
-          { text: "INSERT INTO Eleve (colonne)", correct: false }
-        ],
-        selected: null,
-        validated: false,
-        explanation: "La commande de définition 'ALTER TABLE nom_table ADD [COLUMN] ...' est utilisée pour modifier la structure d'une table."
-      },
-      {
-        question: "3. Quelle contrainte d'intégrité garantit qu'une valeur de clé étrangère fait obligatoirement référence à une clé primaire existante ?",
-        options: [
-          { text: "Contrainte de domaine (CHECK)", correct: false },
-          { text: "Contrainte référentielle (FOREIGN KEY ... REFERENCES)", correct: true },
-          { text: "Contrainte de non-nullité (NOT NULL)", correct: false },
-          { text: "Contrainte de valeur par défaut (DEFAULT)", correct: false }
-        ],
-        selected: null,
-        validated: false,
-        explanation: "L'intégrité référentielle (FOREIGN KEY) assure la cohérence des liens entre tables et empêche l'existence d'enregistrements 'orphelins'."
-      },
-      {
-        question: "4. Pour rechercher tous les élèves dont le prénom commence par la lettre 'S', quelle condition WHERE utilise-t-on ?",
-        options: [
-          { text: "WHERE prenom = 'S*'", correct: false },
-          { text: "WHERE prenom IN ('S')", correct: false },
-          { text: "WHERE prenom CONTAINS 'S'", correct: false },
-          { text: "WHERE prenom LIKE 'S%'", correct: true }
-        ],
-        selected: null,
-        validated: false,
-        explanation: "L'opérateur 'LIKE' avec le caractère joker '%' représente zéro, un ou plusieurs caractères quelconques ('S%' = commence par 'S')."
-      }
-    ]);
-
-    const selectOption = (qIndex, oIndex) => {
-      if (questions.value[qIndex].validated) return;
-      questions.value[qIndex].selected = oIndex;
-    };
-
-    const validateQuiz = () => {
-      let score = 0;
-      questions.value.forEach(q => {
-        q.validated = true;
-        if (q.selected !== null && q.options[q.selected].correct) {
-          score++;
-        }
-      });
-
-      if (score === questions.value.length && typeof confetti !== 'undefined') {
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-      }
-    };
-
-    const resetQuiz = () => {
-      questions.value.forEach(q => {
-        q.selected = null;
-        q.validated = false;
-      });
-    };
 
     return {
       queryInput,
@@ -208,14 +184,14 @@ createApp({
       querySuccessMsg,
       queryHistory,
       activeTable,
+      highlightedSql,
+      syncScroll,
+      handleKeyDown,
+      handleInput,
       executeQuery,
       setQuery,
       showTable,
-      resetDatabase,
-      questions,
-      selectOption,
-      validateQuiz,
-      resetQuiz
+      resetDatabase
     };
   }
 }).mount('#sql-app');

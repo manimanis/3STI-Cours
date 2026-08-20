@@ -78,8 +78,8 @@
           <span class="badge-domain badge-web mb-2">
             <i class="bi bi-code-slash"></i> Domaine 1.D
           </span>
-          <h1 class="h2 text-heading fw-bold mb-1">03. Développement Web & Interactivité</h1>
-          <p class="text-muted mb-0">Cours complet : HTML5 (Structure & Médias), CSS3 (Boîte & Animations) et JavaScript (DOM & Événements).</p>
+          <h1 class="h2 text-heading fw-bold mb-1">03. Développement Web : HTML5</h1>
+          <p class="text-muted mb-0">Cours complet : Structure fondamentale, sémantique, hyperliens, médias, tableaux et formulaires interactifs.</p>
         </div>
 
         <!-- Boutons de Bascule Cours / Exercices -->
@@ -119,10 +119,23 @@
         <!-- Contenu du Cours -->
         <div class="col-lg-9 course-content">
           
+          <!-- SÉLECTEUR DE SOUS-MODULE WEB (HTML5 / CSS3 / JS) -->
+          <div class="d-flex align-items-center justify-content-between p-3 mb-4 bg-body-tertiary border rounded-4 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-danger fs-6 px-3 py-2 rounded-pill"><i class="bi bi-filetype-html me-1"></i> Module 1 : HTML5</span>
+              <span class="text-muted small d-none d-md-inline">&bull; Structuration, Sémantique, Médias &amp; Formulaires</span>
+            </div>
+            <div class="btn-group">
+              <a href="03-web.html" class="btn btn-sm btn-danger active fw-bold"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
+              <a href="03-web_css.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-filetype-css me-1"></i> 2. CSS3</a>
+              <a href="03-web_js.html" class="btn btn-sm btn-outline-warning text-dark"><i class="bi bi-filetype-js me-1"></i> 3. JavaScript</a>
+            </div>
+          </div>
+
           <!-- LIVE PLAYGROUND -->
           <article class="course-section" id="web-playground">
             <h2><i class="bi bi-play-circle-fill text-warning"></i> Atelier Pratique : Live Web Playground</h2>
-            <p class="text-muted">Éditez votre code en direct et observez le rendu instantané.</p>
+            <p class="text-muted">Éditez votre code en direct et observez le rendu instantané dans le navigateur.</p>
 
             <div class="web-playground-card">
               <div class="playground-header">
@@ -146,9 +159,12 @@
 
               <div class="playground-body">
                 <div class="editor-pane">
-                  <textarea v-show="activeTab === 'html'" v-model="htmlCode" @input="runCode" class="code-textarea" placeholder="Code HTML5..."></textarea>
-                  <textarea v-show="activeTab === 'css'" v-model="cssCode" @input="runCode" class="code-textarea" placeholder="Code CSS3..."></textarea>
-                  <textarea v-show="activeTab === 'js'" v-model="jsCode" @input="runCode" class="code-textarea" placeholder="Code JavaScript..."></textarea>
+                  <div class="code-editor-box">
+                    <pre class="editor-highlight-layer" aria-hidden="true"><code :class="'language-' + (activeTab === 'html' ? 'xml' : activeTab)" v-html="highlightedCode"></code></pre>
+                    <textarea v-show="activeTab === 'html'" v-model="htmlCode" @input="handleCodeInput" @scroll="syncScroll" @keydown="handleKeyDown" class="code-textarea" spellcheck="false" placeholder="Code HTML5..."></textarea>
+                    <textarea v-show="activeTab === 'css'" v-model="cssCode" @input="handleCodeInput" @scroll="syncScroll" @keydown="handleKeyDown" class="code-textarea" spellcheck="false" placeholder="Code CSS3..."></textarea>
+                    <textarea v-show="activeTab === 'js'" v-model="jsCode" @input="handleCodeInput" @scroll="syncScroll" @keydown="handleKeyDown" class="code-textarea" spellcheck="false" placeholder="Code JavaScript..."></textarea>
+                  </div>
                 </div>
                 <div class="preview-pane">
                   <div class="preview-header">
@@ -166,110 +182,525 @@
             </div>
           </article>
 
-          <!-- PARTIE 1 : HTML5 -->
-          <div class="p-3 mb-4 bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-3 fw-bold fs-5">
-            <i class="bi bi-filetype-html me-2"></i> PARTIE 1 : HTML5 (STRUCTURATION, MÉDIAS ET FORMULAIRES)
-          </div>
-
-          <article class="course-section" id="html5-cours">
-            <h2><i class="bi bi-code text-danger"></i> 1. Cours Détaillé HTML5</h2>
+          <!-- CHAPITRE 1 -->
+          <article class="course-section" id="ch1-intro-structure">
+            <h2><i class="bi bi-filetype-html text-danger"></i> Chapitre 1 : Introduction, Structure Fondamentale et Métadonnées</h2>
             
-            <h3>A. Structure globale et balises d'en-tête</h3>
-            <ul>
-              <li><code>&lt;!DOCTYPE html&gt;</code> : Déclaration du document HTML5.</li>
-              <li><code>&lt;html lang="fr"&gt;</code> : Racine du document.</li>
-              <li><code>&lt;head&gt;</code> : Contient les métadonnées (<code>&lt;meta charset="utf-8"&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link rel="stylesheet"&gt;</code>, <code>&lt;script&gt;</code>).</li>
-              <li><code>&lt;body&gt;</code> : Corps visible du document.</li>
-            </ul>
+            <h3>1. Qu'est-ce que le HTML5 ?</h3>
+            <p>
+              Le <strong>HTML5</strong> (<em>HyperText Markup Language</em>, version 5) est le langage de balisage standard conçu pour <strong>structurer et donner du sens</strong> au contenu des pages web.
+            </p>
+            <div class="p-3 bg-body-tertiary rounded-3 border mb-3">
+              <ul class="mb-0">
+                <li><strong>Balises en paires :</strong> <code>&lt;balise attribut="valeur"&gt;Contenu&lt;/balise&gt;</code> (ex. <code>&lt;p&gt;Texte&lt;/p&gt;</code>, <code>&lt;h1&gt;Titre&lt;/h1&gt;</code>).</li>
+                <li><strong>Balises auto-fermantes / orphelines :</strong> <code>&lt;balise attribut="valeur"&gt;</code> ou <code>&lt;balise /&gt;</code> (ex. <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>).</li>
+              </ul>
+            </div>
 
-            <h3>B. Balises de structuration sémantique</h3>
-            <!-- Figure HTML5 -->
+            <h3>2. Squelette Standard d'un Document HTML5</h3>
+            <p>Tout document HTML5 valide s'articule autour de ce modèle standard :</p>
+            
+            <div class="code-wrapper position-relative my-3">
+              <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="Cours de technologies Web - 3ème SI"&gt;
+    &lt;title&gt;Titre de l'Onglet - 3ème SI&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css" type="text/css"&gt;
+    &lt;style type="text/css"&gt;
+        /* Styles CSS internes */
+    &lt;/style&gt;
+    &lt;script src="script.js" type="text/javascript"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Le contenu visible de la page s'insère ici --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h3>3. Les Balises de Premier Niveau et d'En-tête (<code>&lt;head&gt;</code>)</h3>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr>
+                    <th>Balise</th>
+                    <th>Rôle et Description</th>
+                    <th>Attributs majeurs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>&lt;!DOCTYPE html&gt;</code></td>
+                    <td>Indique au navigateur qu'il s'agit d'un document conforme au standard HTML5.</td>
+                    <td><span class="text-muted">Aucun</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;html&gt;</code></td>
+                    <td>Racine principale du document contenant <code>&lt;head&gt;</code> et <code>&lt;body&gt;</code>.</td>
+                    <td><code>lang="fr"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;head&gt;</code></td>
+                    <td>Conteneur des métadonnées (non affichées dans la zone visible de la page).</td>
+                    <td><span class="text-muted">-</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;meta charset&gt;</code></td>
+                    <td>Définit l'encodage universel des caractères (gestion indispensable des accents français).</td>
+                    <td><code>charset="utf-8"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;meta name&gt;</code></td>
+                    <td>Renseigne les métadonnées pour les moteurs de recherche et l'affichage mobile.</td>
+                    <td><code>name="viewport|description|keywords"</code>, <code>content="..."</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;title&gt;</code></td>
+                    <td>Définit le titre affiché dans l'onglet du navigateur et dans les résultats de recherche.</td>
+                    <td><span class="text-muted">Texte interne</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;link&gt;</code></td>
+                    <td>Établit un lien vers une ressource externe (feuille de style CSS externe ou favicon).</td>
+                    <td><code>rel="stylesheet"</code>, <code>href="style.css"</code>, <code>type="text/css"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;style&gt;</code></td>
+                    <td>Permet d'écrire des règles de style CSS internes directement dans l'en-tête.</td>
+                    <td><code>type="text/css"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;script&gt;</code></td>
+                    <td>Permet d'insérer du code JavaScript interne ou de lier un script externe.</td>
+                    <td><code>src="script.js"</code>, <code>type="text/javascript"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;body&gt;</code></td>
+                    <td>Délimite tout le contenu visible du document (textes, images, tableaux, formulaires).</td>
+                    <td><span class="text-muted">-</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 2 -->
+          <article class="course-section" id="ch2-semantique-conteneurs">
+            <h2><i class="bi bi-layout-wtf text-primary"></i> Chapitre 2 : Organisation Sémantique et Conteneurs de Page</h2>
+            <p>
+              HTML5 introduit des balises <strong>sémantiques</strong> qui décrivent explicitement le rôle de chaque zone de la page web pour les navigateurs, les moteurs de recherche (SEO) et les lecteurs d'écran d'accessibilité.
+            </p>
+
+            <!-- Figure Sémantique HTML5 -->
             <figure class="figure-custom my-4">
               <img src="img/03-web/web-html5-structure.jpg" alt="Structure Sémantique d'une Page HTML5" class="img-fluid rounded-3 shadow-sm border">
               <figcaption class="text-center text-muted small mt-2">
-                <i class="bi bi-filetype-html text-danger me-1"></i> <strong>Figure 3.1</strong> : Organisation Sémantique HTML5 (header, nav, main, section, article, aside, footer).
+                <i class="bi bi-diagram-3 text-primary me-1"></i> <strong>Figure 3.1</strong> : Organisation Sémantique HTML5 (header, nav, main, section, article, aside, footer).
               </figcaption>
             </figure>
 
-            <div class="table-responsive">
+            <h3>1. Les Balises de Structuration Sémantique</h3>
+            <div class="table-responsive my-3">
               <table class="table table-custom">
                 <thead>
-                  <tr><th>Balise</th><th>Rôle Sémantique</th></tr>
+                  <tr>
+                    <th>Balise Sémantique</th>
+                    <th>Rôle et Emplacement Typique</th>
+                    <th>Exemple d'utilisation</th>
+                  </tr>
                 </thead>
                 <tbody>
-                  <tr><td><code>&lt;header&gt;</code></td><td>En-tête de page ou de section (titre, logo).</td></tr>
-                  <tr><td><code>&lt;nav&gt;</code></td><td>Zone dédiée aux liens de navigation (menus).</td></tr>
-                  <tr><td><code>&lt;main&gt;</code></td><td>Contenu principal unique de la page.</td></tr>
-                  <tr><td><code>&lt;section&gt;</code></td><td>Section thématique d'un document.</td></tr>
-                  <tr><td><code>&lt;article&gt;</code></td><td>Bloc autonome et réutilisable (article, fiche produit).</td></tr>
-                  <tr><td><code>&lt;aside&gt;</code></td><td>Contenu secondaire (barre latérale).</td></tr>
-                  <tr><td><code>&lt;footer&gt;</code></td><td>Pied de page (droits, contacts).</td></tr>
+                  <tr>
+                    <td><code>&lt;header&gt;</code></td>
+                    <td>En-tête de la page ou d'une section (logo, titre principal, bannière).</td>
+                    <td>Logo du lycée et titre du portail</td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;nav&gt;</code></td>
+                    <td>Zone regroupant les liens majeurs de navigation (barre de menu principale).</td>
+                    <td>Menu d'onglets (Accueil, Cours, Contact)</td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;main&gt;</code></td>
+                    <td>Délimite le <strong>contenu central et unique</strong> de la page (un seul <code>&lt;main&gt;</code> par document).</td>
+                    <td>Corps de l'article ou de la leçon courante</td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;section&gt;</code></td>
+                    <td>Section générique regroupant des contenus liés par une même thématique.</td>
+                    <td>Chapitres, sous-parties d'un cours</td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;article&gt;</code></td>
+                    <td>Bloc de contenu autonome, indépendant et réutilisable hors contexte.</td>
+                    <td>Fiche produit, publication de blog, actualité</td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;aside&gt;</code></td>
+                    <td>Contenu secondaire ou périphérique, placé souvent en barre latérale (<em>sidebar</em>).</td>
+                    <td>Actualités rapides, lexique, liens connexes</td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;footer&gt;</code></td>
+                    <td>Pied de page (droits d'auteur, mentions légales, plan du site, coordonnées).</td>
+                    <td>Copyright &copy; 2026, liens de contact</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
 
-            <h3>C. Conteneurs, Médias et Formulaires</h3>
-            <ul>
-              <li><strong>Conteneurs & Textes :</strong> <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>, <code>&lt;output&gt;</code>, <code>&lt;address&gt;</code>, <code>&lt;mark&gt;</code>.</li>
-              <li><strong>Médias :</strong> <code>&lt;figure&gt;</code> et <code>&lt;figcaption&gt;</code>, <code>&lt;audio controls&gt;</code>, <code>&lt;video controls&gt;</code>.</li>
-              <li><strong>Formulaires :</strong> <code>&lt;form action="..." method="post"&gt;</code>, <code>&lt;label for="..."&gt;</code>, <code>&lt;input type="text|email|tel|password|number|range|date|checkbox|radio|submit"&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>.</li>
-              <li><strong>Événements HTML :</strong> <code>onload</code>, <code>onclick</code>, <code>onfocus</code>, <code>onblur</code>, <code>oninput</code>, <code>onchange</code>.</li>
-            </ul>
+            <h3>2. Les Conteneurs Génériques et Cadres</h3>
+            <div class="row g-3 my-3">
+              <div class="col-md-4">
+                <div class="card card-custom p-3 h-100 border-primary-subtle">
+                  <h4 class="h6 fw-bold text-primary"><i class="bi bi-bounding-box me-1"></i> Conteneur Bloc : <code>&lt;div&gt;</code></h4>
+                  <p class="small text-muted mb-0">Conteneur générique de type <strong>bloc</strong> (<em>block</em>), occupant toute la largeur disponible et créant un saut de ligne avant et après. Utilisé pour regrouper et positionner des éléments en CSS.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card card-custom p-3 h-100 border-success-subtle">
+                  <h4 class="h6 fw-bold text-success"><i class="bi bi-fonts me-1"></i> Conteneur En-Ligne : <code>&lt;span&gt;</code></h4>
+                  <p class="small text-muted mb-0">Conteneur générique de type <strong>en-ligne</strong> (<em>inline</em>), s'insérant à l'intérieur d'un paragraphe sans provoquer de retour à la ligne pour styliser une portion de texte précise.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card card-custom p-3 h-100 border-warning-subtle">
+                  <h4 class="h6 fw-bold text-warning"><i class="bi bi-window-sidebar me-1"></i> Cadre Intégré : <code>&lt;iframe&gt;</code></h4>
+                  <p class="small text-muted mb-0">Permet d'intégrer une page HTML externe directement dans la page courante. Attributs : <code>src</code>, <code>name</code>, <code>width</code>, <code>height</code>.</p>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <!-- PARTIE 2 : CSS3 -->
-          <div class="p-3 mb-4 bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-3 fw-bold fs-5 mt-5">
-            <i class="bi bi-filetype-css me-2"></i> PARTIE 2 : CSS3 (STYLES, MISE EN PAGE ET ANIMATIONS)
-          </div>
-
-          <article class="course-section" id="css3-cours">
-            <h2><i class="bi bi-palette text-primary"></i> 2. Cours Détaillé CSS3</h2>
+          <!-- CHAPITRE 3 -->
+          <article class="course-section" id="ch3-texte-liens-medias">
+            <h2><i class="bi bi-card-text text-success"></i> Chapitre 3 : Structuration du Texte, Hyperliens et Médias</h2>
             
-            <h3>A. Sélecteurs & Typographie</h3>
+            <h3>1. Formatage et Sémantique Textuelle</h3>
             <ul>
-              <li><strong>Sélecteurs :</strong> Universel (<code>*</code>), de type (<code>p</code>), d'identifiant (<code>#id</code>), de classe (<code>.class</code>), combiné (<code>p.important</code>), de groupe (<code>h1, h2</code>).</li>
-              <li><strong>Texte :</strong> <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>text-align</code>, <code>color</code>, <code>text-transform</code>, <code>text-shadow</code>.</li>
-              <li><strong>Arrière-plan :</strong> <code>background-color</code>, <code>background-image: url('bg.png')</code>, <code>background-repeat</code>, <code>background-size</code>.</li>
+              <li><strong>Titres hiérarchiques :</strong> <code>&lt;h1&gt;</code> (titre le plus important) à <code>&lt;h6&gt;</code> (titre de niveau 6).</li>
+              <li><strong>Paragraphes et séparateurs :</strong> <code>&lt;p&gt;</code> (paragraphe), <code>&lt;hr&gt;</code> (ligne de séparation horizontale), <code>&lt;br&gt;</code> (retour à la ligne forcé).</li>
+              <li><strong>Mise en valeur typographique :</strong>
+                <ul>
+                  <li><code>&lt;strong&gt;</code> : Texte d'importance majeure (affiché en <strong>gras</strong>).</li>
+                  <li><code>&lt;em&gt;</code> : Texte mis en emphase (affiché en <em>italique</em>).</li>
+                  <li><code>&lt;u&gt;</code> : Texte <u>souligné</u>.</li>
+                  <li><code>&lt;mark&gt;</code> : Texte <mark>surligné</mark> (mise en évidence visuelle).</li>
+                  <li><code>&lt;sup&gt;</code> : Texte en <sup>exposant</sup> (ex. $1^{\text{er}}$ : <code>1&lt;sup&gt;er&lt;/sup&gt;</code>, $R^2$ : <code>R&lt;sup&gt;2&lt;/sup&gt;</code>).</li>
+                  <li><code>&lt;sub&gt;</code> : Texte en <sub>indice</sub> (ex. $\text{H}_2\text{O}$ : <code>H&lt;sub&gt;2&lt;/sub&gt;O</code>).</li>
+                </ul>
+              </li>
+              <li><strong>Sémantique textuelle avancée :</strong>
+                <ul>
+                  <li><code>&lt;address&gt;</code> : Coordonnées de contact de l'auteur ou du webmestre.</li>
+                  <li><code>&lt;cite&gt;</code> : Référence au titre d'une œuvre (livre, film, documentation).</li>
+                  <li><code>&lt;output&gt;</code> : Zone dédiée à l'affichage dynamique du résultat d'un calcul ou d'une action scriptée.</li>
+                  <li><code>&lt;details&gt;</code> et <code>&lt;summary&gt;</code> : Bloc interactif repliable/dépliable par l'utilisateur (attribut <code>open</code> pour le laisser ouvert par défaut).</li>
+                </ul>
+              </li>
             </ul>
 
-            <h3>B. Modèle de Boîte (Box Model), Positionnement & Animations</h3>
-            <!-- Figure Box Model -->
-            <figure class="figure-custom my-4">
-              <img src="img/03-web/web-box-model.jpg" alt="Le Modèle de Boîte CSS3 (Box Model)" class="img-fluid rounded-3 shadow-sm border">
-              <figcaption class="text-center text-muted small mt-2">
-                <i class="bi bi-filetype-css text-primary me-1"></i> <strong>Figure 3.2</strong> : Le Modèle de Boîte CSS3 (Contenu interne, Marge interne Padding, Bordure et Marge externe Margin).
-              </figcaption>
-            </figure>
+            <h3>2. Liens Hypertextes (<code>&lt;a&gt;</code>)</h3>
+            <p>La balise <code>&lt;a&gt;</code> définit un hyperlien vers une page, un fichier ou un point d'ancrage :</p>
+            
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-html">&lt;a href="destination.html" target="_blank"&gt;Ouvrir dans un nouvel onglet&lt;/a&gt;
+&lt;a href="#ch2-semantique-conteneurs" target="_self"&gt;Aller au chapitre 2&lt;/a&gt;
+&lt;a href="cours.html" target="panneau_iframe"&gt;Afficher dans l'iframe cible&lt;/a&gt;</code></pre>
+            </div>
 
-            <ul>
-              <li><strong>Box Model :</strong> <code>width</code>, <code>height</code>, <code>padding</code>, <code>border</code> (<code>border-radius</code>), <code>margin</code>.</li>
-              <li><strong>Positionnement :</strong> <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code>.</li>
-              <li><strong>Affichage :</strong> <code>display: block | inline | inline-block | none</code>, <code>float</code>, <code>overflow</code>, <code>box-shadow</code>, <code>filter: grayscale(100%)</code>.</li>
-              <li><strong>Transitions & Animations :</strong> <code>transition: all 0.5s ease;</code> et <code>@keyframes nom { 0% {...} 100% {...} }</code>.</li>
-            </ul>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Attribut <code>target</code></th><th>Comportement du navigateur</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>_self</code></td><td>Ouvre le lien dans le même onglet / fenêtre (valeur par défaut).</td></tr>
+                  <tr><td><code>_blank</code></td><td>Ouvre le lien dans un nouvel onglet ou nouvelle fenêtre.</td></tr>
+                  <tr><td><code>_parent</code> / <code>_top</code></td><td>Ouvre dans le cadre parent ou occupe toute la fenêtre active.</td></tr>
+                  <tr><td><code>"nom_iframe"</code></td><td>Ouvre la cible directement dans l'<code>&lt;iframe name="nom_iframe"&gt;</code> correspondante.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Éléments Multimédias et Figures</h3>
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-danger"><i class="bi bi-image me-1"></i> Images et Figures Sémantiques</h4>
+                  <pre class="mb-0"><code class="language-html">&lt;figure&gt;
+  &lt;img src="schema.png" alt="Description obligatoire"&gt;
+  &lt;figcaption&gt;Figure 1 : Topologie en étoile&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                  <p class="small text-muted mt-2 mb-0">L'attribut <code>alt</code> est obligatoire selon la norme W3C pour l'accessibilité.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-info"><i class="bi bi-play-btn me-1"></i> Audio et Vidéo Multi-Sources</h4>
+                  <pre class="mb-0"><code class="language-html">&lt;audio controls src="audio.mp3"&gt;&lt;/audio&gt;
+
+&lt;video controls width="480" height="270"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  &lt;source src="video.webm" type="video/webm"&gt;
+  Votre navigateur ne supporte pas la vidéo.
+&lt;/video&gt;</code></pre>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <!-- PARTIE 3 : JAVASCRIPT -->
-          <div class="p-3 mb-4 bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-3 fw-bold fs-5 mt-5">
-            <i class="bi bi-filetype-js me-2"></i> PARTIE 3 : JAVASCRIPT (INTERACTIVITÉ ET MANIPULATION DU DOM)
-          </div>
-
-          <article class="course-section" id="js-cours">
-            <h2><i class="bi bi-braces text-warning"></i> 3. Cours Détaillé JavaScript</h2>
+          <!-- CHAPITRE 4 -->
+          <article class="course-section" id="ch4-listes-tableaux">
+            <h2><i class="bi bi-table text-warning"></i> Chapitre 4 : Structuration des Données : Listes et Tableaux</h2>
             
-            <h3>A. Syntaxe, Variables et Fonctions</h3>
+            <h3>1. Les Listes</h3>
+            <div class="row g-3 my-3">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-primary"><i class="bi bi-list-ul me-1"></i> Listes Non Ordonnées (À puces) : <code>&lt;ul&gt;</code></h4>
+                  <pre class="mb-0"><code class="language-html">&lt;ul&gt;
+  &lt;li&gt;Microcontrôleur ESP32&lt;/li&gt;
+  &lt;li&gt;Capteur DHT11&lt;/li&gt;
+  &lt;li&gt;Servomoteur SG90&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-success"><i class="bi bi-list-ol me-1"></i> Listes Ordonnées (Numérotées) : <code>&lt;ol&gt;</code></h4>
+                  <pre class="mb-0"><code class="language-html">&lt;ol type="A" start="3" reversed&gt;
+  &lt;li&gt;Étape C&lt;/li&gt;
+  &lt;li&gt;Étape B&lt;/li&gt;
+  &lt;li&gt;Étape A&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                  <p class="small text-muted mt-2 mb-0"><strong>Attributs :</strong> <code>type</code> (<code>"1"</code>, <code>"a"</code>, <code>"A"</code>, <code>"i"</code>, <code>"I"</code>), <code>start</code> (départ entier), <code>reversed</code> (décroissant).</p>
+                </div>
+              </div>
+            </div>
+
+            <h3>2. Les Tableaux Structurés (<code>&lt;table&gt;</code>)</h3>
+            <p>Un tableau complet en HTML5 respecte une hiérarchie sémantique rigoureuse avec en-tête, corps et pied de tableau :</p>
+            
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-html">&lt;table border="1" class="table"&gt;
+  &lt;caption&gt;Relevé des notes STI&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Nom Élève&lt;/th&gt;
+      &lt;th&gt;Note TP&lt;/th&gt;
+      &lt;th&gt;Note Examen&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Karim Gharbi&lt;/td&gt;
+      &lt;td&gt;16.5&lt;/td&gt;
+      &lt;td&gt;15.0&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Salma Trabelsi&lt;/td&gt;
+      &lt;td&gt;18.0&lt;/td&gt;
+      &lt;td&gt;17.5&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Moyenne Classe&lt;/th&gt;
+      &lt;td colspan="2"&gt;16.75&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+            </div>
+
+            <div class="p-3 bg-body-tertiary rounded-3 border my-3">
+              <h5 class="h6 fw-bold text-primary mb-2"><i class="bi bi-arrows-fullscreen me-1"></i> Attributs de Fusion de Cellules :</h5>
+              <ul class="small text-muted mb-0">
+                <li><code>colspan="n"</code> : Fusionne <strong>$n$ colonnes horizontales</strong> sur la même ligne (ex. <code>&lt;td colspan="2"&gt;</code>).</li>
+                <li><code>rowspan="n"</code> : Fusionne <strong>$n$ lignes verticales</strong> sur plusieurs rangées consécutives (ex. <code>&lt;td rowspan="3"&gt;</code>).</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 5 -->
+          <article class="course-section" id="ch5-formulaires">
+            <h2><i class="bi bi-input-cursor-text text-danger"></i> Chapitre 5 : Formulaires Interactifs et Champs de Saisie</h2>
+            
+            <p>
+              La balise conteneur <code>&lt;form action="traitement.php" method="post" target="_self"&gt;</code> encadre tous les contrôles interactifs :
+            </p>
             <ul>
-              <li><code>let x = 10;</code> (portée de bloc), <code>const PI = 3.14;</code> (constante).</li>
-              <li>Types : <code>string</code>, <code>number</code>, <code>boolean</code>, <code>array</code>, <code>date</code>.</li>
-              <li>E/S & Conversions : <code>prompt()</code>, <code>alert()</code>, <code>Number()</code>, <code>parseInt(val, base)</code>, <code>parseFloat()</code>, <code>isNaN()</code>.</li>
-              <li>Objets standards : <code>String</code> (<code>length</code>, <code>charAt</code>, <code>substring</code>, <code>indexOf</code>, <code>trim</code>), <code>Math</code> (<code>random</code>, <code>round</code>, <code>trunc</code>, <code>sqrt</code>), <code>Date</code> (<code>getDate</code>, <code>getMonth</code>, <code>getFullYear</code>).</li>
+              <li><code>action</code> : URL du script serveur recevant et traitant les données.</li>
+              <li><code>method</code> : Méthode de transmission HTTP :
+                <ul>
+                  <li><strong><code>get</code> :</strong> Données transmises visibles dans l'URL (<code>script.php?champ=valeur</code>), limitées en taille, non sécurisées pour les mots de passe.</li>
+                  <li><strong><code>post</code> :</strong> Données transmises de manière invisible dans le corps de la requête HTTP (adapté aux formulaires longs et sécurisés).</li>
+                </ul>
+              </li>
             </ul>
 
-            <h3>B. Manipulation du DOM</h3>
-            <pre><code class="language-javascript">let el = document.getElementById("monId");
-el.innerHTML = "Nouveau texte";
-el.style.color = "red";
-document.getElementById("monInput").value = "Valeur";</code></pre>
+            <h3>1. Groupement et Libellés (<code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, <code>&lt;label&gt;</code>)</h3>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-html">&lt;fieldset&gt;
+  &lt;legend&gt;Informations Personnelles&lt;/legend&gt;
+  &lt;label for="id_nom"&gt;Nom :&lt;/label&gt;
+  &lt;input type="text" id="id_nom" name="nom" placeholder="Votre nom" required&gt;
+&lt;/fieldset&gt;</code></pre>
+            </div>
+
+            <h3>2. La Balise <code>&lt;input&gt;</code> et ses Types</h3>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr>
+                    <th>Type (<code>type="..."</code>)</th>
+                    <th>Rôle et Comportement</th>
+                    <th>Attributs spécifiques courants</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>text</code></td>
+                    <td>Saisie d'une ligne de texte standard.</td>
+                    <td><code>placeholder</code>, <code>size</code>, <code>maxlength</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>password</code></td>
+                    <td>Saisie masquée de mot de passe (puces/étoiles).</td>
+                    <td><code>placeholder</code>, <code>minlength</code>, <code>required</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>email</code></td>
+                    <td>Vérifie automatiquement la syntaxe email (présence de <code>@</code> et domaine).</td>
+                    <td><code>placeholder</code>, <code>required</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>tel</code></td>
+                    <td>Saisie de numéro de téléphone.</td>
+                    <td><code>placeholder</code>, <code>pattern</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>number</code></td>
+                    <td>Saisie numérique avec boutons d'incrémentation.</td>
+                    <td><code>min</code>, <code>max</code>, <code>step</code>, <code>value</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>range</code></td>
+                    <td>Curseur glissant horizontal pour choisir une valeur numérique.</td>
+                    <td><code>min</code>, <code>max</code>, <code>step</code>, <code>value</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>date</code> / <code>time</code></td>
+                    <td>Sélecteurs natifs de date (calendrier) ou d'heure (heures:minutes).</td>
+                    <td><code>min</code>, <code>max</code>, <code>value</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>checkbox</code></td>
+                    <td>Case à cocher (sélection multiple indépendante).</td>
+                    <td><code>checked</code>, <code>value</code>, <code>name</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>radio</code></td>
+                    <td>Bouton d'option (choix exclusif : <strong>même <code>name</code></strong> obligatoire).</td>
+                    <td><code>checked</code>, <code>value</code>, <code>name</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>submit</code></td>
+                    <td>Bouton d'envoi et de soumission du formulaire au serveur.</td>
+                    <td><code>value="Texte bouton"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>reset</code></td>
+                    <td>Bouton de réinitialisation de tous les champs aux valeurs initiales.</td>
+                    <td><code>value="Effacer"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>button</code></td>
+                    <td>Bouton générique neutre pour déclencher une fonction JavaScript.</td>
+                    <td><code>value="Valider"</code>, <code>onclick="..."</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Autres Éléments de Formulaire</h3>
+            <div class="row g-3 my-3">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-primary"><i class="bi bi-textarea-t me-1"></i> Zone de Texte Multiligne (<code>&lt;textarea&gt;</code>)</h4>
+                  <pre class="mb-0"><code class="language-html">&lt;textarea name="msg" id="msg" 
+          rows="4" cols="40" 
+          placeholder="Votre message..." required&gt;
+&lt;/textarea&gt;</code></pre>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-success"><i class="bi bi-menu-button-wide me-1"></i> Liste Déroulante (<code>&lt;select&gt;</code> &amp; <code>&lt;option&gt;</code>)</h4>
+                  <pre class="mb-0"><code class="language-html">&lt;select name="ville" id="ville" size="1"&gt;
+  &lt;option value="tunis"&gt;Tunis&lt;/option&gt;
+  &lt;option value="sousse" selected&gt;Sousse&lt;/option&gt;
+  &lt;option value="sfax"&gt;Sfax&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 6 -->
+          <article class="course-section" id="ch6-attributs-evenements-validation">
+            <h2><i class="bi bi-check2-circle text-info"></i> Chapitre 6 : Attributs Globaux, Événements et Validation</h2>
+            
+            <h3>1. Les Attributs Globaux (valables sur toutes les balises)</h3>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Attribut Global</th><th>Fonction et Utilisation</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>id</code></td><td>Identifiant <strong>unique</strong> de l'élément dans toute la page (utilisé pour les ancres <code>#id</code>, le CSS et JS <code>getElementById</code>).</td></tr>
+                  <tr><td><code>class</code></td><td>Nom de classe (partageable par plusieurs éléments) pour appliquer des styles CSS groupés.</td></tr>
+                  <tr><td><code>title</code></td><td>Infobulle textuelle apparaissant au survol du curseur de la souris.</td></tr>
+                  <tr><td><code>lang</code></td><td>Précise la langue du contenu spécifique de l'élément (ex. <code>lang="en"</code>).</td></tr>
+                  <tr><td><code>hidden</code></td><td>Masque complètement l'élément à l'affichage visuel du navigateur.</td></tr>
+                  <tr><td><code>style</code></td><td>Applique des déclarations CSS en ligne directement sur l'élément.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Les Événements HTML</h3>
+            <p>Les attributs d'événements permettent de déclencher des scripts JavaScript lors des interactions de l'utilisateur :</p>
+            
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Événement</th><th>Moment exact du déclenchement</th><th>Exemple d'usage</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>onload</code></td><td>Dès que la page web (ou l'image/frame) a terminé son chargement complet.</td><td>Initialisation d'un jeu, message de bienvenue</td></tr>
+                  <tr><td><code>onclick</code></td><td>Lorsqu'un clic de souris est effectué sur l'élément.</td><td>Calcul d'un résultat au clic sur un bouton</td></tr>
+                  <tr><td><code>onfocus</code></td><td>Au moment où le champ reçoit le focus (sélection au clic ou touche Tabulation).</td><td>Changer la couleur de fond du champ actif</td></tr>
+                  <tr><td><code>onblur</code></td><td>Au moment où le champ perd le focus (l'utilisateur passe au champ suivant).</td><td>Vérifier si le champ est non vide</td></tr>
+                  <tr><td><code>oninput</code></td><td><strong>Instantanément</strong> dès qu'un caractère est frappé ou qu'un curseur <code>range</code> bouge.</td><td>Mettre à jour un compteur ou la balise <code>&lt;output&gt;</code> en temps réel</td></tr>
+                  <tr><td><code>onchange</code></td><td>Lorsque la valeur est modifiée <strong>et validée</strong> (après perte de focus ou choix dans un <code>&lt;select&gt;</code>).</td><td>Recharger des options dépendantes</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. La Validation du Code HTML5 (W3C)</h3>
+            <div class="p-3 bg-body-tertiary rounded-3 border my-3">
+              <h5 class="h6 fw-bold text-success mb-2"><i class="bi bi-shield-check me-1"></i> Règles d'or de conformité W3C :</h5>
+              <ul class="small text-muted mb-0">
+                <li>Présence impérative de la déclaration <code>&lt;!DOCTYPE html&gt;</code> en ligne 1.</li>
+                <li>Renseignement de l'attribut <code>lang="fr"</code> sur la balise racine <code>&lt;html&gt;</code>.</li>
+                <li>Déclaration de l'encodage <code>&lt;meta charset="utf-8"&gt;</code> dans le <code>&lt;head&gt;</code>.</li>
+                <li>Fermeture rigoureuse de toutes les balises en paires dans l'ordre d'imbrication correct.</li>
+                <li>Présence obligatoire de l'attribut <code>alt="..."</code> descriptif sur chaque balise <code>&lt;img&gt;</code>.</li>
+                <li>Unicité absolue des identifiants <code>id</code> sur la page.</li>
+              </ul>
+            </div>
           </article>
 
           <!-- Pagination -->

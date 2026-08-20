@@ -30,25 +30,17 @@
 
       <div class="collapse navbar-collapse" id="navbarMain">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i>
-              Accueil</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a>
-          </li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i
-                class="bi bi-motherboard"></i> SE</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i
-                class="bi bi-diagram-3"></i> Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i>
-              Web</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom active" href="04-bd.html"><i class="bi bi-database"></i>
-              BDR</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i
-                class="bi bi-journal-bookmark"></i> Programme</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> SE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> Web</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="04-bd.html"><i class="bi bi-database"></i> BDR</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
 
         <div class="d-flex align-items-center gap-2">
-          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal"
-            data-bs-target="#searchModal">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
             <i class="bi bi-search"></i>
             <span class="d-none d-md-inline">Rechercher...</span>
           </button>
@@ -69,7 +61,7 @@
       <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
-          <li class="breadcrumb-item active" aria-current="page">04. Bases de Données & SQL (Cours)</li>
+          <li class="breadcrumb-item active" aria-current="page">04. Bases de Données &amp; SQL (Cours)</li>
         </ol>
       </nav>
 
@@ -78,8 +70,8 @@
           <span class="badge-domain badge-bd mb-2">
             <i class="bi bi-database"></i> Domaine 2 : Gestion de Données
           </span>
-          <h1 class="h2 text-heading fw-bold mb-1">04. Bases de Données Relationnelles & SQL</h1>
-          <p class="text-muted mb-0">Cours complet : modélisation relationnelle, contraintes d'intégrité, SQL LDD et SQL LMD avec console interactive.</p>
+          <h1 class="h2 text-heading fw-bold mb-1">04. Bases de Données Relationnelles &amp; SQL</h1>
+          <p class="text-muted mb-0">Cours complet : Modélisation relationnelle, contraintes d'intégrité, SQL LDD (Définition) et SQL LMD (Manipulation) avec console interactive.</p>
         </div>
 
         <!-- Boutons de Bascule Cours / Exercices -->
@@ -103,7 +95,7 @@
               <i class="bi bi-list-nested me-1"></i> Sommaire du cours
             </h6>
             <nav id="toc-list" class="d-flex flex-column gap-1">
-              <!-- Rempli automatiquement -->
+              <!-- Rempli automatiquement par js/common.js -->
             </nav>
             
             <hr class="my-3">
@@ -122,35 +114,37 @@
           <!-- CONSOLE SQL INTERACTIVE -->
           <article class="course-section" id="sql-console">
             <h2><i class="bi bi-terminal-fill text-primary"></i> Atelier Pratique : Console SQL Interactive</h2>
-            <p class="text-muted">Testez vos requêtes SQL en mémoire sur les tables <code>Eleve</code>, <code>Classe</code>, <code>Matiere</code>, <code>Note</code>.</p>
+            <p class="text-muted">Testez vos requêtes SQL en direct dans le navigateur sur la base de données <code>LyceeDB</code> (tables <code>Classe</code>, <code>Eleve</code>, <code>Matiere</code>, <code>Note</code>).</p>
 
             <div class="sql-terminal-card">
               <div class="sql-terminal-header">
                 <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-primary fs-6"><i class="bi bi-database"></i> MySQL In-Memory</span>
+                  <span class="badge bg-primary fs-6"><i class="bi bi-database"></i> MySQL In-Memory (AlaSQL)</span>
                   <span class="text-muted small">Tables : <code>Eleve</code>, <code>Classe</code>, <code>Matiere</code>, <code>Note</code></span>
                 </div>
                 <div class="d-flex gap-2">
-                  <button class="btn btn-sm btn-outline-warning" @click="resetDatabase"><i class="bi bi-arrow-counterclockwise"></i> Reset BD</button>
+                  <button class="btn btn-sm btn-outline-warning" @click="resetDatabase"><i class="bi bi-arrow-counterclockwise"></i> Réinitialiser BD</button>
                   <button class="btn btn-sm btn-primary fw-bold px-3" @click="executeQuery"><i class="bi bi-play-fill"></i> Exécuter</button>
                 </div>
               </div>
 
               <div class="sql-editor-container">
-                <textarea v-model="queryInput" class="sql-input-area" placeholder="Tapez votre requête SQL..." rows="3"></textarea>
+                <pre class="sql-highlight-layer" aria-hidden="true"><code class="language-sql" v-html="highlightedSql"></code></pre>
+                <textarea v-model="queryInput" @input="handleInput" @scroll="syncScroll" @keydown="handleKeyDown" class="sql-input-area" placeholder="Tapez votre requête SQL (ex: SELECT * FROM Eleve;)..." rows="3" spellcheck="false"></textarea>
               </div>
 
               <div class="sql-actions-bar">
                 <div class="sql-quick-queries">
                   <span class="small text-muted align-self-center">Exemples :</span>
                   <button class="btn-sql-pill" @click="setQuery('SELECT * FROM Eleve;')">Tous les élèves</button>
-                  <button class="btn-sql-pill" @click="setQuery('SELECT * FROM Note WHERE note >= 15 ORDER BY note DESC;')">Notes &gt;= 15</button>
-                  <button class="btn-sql-pill" @click="setQuery('SELECT nom, prenom FROM Eleve WHERE nom LIKE \'B%\';')">Nom LIKE 'B%'</button>
+                  <button class="btn-sql-pill" @click="setQuery('SELECT * FROM Eleve WHERE Moyenne >= 14 ORDER BY Moyenne DESC;')">Moyenne &gt;= 14</button>
+                  <button class="btn-sql-pill" @click="setQuery('SELECT Nom, Prenom, DateNais FROM Eleve WHERE Nom LIKE \'B%\';')">Nom LIKE 'B%'</button>
+                  <button class="btn-sql-pill" @click="setQuery('SELECT * FROM Eleve WHERE YEAR(DateNais) = 2008;')">Nés en 2008</button>
                 </div>
                 <div class="d-flex gap-1">
                   <button class="btn btn-sm btn-outline-light py-0 px-2" @click="showTable('Eleve')">Eleve</button>
-                  <button class="btn btn-sm btn-outline-light py-0 px-2" @click="showTable('Note')">Note</button>
                   <button class="btn btn-sm btn-outline-light py-0 px-2" @click="showTable('Classe')">Classe</button>
+                  <button class="btn btn-sm btn-outline-light py-0 px-2" @click="showTable('Note')">Note</button>
                 </div>
               </div>
 
@@ -167,124 +161,321 @@
             </div>
           </article>
 
-          <!-- Chapitre 1 -->
+          <!-- CHAPITRE 1 -->
           <article class="course-section" id="ch1-concepts-bdr">
-            <h2><i class="bi bi-diagram-3-fill text-primary"></i> Chapitre 1 : Concepts Fondamentaux d'une BDR</h2>
+            <h2><i class="bi bi-diagram-3-fill text-primary"></i> Chapitre 1 : Concepts Fondamentaux d'une Base de Données Relationnelle</h2>
             
-            <h3>1. Définition BD et SGBDR</h3>
+            <h3>1. Qu'est-ce qu'une Base de Données (BD) et un SGBD ?</h3>
             <p>
-              Une <strong>Base de Données (BD)</strong> est un ensemble structuré, organisé et non redondant de données stocké pour être interrogé et mis à jour par plusieurs utilisateurs simultanément. Le <strong>SGBDR</strong> (ex. <em>MySQL</em>) gère la création, la manipulation, l'intégrité et la sécurité.
+              Une <strong>Base de Données (BD)</strong> est un ensemble structuré, organisé et non redondant de données, stocké sur un support informatique permanent pour être interrogé et mis à jour par un ou plusieurs utilisateurs simultanément.
+            </p>
+            <p>
+              Le <strong>Système de Gestion de Base de Données (SGBD / SGBDR)</strong> est le logiciel système qui permet de créer, administrer, manipuler et sécuriser la base de données relationnelle (ex. <em>MySQL</em>, Oracle, PostgreSQL).
             </p>
 
-            <h3>2. Vocabulaire du Modèle Relationnel</h3>
-            <!-- Figure Schéma Relationnel -->
+            <div class="row g-3 my-3">
+              <div class="col-md-3">
+                <div class="card card-custom p-3 text-center h-100">
+                  <i class="bi bi-table text-primary fs-3 mb-2"></i>
+                  <h4 class="h6 fw-bold">1. Structuration</h4>
+                  <p class="small text-muted mb-0">Création des tables, des champs et des contraintes d'intégrité.</p>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card card-custom p-3 text-center h-100">
+                  <i class="bi bi-pencil-square text-success fs-3 mb-2"></i>
+                  <h4 class="h6 fw-bold">2. Manipulation</h4>
+                  <p class="small text-muted mb-0">Ajout, modification et suppression rapide des enregistrements.</p>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card card-custom p-3 text-center h-100">
+                  <i class="bi bi-search text-warning fs-3 mb-2"></i>
+                  <h4 class="h6 fw-bold">3. Interrogation</h4>
+                  <p class="small text-muted mb-0">Recherche performante et multicritère par requêtes SQL.</p>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card card-custom p-3 text-center h-100">
+                  <i class="bi bi-shield-check text-danger fs-3 mb-2"></i>
+                  <h4 class="h6 fw-bold">4. Sécurité</h4>
+                  <p class="small text-muted mb-0">Gestion des droits d'accès et garantie de cohérence des données.</p>
+                </div>
+              </div>
+            </div>
+
+            <h3>2. Le Vocabulaire du Modèle Relationnel</h3>
+            
             <figure class="figure-custom my-4">
               <img src="img/04-bd/bd-schema-relationnel.jpg" alt="Schéma Relationnel Normalisé et Clés Étrangères" class="img-fluid rounded-3 shadow-sm border">
               <figcaption class="text-center text-muted small mt-2">
-                <i class="bi bi-database text-primary me-1"></i> <strong>Figure 4.1</strong> : Schéma Relationnel Normalisé (Tables CLASSE & ELEVE, Clés Primaires PK, Clé Étrangère FK et Contraintes).
+                <i class="bi bi-database text-primary me-1"></i> <strong>Figure 4.1</strong> : Modèle Relationnel (Tables CLASSE & ELEVE, Clés Primaires PK, Clé Étrangère FK et Contraintes).
               </figcaption>
             </figure>
 
-            <div class="relational-schema-box">
-              <div class="fw-bold text-muted mb-2">Représentation Textuelle Normalisée :</div>
-              <strong>CLASSE</strong> (<span class="pk-field">CodeCl</span>, NomClasse, Niveau)<br>
-              <strong>ELEVE</strong> (<span class="pk-field">NumEleve</span>, Nom, Prenom, DateNais, Moyenne, <span class="fk-field">CodeCl#</span>)
+            <div class="table-responsive my-3">
+              <table class="table table-custom text-center">
+                <thead>
+                  <tr class="table-primary">
+                    <th>NumEleve (PK)</th>
+                    <th>Nom</th>
+                    <th>Prenom</th>
+                    <th>DateNais</th>
+                    <th>CodeCl# (FK)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>1001</code></td><td>Ben Ali</td><td>Ahmed</td><td>2008-05-14</td><td><code>3SI1</code></td></tr>
+                  <tr><td><code>1002</code></td><td>Trabelsi</td><td>Salma</td><td>2008-11-20</td><td><code>3SI1</code></td></tr>
+                  <tr><td><code>1003</code></td><td>Gharbi</td><td>Karim</td><td>2007-09-03</td><td><code>3SI2</code></td></tr>
+                </tbody>
+              </table>
             </div>
 
             <ul>
-              <li><strong>Table (Relation) :</strong> Structure bidimensionnelle en lignes et colonnes.</li>
-              <li><strong>Champ (Attribut) :</strong> Colonne nommée possédant un type de données.</li>
-              <li><strong>Enregistrement (n-uplet / Ligne) :</strong> Une occurrence unique de données.</li>
-              <li><strong>Clé primaire (<u>Primary Key</u>) :</strong> Identifie de manière unique et non nulle chaque ligne.</li>
-              <li><strong>Clé étrangère (<code>#Foreign Key</code>) :</strong> Champ d'une table fille référençant la clé primaire d'une table mère.</li>
+              <li><strong>Table (ou Relation) :</strong> Tableau bidimensionnel composé de lignes et de colonnes.</li>
+              <li><strong>Champ (ou Attribut / Colonne) :</strong> Plus petite unité d'information nommée possédant un type de données précis (ex. <code>Nom</code>, <code>DateNais</code>).</li>
+              <li><strong>Enregistrement (ou n-uplet / Ligne) :</strong> Occurrence concrète de données représentant une entité (ex. l'élève Ahmed Ben Ali).</li>
+              <li><strong>Clé primaire (<em>Primary Key</em>) :</strong> Champ (ou groupe de champs) identifiant <strong>de manière unique et non nulle</strong> chaque enregistrement (souligné : <u>NumEleve</u>).</li>
+              <li><strong>Clé étrangère (<em>Foreign Key</em>) :</strong> Champ dans une table fille faisant référence à la clé primaire d'une table mère pour établir un lien (suivi du symbole <code>#</code> : <code>CodeCl#</code>).</li>
             </ul>
 
-            <h3 id="ch1-contraintes">3. Les Contraintes d'Intégrité</h3>
-            <div class="table-responsive">
+            <h3>3. Les Relations et Cardinalités entre Tables</h3>
+            <div class="row g-3 my-3">
+              <div class="col-md-4">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-primary"><i class="bi bi-arrow-left-right me-1"></i> 1. Un à Un (1 : 1)</h4>
+                  <p class="small text-muted mb-0">À un enregistrement de A correspond au maximum un enregistrement de B (ex. <em>Citoyen $\leftrightarrow$ Passeport</em>).</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-success"><i class="bi bi-diagram-3 me-1"></i> 2. Un à Plusieurs (1 : N)</h4>
+                  <p class="small text-muted mb-0">À un enregistrement de A correspondent plusieurs de B, mais B n'a qu'un seul A (ex. <em>Classe $(1) \leftrightarrow (N)$ Élèves</em>).</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-warning"><i class="bi bi-shuffle me-1"></i> 3. Plusieurs à Plusieurs (N : N)</h4>
+                  <p class="small text-muted mb-0">Nécessite la création d'une <strong>table intermédiaire</strong> de liaison (ex. <em>Élève $(N) \leftrightarrow (N)$ Matière</em> via la table <code>Note</code>).</p>
+                </div>
+              </div>
+            </div>
+
+            <h3>4. Les Contraintes d'Intégrité</h3>
+            <div class="table-responsive my-3">
               <table class="table table-custom">
-                <thead><tr><th>Type de Contrainte</th><th>Clauses SQL</th><th>Rôle</th></tr></thead>
+                <thead>
+                  <tr><th>Type</th><th>Contrainte</th><th>Rôle et Description</th><th>Exemple SQL</th></tr>
+                </thead>
                 <tbody>
-                  <tr><td><strong>Domaine</strong></td><td><code>NOT NULL</code>, <code>DEFAULT &lt;val&gt;</code>, <code>CHECK (&lt;cond&gt;)</code></td><td>Garantit la validité des valeurs (ex: <code>CHECK (Moyenne BETWEEN 0 AND 20)</code>).</td></tr>
-                  <tr><td><strong>Table</strong></td><td><code>PRIMARY KEY</code>, <code>UNIQUE</code></td><td>Assure l'unicité et interdit les doublons.</td></tr>
-                  <tr><td><strong>Référentielle</strong></td><td><code>FOREIGN KEY ... REFERENCES</code></td><td>Assure la cohérence des liens parents/enfants (<code>ON UPDATE CASCADE</code>, <code>ON DELETE CASCADE</code>).</td></tr>
+                  <tr>
+                    <td rowspan="3"><strong>Domaine</strong></td>
+                    <td><code>NOT NULL</code></td>
+                    <td>Interdit les valeurs nulles (champ obligatoire).</td>
+                    <td><code>Nom VARCHAR(30) NOT NULL</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>DEFAULT &lt;valeur&gt;</code></td>
+                    <td>Attribue une valeur automatique par défaut en cas d'omission.</td>
+                    <td><code>NbPages INT DEFAULT 100</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>CHECK (&lt;condition&gt;)</code></td>
+                    <td>Vérifie la validité arithmétique ou logique de la donnée saisie.</td>
+                    <td><code>CHECK (Moyenne BETWEEN 0 AND 20)</code></td>
+                  </tr>
+                  <tr>
+                    <td rowspan="2"><strong>Table (Entité)</strong></td>
+                    <td><code>PRIMARY KEY</code></td>
+                    <td>Garantit l'unicité et la non-nullité de l'identifiant unique.</td>
+                    <td><code>CONSTRAINT pk_eleve PRIMARY KEY (NumEleve)</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>UNIQUE</code></td>
+                    <td>Interdit les doublons sur une colonne non primaire (ex. CIN, Email).</td>
+                    <td><code>CONSTRAINT unq_cin UNIQUE (CIN)</code></td>
+                  </tr>
+                  <tr>
+                    <td rowspan="3"><strong>Référentielle</strong></td>
+                    <td><code>FOREIGN KEY ... REFERENCES</code></td>
+                    <td>Vérifie que la clé étrangère existe obligatoirement dans la table mère.</td>
+                    <td><code>FOREIGN KEY (CodeCl) REFERENCES CLASSE(CodeCl)</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>ON UPDATE CASCADE</code></td>
+                    <td>Répercute automatiquement les modifications de la clé mère sur les clés filles.</td>
+                    <td><code>ON UPDATE CASCADE</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>ON DELETE CASCADE</code></td>
+                    <td>Supprime automatiquement les lignes filles si la ligne mère parente est supprimée.</td>
+                    <td><code>ON DELETE CASCADE</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>5. Représentation Textuelle (Schéma Relationnel Normalisé)</h3>
+            <div class="relational-schema-box my-3">
+              <div class="fw-bold text-muted mb-2"><i class="bi bi-file-earmark-text me-1"></i> Schéma Relationnel Standard :</div>
+              <strong>CLASSE</strong> (<span class="pk-field">CodeCl</span>, NomClasse, Niveau)<br>
+              <strong>ELEVE</strong> (<span class="pk-field">NumEleve</span>, Nom, Prenom, DateNais, Moyenne, <span class="fk-field">CodeCl#</span>)
+            </div>
+          </article>
+
+          <!-- CHAPITRE 2 -->
+          <article class="course-section" id="ch2-sql-ldd">
+            <h2><i class="bi bi-tools text-warning"></i> Chapitre 2 : Le Langage SQL — Définition des Données (LDD)</h2>
+            
+            <h3>1. Types de Données Standards en SQL</h3>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead><tr><th>Type SQL</th><th>Description</th><th>Exemple d'utilisation</th></tr></thead>
+                <tbody>
+                  <tr><td><code>INT</code></td><td>Nombre entier signé.</td><td><code>NumEleve INT</code>, <code>Niveau INT</code></td></tr>
+                  <tr><td><code>DECIMAL(p, s)</code></td><td>Nombre réel à précision fixe : $p$ chiffres au total, dont $s$ décimales.</td><td><code>Moyenne DECIMAL(4,2)</code> (ex: 15.75)</td></tr>
+                  <tr><td><code>CHAR(n)</code></td><td>Chaîne de caractères de <strong>longueur fixe</strong> $n$.</td><td><code>CodeCl CHAR(5)</code></td></tr>
+                  <tr><td><code>VARCHAR(n)</code></td><td>Chaîne de caractères de <strong>longueur variable</strong> (max $n$).</td><td><code>Nom VARCHAR(30)</code></td></tr>
+                  <tr><td><code>TEXT</code></td><td>Texte long non limité à une taille courte.</td><td><code>Commentaire TEXT</code></td></tr>
+                  <tr><td><code>DATE</code></td><td>Date calendaire au format standard <code>'AAAA-MM-JJ'</code>.</td><td><code>DateNais DATE</code> (ex: '2008-05-14')</td></tr>
+                  <tr><td><code>TIME</code></td><td>Heure au format <code>'HH:MM:SS'</code>.</td><td><code>HeureDebut TIME</code> (ex: '08:30:00')</td></tr>
+                  <tr><td><code>DATETIME</code></td><td>Date et heure combinées <code>'AAAA-MM-JJ HH:MM:SS'</code>.</td><td><code>DateEnvoi DATETIME</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Commandes de Création et Suppression de Base</h3>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-sql">CREATE DATABASE LyceeDB;
+DROP DATABASE LyceeDB;</code></pre>
+            </div>
+
+            <h3>3. Création de Tables avec Contraintes (<code>CREATE TABLE</code>)</h3>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-sql">CREATE TABLE CLASSE (
+    CodeCl VARCHAR(10),
+    NomClasse VARCHAR(30) NOT NULL,
+    Niveau INT,
+    CONSTRAINT pk_classe PRIMARY KEY (CodeCl)
+);
+
+CREATE TABLE ELEVE (
+    NumEleve INT,
+    Nom VARCHAR(30) NOT NULL,
+    Prenom VARCHAR(30) NOT NULL,
+    DateNais DATE,
+    Moyenne DECIMAL(4,2),
+    CodeCl VARCHAR(10) NOT NULL,
+    CONSTRAINT pk_eleve PRIMARY KEY (NumEleve),
+    CONSTRAINT chk_moyenne CHECK (Moyenne BETWEEN 0 AND 20),
+    CONSTRAINT fk_eleve_classe FOREIGN KEY (CodeCl) REFERENCES CLASSE(CodeCl)
+        ON UPDATE CASCADE 
+        ON DELETE CASCADE
+);</code></pre>
+            </div>
+
+            <h3>4. Modification de Structure (<code>ALTER TABLE</code>)</h3>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead><tr><th>Action</th><th>Commande SQL</th></tr></thead>
+                <tbody>
+                  <tr><td>Ajouter une colonne</td><td><code>ALTER TABLE ELEVE ADD Adresse VARCHAR(100);</code></td></tr>
+                  <tr><td>Supprimer une colonne</td><td><code>ALTER TABLE ELEVE DROP Adresse;</code></td></tr>
+                  <tr><td>Modifier le type d'une colonne</td><td><code>ALTER TABLE ELEVE MODIFY Nom VARCHAR(40);</code></td></tr>
+                  <tr><td>Renommer une colonne</td><td><code>ALTER TABLE ELEVE RENAME COLUMN DateNais TO DateNaissance;</code></td></tr>
+                  <tr><td>Ajouter une contrainte</td><td><code>ALTER TABLE ELEVE ADD CONSTRAINT unq_cin UNIQUE (CIN);</code></td></tr>
+                  <tr><td>Supprimer une contrainte</td><td><code>ALTER TABLE ELEVE DROP CONSTRAINT unq_cin;</code></td></tr>
+                  <tr><td>Supprimer une table</td><td><code>DROP TABLE IF EXISTS ELEVE;</code></td></tr>
                 </tbody>
               </table>
             </div>
           </article>
 
-          <!-- Chapitre 2 -->
-          <article class="course-section" id="ch2-sql-ddl">
-            <h2><i class="bi bi-tools text-warning"></i> Chapitre 2 : Le Langage SQL — Définition des Données (LDD)</h2>
+          <!-- CHAPITRE 3 -->
+          <article class="course-section" id="ch3-sql-lmd">
+            <h2><i class="bi bi-code-square text-success"></i> Chapitre 3 : Le Langage SQL — Manipulation &amp; Consultation des Données (LMD)</h2>
             
-            <div class="code-wrapper">
-              <div class="code-header"><span class="code-lang-tag">Création de tables (CREATE TABLE)</span></div>
-              <pre><code class="language-sql">CREATE TABLE CLASSE (
-  CodeCl VARCHAR(10),
-  NomClasse VARCHAR(30) NOT NULL,
-  Niveau INT,
-  CONSTRAINT pk_classe PRIMARY KEY (CodeCl)
-);
+            <h3>1. Insertion de Données (<code>INSERT INTO</code>)</h3>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-sql">INSERT INTO CLASSE (CodeCl, NomClasse, Niveau) 
+VALUES ('3SI1', '3ème Sciences Info 1', 3);
 
-CREATE TABLE ELEVE (
-  NumEleve INT,
-  Nom VARCHAR(30) NOT NULL,
-  Prenom VARCHAR(30) NOT NULL,
-  DateNais DATE,
-  Moyenne DECIMAL(4,2),
-  CodeCl VARCHAR(10) NOT NULL,
-  CONSTRAINT pk_eleve PRIMARY KEY (NumEleve),
-  CONSTRAINT chk_moyenne CHECK (Moyenne BETWEEN 0 AND 20),
-  CONSTRAINT fk_eleve_classe FOREIGN KEY (CodeCl) REFERENCES CLASSE(CodeCl)
-    ON UPDATE CASCADE ON DELETE CASCADE
-);</code></pre>
-            </div>
-
-            <div class="code-wrapper">
-              <div class="code-header"><span class="code-lang-tag">Modification de structure (ALTER TABLE & DROP)</span></div>
-              <pre><code class="language-sql">ALTER TABLE ELEVE ADD Adresse VARCHAR(100);
-ALTER TABLE ELEVE DROP Adresse;
-ALTER TABLE ELEVE MODIFY Nom VARCHAR(40);
-ALTER TABLE ELEVE RENAME COLUMN DateNais TO DateNaissance;
-ALTER TABLE ELEVE ADD CONSTRAINT unq_cin UNIQUE (CIN);
-DROP TABLE IF EXISTS ELEVE;</code></pre>
-            </div>
-          </article>
-
-          <!-- Chapitre 3 -->
-          <article class="course-section" id="ch3-sql-dml">
-            <h2><i class="bi bi-code-square text-success"></i> Chapitre 3 : Le Langage SQL — Manipulation & Consultation (LMD)</h2>
-            
-            <div class="code-wrapper">
-              <div class="code-header"><span class="code-lang-tag">INSERT, UPDATE & DELETE</span></div>
-              <pre><code class="language-sql">-- Insertion
 INSERT INTO ELEVE (NumEleve, Nom, Prenom, DateNais, Moyenne, CodeCl) 
-VALUES (1001, 'Ben Ali', 'Ahmed', '2008-05-14', 15.75, '3SI1');
-
--- Mise à jour
-UPDATE ELEVE SET Moyenne = 16.50 WHERE NumEleve = 1001;
-
--- Suppression
-DELETE FROM ELEVE WHERE NumEleve = 1001;</code></pre>
+VALUES (1001, 'Ben Ali', 'Ahmed', '2008-05-14', 15.75, '3SI1');</code></pre>
             </div>
 
-            <h3 id="ch3-sql-select">Consultation Simple (SELECT Mono-table)</h3>
-            <div class="code-wrapper">
-              <div class="code-header"><span class="code-lang-tag">Filtres, Prédicats et Fonctions de Dates</span></div>
-              <pre><code class="language-sql">-- Recherche d'intervalle et tri
-SELECT * FROM ELEVE WHERE Moyenne BETWEEN 10 AND 20 ORDER BY Moyenne DESC;
+            <h3>2. Mise à Jour de Données (<code>UPDATE</code>)</h3>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-sql">UPDATE ELEVE 
+SET Moyenne = 16.50 
+WHERE NumEleve = 1001;</code></pre>
+            </div>
 
--- Recherche de motif
-SELECT * FROM ELEVE WHERE Nom LIKE 'B%';
+            <h3>3. Suppression de Données (<code>DELETE</code>)</h3>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-sql">DELETE FROM ELEVE 
+WHERE NumEleve = 1001;</code></pre>
+            </div>
 
--- Fonctions sur les dates (YEAR, MONTH, DATEDIFF, NOW)
-SELECT Nom, Prenom, DateNais FROM ELEVE WHERE YEAR(DateNais) = 2008;
-SELECT DATEDIFF(NOW(), DateNais) AS AgeEnJours FROM ELEVE;</code></pre>
+            <h3>4. Consultation des Données (<code>SELECT</code> Mono-table)</h3>
+            <p>Syntaxe générale de la commande d'interrogation :</p>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-sql">SELECT [DISTINCT] col1, col2, ...
+FROM table
+[WHERE condition]
+[ORDER BY col [ASC | DESC]];</code></pre>
+            </div>
+
+            <div class="row g-3 my-3">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-primary"><i class="bi bi-funnel me-1"></i> Opérateurs &amp; Prédicats</h4>
+                  <ul>
+                    <li><code>BETWEEN val1 AND val2</code> : Intervalle inclusif.</li>
+                    <li><code>IN (val1, val2, ...)</code> : Appartenance à une liste.</li>
+                    <li><code>LIKE 'motif'</code> : Recherche textuelle (<code>%</code> = plusieurs caractères, <code>_</code> = un seul).</li>
+                    <li><code>IS NULL</code> / <code>IS NOT NULL</code> : Test de valeur nulle.</li>
+                    <li><code>DISTINCT</code> : Élimination des doublons.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-success"><i class="bi bi-calendar-event me-1"></i> Fonctions de Manipulation de Dates</h4>
+                  <ul>
+                    <li><code>NOW()</code> : Date et heure actuelles du système.</li>
+                    <li><code>DAY(d)</code>, <code>MONTH(d)</code>, <code>YEAR(d)</code> : Extraction jour, mois, année.</li>
+                    <li><code>DATEDIFF(d1, d2)</code> : Différence en jours ($d1 - d2$).</li>
+                    <li><code>ADDDATE(d, INTERVAL n DAY)</code> : Ajoute $n$ jours à la date $d$.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="code-wrapper position-relative my-2">
+              <div class="code-header"><span class="code-lang-tag">Exemples concrets de requêtes SELECT</span></div>
+              <pre><code class="language-sql">-- 1. Recherche d'intervalle et tri décroissant
+SELECT * FROM ELEVE 
+WHERE Moyenne BETWEEN 10 AND 20 
+ORDER BY Moyenne DESC;
+
+-- 2. Recherche de motif (Nom commençant par 'B')
+SELECT Nom, Prenom, Moyenne FROM ELEVE 
+WHERE Nom LIKE 'B%';
+
+-- 3. Filtrage par année et calcul de date
+SELECT Nom, Prenom, DateNais FROM ELEVE 
+WHERE YEAR(DateNais) = 2008;
+
+SELECT NumEleve, DATEDIFF(NOW(), DateNais) AS AgeEnJours 
+FROM ELEVE;</code></pre>
             </div>
           </article>
 
           <!-- Pagination -->
           <div class="course-pagination">
-            <a href="03-web.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Précédent : 03. Développement Web</a>
+            <a href="03-web_js.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Précédent : 03. Développement Web (JS)</a>
             <a href="04-bd-exercices.html" class="pagination-btn bg-primary text-white fw-bold">Passer aux 10 Exercices SQL <i class="bi bi-pencil-square ms-1"></i></a>
           </div>
 
@@ -300,7 +491,7 @@ SELECT DATEDIFF(NOW(), DateNais) AS AgeEnJours FROM ELEVE;</code></pre>
       <div class="modal-content search-modal-content">
         <div class="search-input-group">
           <i class="bi bi-search text-muted fs-4"></i>
-          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher une notion...">
+          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher une notion SQL...">
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
         </div>
         <div id="search-results-list" class="search-results-list"></div>
@@ -314,7 +505,7 @@ SELECT DATEDIFF(NOW(), DateNais) AS AgeEnJours FROM ELEVE;</code></pre>
   <!-- Pied de page -->
   <footer class="footer-custom">
     <div class="container text-center">
-      <p class="small text-muted mb-0">3STI &bull; Bases de Données Relationnelles & SQL (Cours) &bull; Programme Officiel 2024-2025</p>
+      <p class="small text-muted mb-0">3STI &bull; Bases de Données Relationnelles &amp; SQL (Cours) &bull; Programme Officiel 2024-2025</p>
     </div>
   </footer>
 

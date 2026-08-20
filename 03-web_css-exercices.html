@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Exercices CSS3 Corrigés | 3STI</title>
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun -->
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> SE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="03-web.html"><i class="bi bi-code-slash"></i> Web</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> BDR</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper" id="web-app">
+    <div class="container">
+      
+      <!-- Fil d'Ariane & En-tête -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item"><a href="03-web_css.html" class="text-decoration-none">03. Développement Web (CSS3)</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Exercices CSS3 Corrigés</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <span class="badge-domain badge-web mb-2">
+            <i class="bi bi-palette-fill"></i> Exercices Pratiques &bull; CSS3
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">03. Exercices &amp; Ateliers CSS3</h1>
+          <p class="text-muted mb-0">Évaluation théorique (QCM 20 questions, associations, calcul du Box Model, détection d'erreurs, vrai/faux) et 10 ateliers pratiques CSS3 intégralement corrigés.</p>
+        </div>
+
+        <!-- Boutons de Bascule Cours / Exercices -->
+        <div class="btn-group p-1 bg-body-tertiary rounded-pill border">
+          <a href="03-web_css.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
+            <i class="bi bi-journal-text me-1"></i> Cours CSS3
+          </a>
+          <a href="03-web_css-exercices.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">
+            <i class="bi bi-pencil-square me-1"></i> Exercices CSS3
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout 2 Colonnes -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire des Exercices
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli automatiquement -->
+            </nav>
+            
+            <hr class="my-3">
+            <div class="p-3 bg-body-tertiary rounded-3 text-center">
+              <div class="small fw-bold text-muted mb-2">Besoin d'un rappel ?</div>
+              <a href="03-web_css.html" class="btn btn-sm btn-outline-primary w-100 fw-bold">
+                <i class="bi bi-journal-text me-1"></i> Relire le Cours CSS3
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu des Exercices -->
+        <div class="col-lg-9 course-content">
+          
+          <!-- SÉLECTEUR DE SOUS-MODULE D'EXERCICES (HTML5 / CSS3 / JS) -->
+          <div class="d-flex align-items-center justify-content-between p-3 mb-4 bg-body-tertiary border rounded-4 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill"><i class="bi bi-filetype-css me-1"></i> Exercices 2 : CSS3</span>
+              <span class="text-muted small d-none d-md-inline">&bull; Sélecteurs, Modèle de Boîte, Positionnement, Transitions & Animations</span>
+            </div>
+            <div class="btn-group">
+              <a href="03-web-exercices.html" class="btn btn-sm btn-outline-danger"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
+              <a href="03-web_css-exercices.html" class="btn btn-sm btn-primary active fw-bold"><i class="bi bi-filetype-css me-1"></i> 2. CSS3</a>
+              <a href="03-web_js-exercices.html" class="btn btn-sm btn-outline-warning text-dark"><i class="bi bi-filetype-js me-1"></i> 3. JavaScript</a>
+            </div>
+          </div>
+
+          <!-- PARTIE 2 : EXERCICES THÉORIQUES -->
+          <article class="course-section" id="ex-theorie-css3">
+            <h2><i class="bi bi-patch-question-fill text-primary"></i> Partie 1 : Exercices Théoriques CSS3</h2>
+
+            <div class="accordion" id="accordionTheorieCSS">
+              
+              <!-- Exercice 1 : QCM -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieQCMCSS">
+                    <span class="badge bg-primary me-2">QCM</span> Exercice 1 : Questionnaire à Choix Multiple (20 Questions)
+                  </button>
+                </h3>
+                <div id="theorieQCMCSS" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <ol class="list-group list-group-numbered mb-3">
+                      <li class="list-group-item">
+                        <strong>Quelle balise HTML permet de lier une feuille de style CSS externe ?</strong><br>
+                        A. <code>&lt;script&gt;</code> | B. <code>&lt;style&gt;</code> | <strong class="text-success">C. <code>&lt;link&gt;</code></strong> | D. <code>&lt;css&gt;</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quel sélecteur cible tous les éléments <code>&lt;h2&gt;</code> ayant la classe <code>.titre</code> ?</strong><br>
+                        A. <code>h2 #titre</code> | <strong class="text-success">B. <code>h2.titre</code></strong> | C. <code>h2 &gt; .titre</code> | D. <code>h2, .titre</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle propriété CSS permet de transformer un texte entièrement en lettres majuscules ?</strong><br>
+                        A. <code>text-style: uppercase;</code> | <strong class="text-success">B. <code>text-transform: uppercase;</code></strong> | C. <code>font-weight: bold;</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle est la super-propriété correcte combinant la mise en forme du texte ?</strong><br>
+                        A. <code>text</code> | <strong class="text-success">B. <code>font</code></strong> | C. <code>style</code> | D. <code>typography</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle règle permet d'appliquer une couleur de fond semi-transparente noire ?</strong><br>
+                        A. <code>background-color: rgb(0, 0, 0);</code> | <strong class="text-success">B. <code>background-color: rgba(0, 0, 0, 0.5);</code></strong> | C. <code>#000000</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle propriété fusionne les bordures doubles d'un tableau en une ligne simple ?</strong><br>
+                        A. <code>border-style: collapse;</code> | <strong class="text-success">B. <code>border-collapse: collapse;</code></strong> | C. <code>table-layout: fixed;</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Pour créer un cercle parfait à partir d'un bloc carré de 100x100px, on applique :</strong><br>
+                        A. <code>border-radius: 10px;</code> | <strong class="text-success">B. <code>border-radius: 50%;</code></strong> | C. <code>border: round;</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle marge désigne l'espace interne situé entre le contenu d'un élément et sa bordure ?</strong><br>
+                        A. <code>margin</code> | <strong class="text-success">B. <code>padding</code></strong> | C. <code>border-spacing</code> | D. <code>outline</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle valeur de <code>display</code> permet à des éléments de s'aligner sur la ligne tout en acceptant des dimensions ?</strong><br>
+                        A. <code>inline</code> | B. <code>block</code> | <strong class="text-success">C. <code>inline-block</code></strong> | D. <code>table-row</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Un élément avec <code>position: fixed</code> est positionné par rapport à :</strong><br>
+                        A. Son parent | <strong class="text-success">B. La fenêtre du navigateur (viewport) et ne bouge pas au défilement</strong>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Pour centrer horizontalement un bloc de largeur fixe <code>width: 600px;</code>, on utilise :</strong><br>
+                        A. <code>text-align: center;</code> | <strong class="text-success">B. <code>margin: 0 auto;</code></strong> | C. <code>float: center;</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quel filtre CSS transforme une image en niveaux de gris (noir et blanc) ?</strong><br>
+                        A. <code>filter: blur(10px);</code> | <strong class="text-success">B. <code>filter: grayscale(100%);</code></strong> | C. <code>filter: invert(100%);</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle propriété spécifie le comportement du contenu lorsqu'il dépasse de la boîte ?</strong><br>
+                        A. <code>display</code> | <strong class="text-success">B. <code>overflow</code></strong> | C. <code>float</code> | D. <code>visibility</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle règle de transition permet de modifier toutes les propriétés fluides en 0.5 seconde ?</strong><br>
+                        <strong class="text-success">A. <code>transition: all 0.5s;</code></strong> | B. <code>animation: transition 0.5s;</code> | C. <code>transform: duration 0.5s;</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle directive CSS déclare les étapes clés d'une séquence d'animation ?</strong><br>
+                        A. <code>@media</code> | <strong class="text-success">B. <code>@keyframes</code></strong> | C. <code>@import</code> | D. <code>@charset</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Pour qu'une animation se répète indéfiniment sans s'arrêter, on utilise :</strong><br>
+                        A. <code>animation-iteration-count: loop;</code> | <strong class="text-success">B. <code>animation-iteration-count: infinite;</code></strong>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Dans <code>text-shadow: 3px 4px 5px #333;</code>, le nombre <code>5px</code> correspond à :</strong><br>
+                        A. Le décalage X | B. Le décalage Y | <strong class="text-success">C. Le rayon de flou de l'ombre</strong>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Pour masquer les puces standard d'une liste non ordonnée <code>&lt;ul&gt;</code>, on utilise :</strong><br>
+                        <strong class="text-success">A. <code>list-style-type: none;</code></strong> | B. <code>list-style-position: hidden;</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle position est requise sur le conteneur parent pour positionner un enfant en <code>position: absolute</code> par rapport à lui ?</strong><br>
+                        A. <code>static</code> | <strong class="text-success">B. <code>relative</code> (ou toute position non-static)</strong>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>L'unité de mesure recommandée avec le pixel (<code>px</code>) dans le programme officiel est :</strong><br>
+                        A. Le centimètre (<code>cm</code>) | <strong class="text-success">B. Le pourcentage (<code>%</code>)</strong> | C. Le pouce (<code>in</code>)
+                      </li>
+                    </ol>
+
+                    <div class="p-3 bg-success-subtle border border-success rounded-3">
+                      <strong><i class="bi bi-check-circle-fill text-success me-1"></i> Grille de correction du QCM :</strong><br>
+                      <code>1:C | 2:B | 3:B | 4:B | 5:B | 6:B | 7:B | 8:B | 9:C | 10:B | 11:B | 12:B | 13:B | 14:A | 15:B | 16:B | 17:C | 18:A | 19:B | 20:B</code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 2 : Associations -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieAssocCSS">
+                    <span class="badge bg-primary me-2">Associations</span> Exercice 2 : Exercices d'Association par Correspondance
+                  </button>
+                </h3>
+                <div id="theorieAssocCSS" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <h5 class="fw-bold">Association A : Propriétés et Rôles</h5>
+                    <div class="table-responsive my-2">
+                      <table class="table table-custom">
+                        <thead><tr><th>Propriété</th><th>Effet produit</th></tr></thead>
+                        <tbody>
+                          <tr><td><strong>1. <code>border-radius</code></strong></td><td>Arrondit les angles d'une boîte ou d'une image. (1 &rarr; a)</td></tr>
+                          <tr><td><strong>2. <code>box-shadow</code></strong></td><td>Génère une ombre portée autour de la boîte d'un élément. (2 &rarr; c)</td></tr>
+                          <tr><td><strong>3. <code>opacity</code></strong></td><td>Ajuste le niveau de transparence global d'un élément. (3 &rarr; b)</td></tr>
+                          <tr><td><strong>4. <code>text-align</code></strong></td><td>Définit l'alignement horizontal du texte. (4 &rarr; d)</td></tr>
+                          <tr><td><strong>5. <code>table-layout</code></strong></td><td>Détermine l'algorithme d'agencement des cellules d'un tableau. (5 &rarr; e)</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <h5 class="fw-bold mt-4">Association B : Types de Positionnement</h5>
+                    <div class="table-responsive my-2">
+                      <table class="table table-custom">
+                        <thead><tr><th>Position</th><th>Comportement</th></tr></thead>
+                        <tbody>
+                          <tr><td><strong>1. <code>static</code></strong></td><td>Position par défaut dans le flux normal du document. (1 &rarr; b)</td></tr>
+                          <tr><td><strong>2. <code>relative</code></strong></td><td>Se décale par rapport à son emplacement initial sans libérer sa place. (2 &rarr; c)</td></tr>
+                          <tr><td><strong>3. <code>absolute</code></strong></td><td>Se place précisément par rapport à son conteneur parent positionné. (3 &rarr; d)</td></tr>
+                          <tr><td><strong>4. <code>fixed</code></strong></td><td>Reste solidaire de l'écran lors du défilement. (4 &rarr; a)</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 3 : Calcul du Box Model -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieBoxModel">
+                    <span class="badge bg-warning text-dark me-2">Calcul</span> Exercice 3 : Interprétation et Calcul du Modèle de Boîte
+                  </button>
+                </h3>
+                <div id="theorieBoxModel" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <pre><code class="language-css">div.boite {
+    width: 350px;
+    height: 120px;
+    padding: 15px 25px;
+    border: 5px solid #007bff;
+    margin: 20px auto;
+}</code></pre>
+                    <div class="p-3 bg-body-tertiary rounded-3 border">
+                      <strong>Calculs détaillés :</strong>
+                      <ul>
+                        <li><strong>Padding :</strong> Haut/Bas = 15px | Gauche/Droite = 25px.</li>
+                        <li><strong>Largeur totale :</strong> <code>width + 2 &times; padding_G/D + 2 &times; border</code> = <code>350 + (2 &times; 25) + (2 &times; 5)</code> = <strong>410 px</strong>.</li>
+                        <li><strong>Hauteur totale :</strong> <code>height + 2 &times; padding_H/B + 2 &times; border</code> = <code>120 + (2 &times; 15) + (2 &times; 5)</code> = <strong>160 px</strong>.</li>
+                        <li><strong>Rôle de <code>auto</code> :</strong> Répartit équitablement l'espace disponible à gauche et à droite pour <strong>centrer horizontalement</strong> le bloc.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 4 : Détection d'erreurs -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieErreursCSS">
+                    <span class="badge bg-danger me-2">Débogage</span> Exercice 4 : Détection et Correction d'Anomalies CSS3
+                  </button>
+                </h3>
+                <div id="theorieErreursCSS" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>Soit le fragment CSS contenant 5 anomalies :</p>
+                    <pre><code class="language-css">h1 { font-color: #003366; font-size: 24; }
+.carte { background: url(images/fond.jpg) no-repeat; border-radius: 10px 10px; box-shadow: 5px 5px #888888; }
+@keyframes clignote { 0% { opacity = 1; } 100% { opacity = 0; } }</code></pre>
+                    <div class="p-3 bg-danger-subtle border border-danger rounded-3">
+                      <strong>Corrigé des 5 anomalies :</strong>
+                      <ol class="mb-0">
+                        <li><code>font-color</code> n'existe pas en CSS : il faut écrire <code>color: #003366;</code>.</li>
+                        <li>L'unité est obligatoire sur la taille : <code>font-size: 24px;</code> (et non 24 seul).</li>
+                        <li>Rayon de flou manquant dans <code>box-shadow</code> : <code>box-shadow: 5px 5px 10px #888888;</code>.</li>
+                        <li>Dans <code>@keyframes</code>, l'affectation se fait avec deux-points <code>:</code> et non le signe égal <code>=</code> : <code>opacity: 1;</code>.</li>
+                        <li><code>border-radius: 10px;</code> suffit pour 4 coins identiques.</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 5 : Vrai / Faux -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieVraiFauxCSS">
+                    <span class="badge bg-secondary me-2">Vrai / Faux</span> Exercice 5 : Questions d'Évaluation Vrai / Faux
+                  </button>
+                </h3>
+                <div id="theorieVraiFauxCSS" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <ol class="list-group list-group-numbered">
+                      <li class="list-group-item">
+                        <strong>Un élément configuré avec <code>display: inline;</code> peut recevoir une largeur fixe <code>width: 200px;</code>.</strong><br>
+                        <span class="text-danger fw-bold">Faux.</span> Les éléments en ligne ignorent <code>width</code> et <code>height</code>. Il faut utiliser <code>inline-block</code> ou <code>block</code>.
+                      </li>
+                      <li class="list-group-item">
+                        <strong>La propriété <code>border-collapse: collapse;</code> s'applique directement aux balises <code>&lt;td&gt;</code>.</strong><br>
+                        <span class="text-danger fw-bold">Faux.</span> Elle s'applique au conteneur principal <code>&lt;table&gt;</code>.
+                      </li>
+                      <li class="list-group-item">
+                        <strong>La super-propriété <code>font</code> permet de déclarer à la fois la taille et la famille de police.</strong><br>
+                        <span class="text-success fw-bold">Vrai.</span> Exemple : <code>font: 14px Arial, sans-serif;</code>.
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Une transition CSS (<code>transition</code>) s'exécute en boucle infinie sans aucune intervention.</strong><br>
+                        <span class="text-danger fw-bold">Faux.</span> C'est le rôle des animations <code>@keyframes</code>. Une transition exige un changement d'état (ex: <code>:hover</code>).
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Le sélecteur <code>p, .astuce</code> cible uniquement les paragraphes qui possèdent la classe <code>.astuce</code>.</strong><br>
+                        <span class="text-danger fw-bold">Faux.</span> La virgule est un séparateur de groupe (tous les p ET tous les .astuce). Pour cibler le paragraphe avec la classe, on écrit <code>p.astuce</code>.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- PARTIE 3 : 10 ATELIERS PRATIQUES -->
+          <article class="course-section" id="ex-ateliers-css3">
+            <h2><i class="bi bi-tools text-success"></i> Partie 2 : 10 Ateliers Pratiques CSS3 Corrigés</h2>
+
+            <div class="accordion" id="accordionAteliersCSS">
+              
+              <!-- Atelier 1 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt1">Atelier 1 : Typographie Élégante et Hiérarchie Visuelle</button></h3>
+                <div id="cssAt1" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Mettre en forme un article avec <code>font</code>, <code>text-transform</code>, <code>text-shadow</code> et <code>text-align</code>.</p>
+                  <pre><code class="language-css">body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #2c3e50;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 28px;
+    text-transform: uppercase;
+    text-align: center;
+    color: #1a5276;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    font-size: 20px;
+    color: #2980b9;
+    border-bottom: 2px solid #2980b9;
+    padding-bottom: 5px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+p.introduction {
+    font-style: italic;
+    font-weight: bold;
+    color: #34495e;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 2 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt2">Atelier 2 : Arrière-plans Dégradés et Images de Fond</button></h3>
+                <div id="cssAt2" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Bannière avec dégradé linéaire combiné à une image avec <code>background-size: cover</code>.</p>
+                  <pre><code class="language-css">.banniere-accueil {
+    width: 100%;
+    height: 220px;
+    background-color: #007bff;
+    background-image: linear-gradient(to right, rgba(0, 123, 255, 0.8), rgba(0, 198, 255, 0.8)), url('fond_tech.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 8px;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 3 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt3">Atelier 3 : Cartes de Présentation avec Ombres et Coins Arrondis</button></h3>
+                <div id="cssAt3" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Styliser des cartes avec <code>border-radius</code> et <code>box-shadow</code>.</p>
+                  <pre><code class="language-css">.carte-composant {
+    width: 280px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px;
+    display: inline-block;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    vertical-align: top;
+}
+
+.carte-composant img {
+    width: 100%;
+    height: 160px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.carte-composant h3 {
+    color: #333333;
+    margin-top: 10px;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 4 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt4">Atelier 4 : Tableaux Professionnels avec border-collapse</button></h3>
+                <div id="cssAt4" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Mettre en forme un tableau avec fusion de bordures et effet de survol <code>:hover</code> sur les lignes.</p>
+                  <pre><code class="language-css">table.tableau-notes {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+table.tableau-notes caption {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+table.tableau-notes th, 
+table.tableau-notes td {
+    padding: 12px 15px;
+    border: 1px solid #dddddd;
+}
+
+table.tableau-notes thead tr {
+    background-color: #007bff;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+table.tableau-notes tbody tr:hover {
+    background-color: #f1f7ff;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 5 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt5">Atelier 5 : Menu de Navigation Horizontal (display: inline-block)</button></h3>
+                <div id="cssAt5" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Transformer une liste <code>&lt;ul&gt;</code> en barre de navigation moderne sans puces.</p>
+                  <pre><code class="language-css">nav.menu-principal {
+    background-color: #1a252f;
+    padding: 10px 0;
+    text-align: center;
+}
+
+nav.menu-principal ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav.menu-principal li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+nav.menu-principal a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+nav.menu-principal a:hover {
+    background-color: #34495e;
+    color: #3498db;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 6 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt6">Atelier 6 : Positionnement Absolu dans un Conteneur Relatif</button></h3>
+                <div id="cssAt6" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Vignette produit avec badge d'état fixé dans le coin supérieur droit.</p>
+                  <pre><code class="language-css">.vignette-produit {
+    position: relative; /* Référentiel pour l'enfant */
+    width: 250px;
+    height: 200px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.badge-statut {
+    position: absolute; /* Positionné par rapport à .vignette-produit */
+    top: 10px;
+    right: 10px;
+    background-color: #28a745;
+    color: #ffffff;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 7 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt7">Atelier 7 : En-tête Fixe et Bouton d'Aide Flottant (position: fixed)</button></h3>
+                <div id="cssAt7" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> En-tête en haut d'écran et bouton rond d'assistance en bas à droite fixes lors du défilement.</p>
+                  <pre><code class="language-css">/* Barre supérieure fixée en haut */
+header.entete-fixe {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #2c3e50;
+    color: white;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Bouton flottant en bas à droite */
+.bouton-flottant {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 999;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 8 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt8">Atelier 8 : Mise en Page par Flottement et Débordement (overflow: auto)</button></h3>
+                <div id="cssAt8" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Agencer 2 colonnes avec <code>float: left</code> / <code>float: right</code> et conteneur <code>overflow: auto</code>.</p>
+                  <pre><code class="language-css">.conteneur-colonnes {
+    width: 95%;
+    margin: 20px auto;
+    overflow: auto; /* Empêche l'effondrement du conteneur parent */
+    border: 1px solid #dcdcdc;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.colonne-principale {
+    width: 68%;
+    float: left;
+    background-color: #ffffff;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.colonne-laterale {
+    width: 28%;
+    float: right;
+    background-color: #edf2f7;
+    padding: 15px;
+    box-sizing: border-box;
+    border-radius: 6px;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 9 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt9">Atelier 9 : Boutons Interactifs avec Transitions Fluides</button></h3>
+                <div id="cssAt9" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Créer des boutons avec transition de couleur et d'élévation au survol.</p>
+                  <pre><code class="language-css">.btn-action {
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    /* Transition fluide sur toutes les propriétés */
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-action:hover {
+    background-color: #0056b3;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    opacity: 0.9;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 10 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cssAt10">Atelier 10 : Projet d'Animation Complète avec @keyframes</button></h3>
+                <div id="cssAt10" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Animation d'un voyant LED pulsant pour indiquer l'état d'un capteur IoT.</p>
+                  <pre><code class="language-css">/* Définition de la pulsation d'alerte */
+@keyframes pulsation-capteur {
+    0% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+        opacity: 1;
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(40, 167, 69, 0);
+        opacity: 0.8;
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+        opacity: 1;
+    }
+}
+
+/* Style du voyant LED circulaire */
+.indicateur-led {
+    width: 24px;
+    height: 24px;
+    background-color: #28a745;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+    /* Application de l'animation */
+    animation-name: pulsation-capteur;
+    animation-duration: 1.5s;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+}
+
+/* Boîtier du capteur */
+.boitier-sensor {
+    width: 300px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+}</code></pre>
+                </div></div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- Pagination -->
+          <div class="course-pagination">
+            <a href="03-web_css.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Revenir au Cours CSS3</a>
+            <a href="03-web_js-exercices.html" class="pagination-btn bg-warning text-dark fw-bold">Passer aux Exercices JavaScript <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content search-modal-content">
+        <div class="search-input-group">
+          <i class="bi bi-search text-muted fs-4"></i>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher un exercice CSS3...">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton Retour en Haut -->
+  <button id="btn-back-to-top" class="btn-back-to-top" title="Retour en haut"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <p class="small text-muted mb-0">3STI &bull; Exercices &amp; Ateliers CSS3 &bull; Programme Officiel 2024-2025</p>
+    </div>
+  </footer>
+
+  <!-- Scripts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/css.min.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

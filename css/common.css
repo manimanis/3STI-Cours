@@ -245,29 +245,133 @@ code, pre, kbd, samp {
   z-index: 2;
 }
 
-/* Figures Pédagogiques Illustrées */
-.figure-custom {
+/* Figures Pédagogiques Illustrées & Lightbox */
+.figure-custom, .course-content figure {
   display: block;
   text-align: center;
+  position: relative;
+  cursor: zoom-in;
 }
 
-.figure-custom img {
+.figure-custom img, .course-content figure img, .course-content img:not(.no-lightbox) {
   max-width: 100%;
   height: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: zoom-in;
 }
 
-.figure-custom img:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+.figure-custom:hover img, .course-content figure:hover img {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(59, 130, 246, 0.25);
+  border-color: var(--brand-primary);
 }
 
-.figure-custom figcaption {
+.figure-custom figcaption, .course-content figure figcaption {
   font-weight: 500;
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
+  transition: color 0.2s ease;
+}
+
+/* Badge indicateur de zoom au survol */
+.lightbox-zoom-hint {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #38bdf8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.figure-custom:hover .lightbox-zoom-hint, .course-content figure:hover .lightbox-zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Styles de la Modale Lightbox Plein Écran */
+.modal-lightbox .modal-dialog {
+  max-width: 92vw;
+  margin: 1.5rem auto;
+}
+
+.modal-lightbox .modal-content {
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+.modal-lightbox .modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.9rem 1.4rem;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.modal-lightbox .modal-body {
+  padding: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #080c16;
+  min-height: 250px;
+  max-height: 80vh;
+  overflow: auto;
+}
+
+.modal-lightbox .lightbox-img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  transition: transform 0.3s ease;
+}
+
+.modal-lightbox .modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.9rem 1.5rem;
+  background: rgba(15, 23, 42, 0.92);
+  color: #cbd5e1;
+}
+
+.modal-lightbox .modal-footer #lightboxCaption,
+.modal-lightbox .modal-footer .lightbox-caption {
+  color: #cbd5e1 !important;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.modal-lightbox .modal-footer #lightboxCaption strong,
+.modal-lightbox .modal-footer #lightboxCaption b {
+  color: #f8fafc !important;
+  font-weight: 700;
+}
+
+.modal-lightbox .modal-footer #lightboxCaption .text-muted {
+  color: #cbd5e1 !important;
+}
+
+.modal-lightbox .modal-footer #lightboxCaption i {
+  color: #38bdf8 !important;
 }
 
 /* Boutons d'aperçu d'OS avec modal */

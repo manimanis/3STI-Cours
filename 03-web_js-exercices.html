@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Exercices JavaScript Corrigés | 3STI</title>
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun -->
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> SE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="03-web.html"><i class="bi bi-code-slash"></i> Web</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> BDR</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper" id="web-app">
+    <div class="container">
+      
+      <!-- Fil d'Ariane & En-tête -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item"><a href="03-web_js.html" class="text-decoration-none">03. Développement Web (JS)</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Exercices JavaScript Corrigés</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <span class="badge-domain badge-web mb-2">
+            <i class="bi bi-filetype-js"></i> Exercices Pratiques &bull; JavaScript
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">03. Exercices &amp; Ateliers JavaScript</h1>
+          <p class="text-muted mb-0">Évaluation théorique (QCM 20 questions, associations, trace d'exécution, détection d'erreurs, vrai/faux) et 10 ateliers pratiques JS intégralement corrigés.</p>
+        </div>
+
+        <!-- Boutons de Bascule Cours / Exercices -->
+        <div class="btn-group p-1 bg-body-tertiary rounded-pill border">
+          <a href="03-web_js.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
+            <i class="bi bi-journal-text me-1"></i> Cours JS
+          </a>
+          <a href="03-web_js-exercices.html" class="btn btn-sm btn-warning text-dark rounded-pill px-3 fw-bold">
+            <i class="bi bi-pencil-square me-1"></i> Exercices JS
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout 2 Colonnes -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire des Exercices
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli automatiquement -->
+            </nav>
+            
+            <hr class="my-3">
+            <div class="p-3 bg-body-tertiary rounded-3 text-center">
+              <div class="small fw-bold text-muted mb-2">Besoin d'un rappel ?</div>
+              <a href="03-web_js.html" class="btn btn-sm btn-outline-warning w-100 fw-bold text-dark">
+                <i class="bi bi-journal-text me-1"></i> Relire le Cours JS
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu des Exercices -->
+        <div class="col-lg-9 course-content">
+          
+          <!-- SÉLECTEUR DE SOUS-MODULE D'EXERCICES (HTML5 / CSS3 / JS) -->
+          <div class="d-flex align-items-center justify-content-between p-3 mb-4 bg-body-tertiary border rounded-4 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-warning text-dark fs-6 px-3 py-2 rounded-pill"><i class="bi bi-filetype-js me-1"></i> Exercices 3 : JavaScript</span>
+              <span class="text-muted small d-none d-md-inline">&bull; Objets String/Math/Date/Array, DOM, Événements & Validation Formulaire</span>
+            </div>
+            <div class="btn-group">
+              <a href="03-web-exercices.html" class="btn btn-sm btn-outline-danger"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
+              <a href="03-web_css-exercices.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-filetype-css me-1"></i> 2. CSS3</a>
+              <a href="03-web_js-exercices.html" class="btn btn-sm btn-warning text-dark active fw-bold"><i class="bi bi-filetype-js me-1"></i> 3. JavaScript</a>
+            </div>
+          </div>
+
+          <!-- PARTIE 2 : EXERCICES THÉORIQUES -->
+          <article class="course-section" id="ex-theorie-js">
+            <h2><i class="bi bi-patch-question-fill text-warning"></i> Partie 1 : Exercices Théoriques JavaScript</h2>
+
+            <div class="accordion" id="accordionTheorieJS">
+              
+              <!-- Exercice 1 : QCM -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieQCMJS">
+                    <span class="badge bg-warning text-dark me-2">QCM</span> Exercice 1 : Questionnaire à Choix Multiple (20 Questions)
+                  </button>
+                </h3>
+                <div id="theorieQCMJS" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <ol class="list-group list-group-numbered mb-3">
+                      <li class="list-group-item">
+                        <strong>Quel mot-clé permet de déclarer une variable locale modifiable dans un bloc ?</strong><br>
+                        A. <code>var</code> | <strong class="text-success">B. <code>let</code></strong> | C. <code>const</code> | D. <code>dim</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Que renvoie l'instruction <code>typeof 18.5</code> en JavaScript ?</strong><br>
+                        A. <code>"float"</code> | <strong class="text-success">B. <code>"number"</code></strong> | C. <code>"integer"</code> | D. <code>"real"</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle méthode permet d'afficher une boîte de dialogue avec zone de saisie ?</strong><br>
+                        A. <code>alert()</code> | B. <code>confirm()</code> | <strong class="text-success">C. <code>prompt()</code></strong> | D. <code>input()</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle méthode sélectionne un élément HTML à partir de son attribut <code>id</code> ?</strong><br>
+                        A. <code>document.queryId()</code> | B. <code>document.selectElement()</code> | <strong class="text-success">C. <code>document.getElementById()</code></strong>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Que renvoie <code>isNaN("2026")</code> ?</strong><br>
+                        A. <code>true</code> | <strong class="text-success">B. <code>false</code></strong> | C. <code>NaN</code> | D. <code>undefined</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle instruction convertit la chaîne <code>"15.75"</code> en un nombre réel ?</strong><br>
+                        A. <code>Integer("15.75")</code> | <strong class="text-success">B. <code>parseFloat("15.75")</code></strong> | C. <code>toInt("15.75")</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Soit <code>let mot = "Programmation";</code>. Que vaut <code>mot.substring(3, 7)</code> ?</strong><br>
+                        <strong class="text-success">A. <code>"gram"</code></strong> | B. <code>"gramm"</code> | C. <code>"ogra"</code> | D. <code>"rog"</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle méthode supprime les espaces superflus au début et à la fin d'une chaîne ?</strong><br>
+                        A. <code>strip()</code> | <strong class="text-success">B. <code>trim()</code></strong> | C. <code>clean()</code> | D. <code>deleteSpaces()</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle est la valeur de <code>Math.trunc(8.95)</code> ?</strong><br>
+                        A. <code>9</code> | <strong class="text-success">B. <code>8</code></strong> | C. <code>8.9</code> | D. <code>0</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>L'expression <code>Math.random()</code> génère un nombre réel dans l'intervalle :</strong><br>
+                        A. [0, 100] | B. [1, 10] | <strong class="text-success">C. [0, 1[</strong> | D. ]0, 1]
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Pour obtenir le jour du mois (1 à 31) d'un objet Date <code>d</code>, on utilise :</strong><br>
+                        A. <code>d.getDay()</code> | <strong class="text-success">B. <code>d.getDate()</code></strong> | C. <code>d.getMonth()</code> | D. <code>d.getYear()</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Que renvoie la méthode <code>d.getMonth()</code> pour le mois de Janvier ?</strong><br>
+                        A. <code>1</code> | <strong class="text-success">B. <code>0</code></strong> | C. <code>"Janvier"</code> | D. <code>-1</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle propriété retourne le nombre total d'éléments dans un tableau <code>tab</code> ?</strong><br>
+                        A. <code>tab.size</code> | B. <code>tab.count</code> | <strong class="text-success">C. <code>tab.length</code></strong> | D. <code>tab.total</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Comment vérifier si une case à cocher <code>#cgu</code> est actuellement cochée ?</strong><br>
+                        A. <code>.selected == true</code> | <strong class="text-success">B. <code>document.getElementById("cgu").checked == true</code></strong>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle instruction permet de récupérer l'indice de l'option choisie dans un <code>&lt;select&gt;</code> ?</strong><br>
+                        <strong class="text-success">A. <code>select.selectedIndex</code></strong> | B. <code>select.currentIndex</code> | C. <code>select.valueIndex</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle propriété modifie le texte balisé entre <code>&lt;span id="msg"&gt;&lt;/span&gt;</code> ?</strong><br>
+                        A. <code>.value</code> | <strong class="text-success">B. <code>.innerHTML</code></strong> | C. <code>.content</code> | D. <code>.style</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Dans une structure <code>switch</code>, quel mot-clé permet d'interrompre l'exécution et sortir ?</strong><br>
+                        A. <code>stop</code> | <strong class="text-success">B. <code>break</code></strong> | C. <code>exit</code> | D. <code>return</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle sera la valeur de <code>x</code> après <code>let x = 10 % 3;</code> ?</strong><br>
+                        A. <code>3</code> | <strong class="text-success">B. <code>1</code></strong> | C. <code>0</code> | D. <code>3.33</code>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Quelle instruction colore en vert le texte d'un paragraphe <code>#info</code> ?</strong><br>
+                        A. <code>.color = "green"</code> | <strong class="text-success">B. <code>document.getElementById("info").style.color = "green";</code></strong>
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Que vaut <code>String.fromCharCode(65)</code> ?</strong><br>
+                        A. <code>"65"</code> | <strong class="text-success">B. <code>"A"</code></strong> | C. <code>"a"</code> | D. <code>NaN</code>
+                      </li>
+                    </ol>
+
+                    <div class="p-3 bg-success-subtle border border-success rounded-3">
+                      <strong><i class="bi bi-check-circle-fill text-success me-1"></i> Grille de correction du QCM :</strong><br>
+                      <code>1:B | 2:B | 3:C | 4:C | 5:B | 6:B | 7:A | 8:B | 9:B | 10:C | 11:B | 12:B | 13:C | 14:B | 15:A | 16:B | 17:B | 18:B | 19:B | 20:B</code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 2 : Associations -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieAssocJS">
+                    <span class="badge bg-primary me-2">Associations</span> Exercice 2 : Exercices d'Association par Correspondance
+                  </button>
+                </h3>
+                <div id="theorieAssocJS" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <h5 class="fw-bold">Association A : Méthodes et Objets Prédéfinis</h5>
+                    <div class="table-responsive my-2">
+                      <table class="table table-custom">
+                        <thead><tr><th>Méthode</th><th>Description</th></tr></thead>
+                        <tbody>
+                          <tr><td><strong>1. <code>ch.indexOf(motif)</code></strong></td><td>Retourne la première position d'une sous-chaîne ou -1. (1 &rarr; b)</td></tr>
+                          <tr><td><strong>2. <code>ch.charAt(p)</code></strong></td><td>Renvoie le caractère présent à l'indice spécifié. (2 &rarr; c)</td></tr>
+                          <tr><td><strong>3. <code>Math.round(x)</code></strong></td><td>Retourne l'arrondi entier au plus proche. (3 &rarr; a)</td></tr>
+                          <tr><td><strong>4. <code>d.getFullYear()</code></strong></td><td>Extrait l'année sur 4 chiffres d'un objet Date. (4 &rarr; d)</td></tr>
+                          <tr><td><strong>5. <code>parseInt(ch, b)</code></strong></td><td>Convertit une chaîne en entier dans la base b. (5 &rarr; e)</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <h5 class="fw-bold mt-4">Association B : Propriétés du DOM et Formulaires</h5>
+                    <div class="table-responsive my-2">
+                      <table class="table table-custom">
+                        <thead><tr><th>Propriété DOM</th><th>Usage</th></tr></thead>
+                        <tbody>
+                          <tr><td><strong>1. <code>.value</code></strong></td><td>Contient la valeur texte saisie dans un champ &lt;input&gt;. (1 &rarr; c)</td></tr>
+                          <tr><td><strong>2. <code>.innerHTML</code></strong></td><td>Modifie le contenu textuel et balisé à l'intérieur d'un élément. (2 &rarr; d)</td></tr>
+                          <tr><td><strong>3. <code>.checked</code></strong></td><td>Indique l'état coché/décoché d'une case ou radio. (3 &rarr; b)</td></tr>
+                          <tr><td><strong>4. <code>.selectedIndex</code></strong></td><td>Numéro de position de l'option choisie dans un menu déroulant. (4 &rarr; e)</td></tr>
+                          <tr><td><strong>5. <code>.style.backgroundColor</code></strong></td><td>Modifie la couleur d'arrière-plan de l'élément. (5 &rarr; a)</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 3 : Interprétation et Trace d'Exécution -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieTraceJS">
+                    <span class="badge bg-warning text-dark me-2">Trace</span> Exercice 3 : Interprétation et Trace d'Exécution
+                  </button>
+                </h3>
+                <div id="theorieTraceJS" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <pre><code class="language-javascript">let chaine = "Bac-2026-Sciences";
+let resultat = "";
+
+for (let i = 0; i < chaine.length; i++) {
+    let c = chaine.charAt(i);
+    if (c >= "0" && c <= "9") {
+        resultat += c;
+    }
+}
+
+alert("Valeur extraite : " + resultat);</code></pre>
+                    <div class="p-3 bg-body-tertiary rounded-3 border">
+                      <strong>Analyse et Réponses :</strong>
+                      <ul>
+                        <li><strong>Rôle du test conditionnel :</strong> Il vérifie si le caractère courant <code>c</code> est un <strong>chiffre numérique</strong> (compris entre <code>'0'</code> et <code>'9'</code>).</li>
+                        <li><strong>Valeur finale de <code>resultat</code> :</strong> <code>"2026"</code>.</li>
+                        <li><strong>Affichage de l'alerte :</strong> <code>Valeur extraite : 2026</code>.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 4 : Détection d'erreurs -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieErreursJS">
+                    <span class="badge bg-danger me-2">Débogage</span> Exercice 4 : Détection et Correction d'Anomalies de Code
+                  </button>
+                </h3>
+                <div id="theorieErreursJS" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>Soit le script défectueux calculant le périmètre d'un cercle :</p>
+                    <pre><code class="language-javascript">function calculerPerimetre() {
+    let r = document.getElementById("rayon").innerHTML; // Ligne 2
+    if (isNaN(r) || r < 0) {
+        alert("Erreur de saisie");
+    } else {
+        const PI = 3.14;
+        let perimetre = 2 * PI * R;                      // Ligne 8
+        document.getElementById("res").value = perimetre; // Ligne 9 (res est un span)
+    }
+}</code></pre>
+                    <div class="p-3 bg-danger-subtle border border-danger rounded-3">
+                      <strong>Corrigé des 4 anomalies identifiées :</strong>
+                      <ol class="mb-0">
+                        <li><strong>Ligne 2 :</strong> Pour lire un <code>&lt;input&gt;</code>, il faut utiliser <code>.value</code> : <code>let r = Number(document.getElementById("rayon").value);</code>.</li>
+                        <li><strong>Ligne 8 :</strong> Sensibilité à la casse : la variable s'appelle <code>r</code> et non <code>R</code> majuscule.</li>
+                        <li><strong>Ligne 9 :</strong> Un <code>&lt;span&gt;</code> se modifie avec <code>.innerHTML</code> (et non <code>.value</code>).</li>
+                        <li>Possibilité d'utiliser la constante native exacte <code>Math.PI</code>.</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 5 : Vrai / Faux -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieVraiFauxJS">
+                    <span class="badge bg-secondary me-2">Vrai / Faux</span> Exercice 5 : Questions d'Évaluation Vrai / Faux
+                  </button>
+                </h3>
+                <div id="theorieVraiFauxJS" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <ol class="list-group list-group-numbered">
+                      <li class="list-group-item">
+                        <strong>L'instruction <code>let x = "10" + 5;</code> affecte la valeur numérique 15 à x.</strong><br>
+                        <span class="text-danger fw-bold">Faux.</span> L'opérateur <code>+</code> effectue une concaténation de chaînes : <code>x</code> vaudra la chaîne <code>"105"</code>.
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Dans <code>ch.substring(2, 5)</code>, le caractère d'indice 5 est inclus.</strong><br>
+                        <span class="text-danger fw-bold">Faux.</span> La 2ème borne est <strong>exclue</strong> (indices 2, 3 et 4 extraits).
+                      </li>
+                      <li class="list-group-item">
+                        <strong>La méthode <code>d.getMonth()</code> retourne un nombre compris entre 1 et 12.</strong><br>
+                        <span class="text-danger fw-bold">Faux.</span> Les mois sont indexés de <strong>0 à 11</strong> (0 = Janvier, 11 = Décembre).
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Une constante <code>const</code> ne peut pas être réaffectée après son initialisation.</strong><br>
+                        <span class="text-success fw-bold">Vrai.</span> Tenter de réaffecter une constante produit une erreur d'exécution.
+                      </li>
+                      <li class="list-group-item">
+                        <strong>Pour masquer un élément, on peut utiliser <code>element.style.display = "none";</code>.</strong><br>
+                        <span class="text-success fw-bold">Vrai.</span> Cela retire complètement l'élément du flux visuel.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- PARTIE 3 : 10 ATELIERS PRATIQUES -->
+          <article class="course-section" id="ex-ateliers-js">
+            <h2><i class="bi bi-tools text-success"></i> Partie 2 : 10 Ateliers Pratiques JavaScript Corrigés</h2>
+
+            <div class="accordion" id="accordionAteliersJS">
+              
+              <!-- Atelier 1 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt1">Atelier 1 : Calculatrice de Moyenne avec Contrôle Numérique</button></h3>
+                <div id="jsAt1" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Contrôler deux notes ($0 \le \text{note} \le 20$), calculer la moyenne pondérée et afficher la décision.</p>
+                  <pre><code class="language-javascript">function calculerMoyenne() {
+    let v_dc = Number(document.getElementById("dc").value);
+    let v_ds = Number(document.getElementById("ds").value);
+    let zone = document.getElementById("resultat");
+
+    if (isNaN(v_dc) || isNaN(v_ds) || v_dc < 0 || v_dc > 20 || v_ds < 0 || v_ds > 20) {
+        alert("Veuillez saisir des notes valides entre 0 et 20 !");
+        zone.innerHTML = "<span style='color:red;'>Saisie invalide</span>";
+        return;
+    }
+
+    let moy = (v_dc + (v_ds * 2)) / 3;
+    let decision = (moy >= 10) ? "Admis" : "Ajourné";
+    let couleur = (moy >= 10) ? "green" : "red";
+
+    zone.innerHTML = "Moyenne : <b>" + moy.toFixed(2) + " / 20</b> - <span style='color:" + couleur + ";'>" + decision + "</span>";
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 2 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt2">Atelier 2 : Normalisation et Formatage Automatique de Nom</button></h3>
+                <div id="jsAt2" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Nettoyer les espaces (<code>trim()</code>) et forcer la première lettre en majuscule.</p>
+                  <pre><code class="language-javascript">function formaterTexte() {
+    let champ = document.getElementById("nom");
+    let texte = champ.value.trim();
+
+    if (texte.length > 0) {
+        let premiereLettre = texte.charAt(0).toUpperCase();
+        let reste = texte.substring(1).toLowerCase();
+        champ.value = premiereLettre + reste;
+    }
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 3 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt3">Atelier 3 : Analyseur et Vérificateur de Mot de Passe</button></h3>
+                <div id="jsAt3" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Vérifier qu'un mot de passe compte au moins 8 caractères, une majuscule et un chiffre.</p>
+                  <pre><code class="language-javascript">function verifierMotDePasse() {
+    let mot = document.getElementById("pwd").value;
+    let voyant = document.getElementById("force_pwd");
+    
+    let aMaj = false;
+    let aChiffre = false;
+
+    for (let i = 0; i < mot.length; i++) {
+        let c = mot.charAt(i);
+        if (c >= 'A' && c <= 'Z') aMaj = true;
+        if (c >= '0' && c <= '9') aChiffre = true;
+    }
+
+    if (mot.length >= 8 && aMaj && aChiffre) {
+        voyant.innerHTML = " Fort";
+        voyant.style.color = "green";
+    } else if (mot.length >= 6) {
+        voyant.innerHTML = " Moyen (Majuscule + chiffre requis)";
+        voyant.style.color = "orange";
+    } else {
+        voyant.innerHTML = " Trop court (Min 8 carac)";
+        voyant.style.color = "red";
+    }
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 4 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt4">Atelier 4 : Jeu Interactif du Nombre Mystère (Math.random())</button></h3>
+                <div id="jsAt4" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Tirer un nombre aléatoire entre 1 et 50 et guider le joueur.</p>
+                  <pre><code class="language-javascript">let nombreSecret;
+let nbTentatives;
+
+function nouvellePartie() {
+    nombreSecret = Math.trunc(Math.random() * 50) + 1;
+    nbTentatives = 0;
+    document.getElementById("message_jeu").innerHTML = "Partie initialisée ! Devinez le nombre.";
+}
+
+function jouer() {
+    let prop = Number(document.getElementById("essai").value);
+    let msg = document.getElementById("message_jeu");
+    nbTentatives++;
+
+    if (isNaN(prop) || prop < 1 || prop > 50) {
+        alert("Entrez un entier entre 1 et 50 !");
+        return;
+    }
+
+    if (prop === nombreSecret) {
+        msg.innerHTML = "<b style='color:green;'>Bravo ! Trouvé en " + nbTentatives + " essai(s).</b>";
+    } else if (prop < nombreSecret) {
+        msg.innerHTML = "C'est <b>Plus grand</b> ! (Essai n°" + nbTentatives + ")";
+    } else {
+        msg.innerHTML = "C'est <b>Plus petit</b> ! (Essai n°" + nbTentatives + ")";
+    }
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 5 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt5">Atelier 5 : Horloge &amp; Formatage de Date JJ/MM/AAAA</button></h3>
+                <div id="jsAt5" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Formater la date actuelle avec l'objet <code>Date</code>.</p>
+                  <pre><code class="language-javascript">function afficherDateActuelle() {
+    let d = new Date();
+    let jour = d.getDate();
+    let mois = d.getMonth() + 1; // Ajustement du décalage (0-11)
+    let annee = d.getFullYear();
+
+    if (jour < 10) jour = "0" + jour;
+    if (mois < 10) mois = "0" + mois;
+
+    let texteDate = "Date du jour : <b>" + jour + "/" + mois + "/" + annee + "</b>";
+    document.getElementById("bloc_date").innerHTML = texteDate;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 6 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt6">Atelier 6 : Recherche et Remplacement Global de Mots (replace / indexOf)</button></h3>
+                <div id="jsAt6" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Remplacer toutes les occurrences d'un mot dans une zone de texte.</p>
+                  <pre><code class="language-javascript">function remplacerTout() {
+    let contenu = document.getElementById("texte_source").value;
+    let mCherche = document.getElementById("cherche").value;
+    let mRemplace = document.getElementById("remplace").value;
+
+    if (mCherche.length === 0) {
+        alert("Précisez le mot à chercher !");
+        return;
+    }
+
+    while (contenu.indexOf(mCherche) !== -1) {
+        contenu = contenu.replace(mCherche, mRemplace);
+    }
+
+    document.getElementById("texte_source").value = contenu;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 7 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt7">Atelier 7 : Traitement Statistique d'un Tableau IoT (Array)</button></h3>
+                <div id="jsAt7" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Calculer la moyenne, le minimum et le maximum d'un tableau de températures.</p>
+                  <pre><code class="language-javascript">function analyserMesures() {
+    let releves = [22.5, 24.0, 21.0, 26.5, 25.0, 23.5];
+    
+    let somme = 0;
+    let min = releves[0];
+    let max = releves[0];
+
+    for (let i = 0; i < releves.length; i++) {
+        let val = releves[i];
+        somme += val;
+        if (val < min) min = val;
+        if (val > max) max = val;
+    }
+
+    let moy = somme / releves.length;
+
+    document.getElementById("stats_iot").innerHTML = 
+        "<p>Nombre de relevés : <b>" + releves.length + "</b></p>" +
+        "<p>Moyenne : <b>" + moy.toFixed(1) + " °C</b></p>" +
+        "<p>Température Min : <b>" + min + " °C</b> | Max : <b>" + max + " °C</b></p>";
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 8 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt8">Atelier 8 : Devis Dynamique avec &lt;select&gt; et Cases à Cocher</button></h3>
+                <div id="jsAt8" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Calculer en direct le coût total selon les options sélectionnées.</p>
+                  <pre><code class="language-javascript">function calculerTotal() {
+    let selectCarte = document.getElementById("carte");
+    let total = Number(selectCarte.value);
+
+    if (document.getElementById("capteur_dht").checked) {
+        total += Number(document.getElementById("capteur_dht").value);
+    }
+    if (document.getElementById("capteur_us").checked) {
+        total += Number(document.getElementById("capteur_us").value);
+    }
+
+    document.getElementById("total").innerHTML = total;
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 9 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt9">Atelier 9 : Basculeur de Thème Dynamique (Styles CSS)</button></h3>
+                <div id="jsAt9" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Modifier les couleurs de fond et de police via <code>element.style</code>.</p>
+                  <pre><code class="language-javascript">function appliquerTheme(mode) {
+    let boite = document.getElementById("boite_contenu");
+    if (mode === "sombre") {
+        document.body.style.backgroundColor = "#1a1a1a";
+        boite.style.backgroundColor = "#2d2d2d";
+        boite.style.color = "#ffffff";
+        boite.style.border = "1px solid #555";
+    } else {
+        document.body.style.backgroundColor = "#ffffff";
+        boite.style.backgroundColor = "#f9f9f9";
+        boite.style.color = "#000000";
+        boite.style.border = "1px solid #ccc";
+    }
+}</code></pre>
+                </div></div>
+              </div>
+
+              <!-- Atelier 10 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt10">Atelier 10 : Projet Intégrateur — Validation Complète de Formulaire</button></h3>
+                <div id="jsAt10" class="accordion-collapse collapse"><div class="accordion-body">
+                  <p><strong>Objectif :</strong> Fonction de contrôle global avant soumission (<code>onsubmit="return validerFormulaire()"</code>).</p>
+                  <pre><code class="language-javascript">function validerFormulaire() {
+    let id_val = document.getElementById("identifiant").value.trim();
+    let age_val = Number(document.getElementById("age").value);
+    let filiere_idx = document.getElementById("filiere").selectedIndex;
+    let cgu_coche = document.getElementById("reglement").checked;
+
+    // 1. Contrôle identifiant
+    if (id_val.length < 4) {
+        alert("L'identifiant doit comporter au moins 4 caractères !");
+        document.getElementById("identifiant").style.border = "2px solid red";
+        return false;
+    } else {
+        document.getElementById("identifiant").style.border = "1px solid green";
+    }
+
+    // 2. Contrôle âge
+    if (isNaN(age_val) || age_val < 14 || age_val > 20) {
+        alert("L'âge doit être compris entre 14 et 20 ans !");
+        document.getElementById("age").style.border = "2px solid red";
+        return false;
+    } else {
+        document.getElementById("age").style.border = "1px solid green";
+    }
+
+    // 3. Contrôle filière
+    if (filiere_idx === 0) {
+        alert("Veuillez sélectionner votre filière !");
+        return false;
+    }
+
+    // 4. Contrôle case à cocher
+    if (!cgu_coche) {
+        alert("Vous devez accepter le règlement intérieur !");
+        return false;
+    }
+
+    alert("Inscription validée avec succès !");
+    return true;
+}</code></pre>
+                </div></div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- Pagination -->
+          <div class="course-pagination">
+            <a href="03-web_js.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Revenir au Cours JS</a>
+            <a href="04-bd.html" class="pagination-btn bg-success text-white fw-bold">Passer au Module 04. Bases de Données <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content search-modal-content">
+        <div class="search-input-group">
+          <i class="bi bi-search text-muted fs-4"></i>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher un exercice JS...">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton Retour en Haut -->
+  <button id="btn-back-to-top" class="btn-back-to-top" title="Retour en haut"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <p class="small text-muted mb-0">3STI &bull; Exercices &amp; Ateliers JavaScript &bull; Programme Officiel 2024-2025</p>
+    </div>
+  </footer>
+
+  <!-- Scripts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/javascript.min.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

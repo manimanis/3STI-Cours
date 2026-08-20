@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Cours Développement Web | JavaScript 3STI</title>
+  
+  <!-- CSS CDN Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  
+  <!-- CSS Commun & Playground -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/web-editor.css">
+</head>
+<body>
+
+  <!-- Barre de Navigation Commune -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-badge" href="index.html">
+        <i class="bi bi-cpu-fill"></i> 3STI Cours
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house-door"></i> Accueil</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> SE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> Réseaux</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="03-web.html"><i class="bi bi-code-slash"></i> Web</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> BDR</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <i class="bi bi-search"></i>
+            <span class="d-none d-md-inline">Rechercher...</span>
+          </button>
+
+          <button class="theme-btn theme-toggle-btn" title="Basculer Thème Clair/Sombre">
+            <i class="bi bi-moon-stars-fill text-primary"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu Principal -->
+  <main class="main-wrapper" id="web-app">
+    <div class="container">
+      
+      <!-- Fil d'Ariane & En-tête -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
+          <li class="breadcrumb-item"><a href="03-web.html" class="text-decoration-none">03. Développement Web</a></li>
+          <li class="breadcrumb-item active" aria-current="page">JavaScript (Cours)</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <span class="badge-domain badge-web mb-2">
+            <i class="bi bi-filetype-js"></i> Domaine 1.D &bull; Dynamisme &amp; Interactivité
+          </span>
+          <h1 class="h2 text-heading fw-bold mb-1">03. Développement Web : JavaScript</h1>
+          <p class="text-muted mb-0">Cours complet : Syntaxe, types, opérateurs, objets prédéfinis (<code>String</code>, <code>Math</code>, <code>Date</code>, <code>Array</code>), structures de contrôle, fonctions et manipulation du DOM.</p>
+        </div>
+
+        <!-- Boutons de Bascule Cours / Exercices -->
+        <div class="btn-group p-1 bg-body-tertiary rounded-pill border">
+          <a href="03-web_js.html" class="btn btn-sm btn-warning text-dark rounded-pill px-3 fw-bold">
+            <i class="bi bi-journal-text me-1"></i> Cours Détaillé
+          </a>
+          <a href="03-web_js-exercices.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
+            <i class="bi bi-pencil-square me-1"></i> Exercices Corrigés
+          </a>
+        </div>
+      </div>
+
+      <!-- Layout 2 Colonnes -->
+      <div class="row g-4">
+        
+        <!-- Sommaire Latéral -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="toc-sidebar">
+            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+              <i class="bi bi-list-nested me-1"></i> Sommaire du cours
+            </h6>
+            <nav id="toc-list" class="d-flex flex-column gap-1">
+              <!-- Rempli automatiquement par js/common.js -->
+            </nav>
+            
+            <hr class="my-3">
+            <div class="p-3 bg-body-tertiary rounded-3 text-center">
+              <div class="small fw-bold text-muted mb-2">Prêt pour les exercices ?</div>
+              <a href="03-web_js-exercices.html" class="btn btn-sm btn-outline-warning w-100 fw-bold text-dark">
+                <i class="bi bi-pencil-square me-1"></i> Voir les Ateliers JS
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu du Cours -->
+        <div class="col-lg-9 course-content">
+
+          <!-- SÉLECTEUR DE SOUS-MODULE WEB (HTML5 / CSS3 / JS) -->
+          <div class="d-flex align-items-center justify-content-between p-3 mb-4 bg-body-tertiary border rounded-4 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-warning text-dark fs-6 px-3 py-2 rounded-pill"><i class="bi bi-filetype-js me-1"></i> Module 3 : JavaScript</span>
+              <span class="text-muted small d-none d-md-inline">&bull; Interactivité, Objets Standards, Fonctions & Manipulation du DOM</span>
+            </div>
+            <div class="btn-group">
+              <a href="03-web.html" class="btn btn-sm btn-outline-secondary"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
+              <a href="03-web_css.html" class="btn btn-sm btn-outline-secondary"><i class="bi bi-filetype-css me-1"></i> 2. CSS3</a>
+              <a href="03-web_js.html" class="btn btn-sm btn-warning text-dark active fw-bold"><i class="bi bi-filetype-js me-1"></i> 3. JavaScript</a>
+            </div>
+          </div>
+          
+          <!-- LIVE PLAYGROUND -->
+          <article class="course-section" id="web-playground">
+            <h2><i class="bi bi-play-circle-fill text-warning"></i> Atelier Pratique : Live Web Playground</h2>
+            <p class="text-muted">Éditez vos scripts JavaScript en direct et observez le résultat instantané et les logs de console.</p>
+
+            <div class="web-playground-card">
+              <div class="playground-header">
+                <div class="playground-nav-tabs">
+                  <button class="playground-tab-btn html" :class="{ 'active': activeTab === 'html' }" @click="activeTab = 'html'">
+                    <i class="bi bi-filetype-html"></i> HTML
+                  </button>
+                  <button class="playground-tab-btn css" :class="{ 'active': activeTab === 'css' }" @click="activeTab = 'css'">
+                    <i class="bi bi-filetype-css"></i> CSS
+                  </button>
+                  <button class="playground-tab-btn js" :class="{ 'active': activeTab === 'js' }" @click="activeTab = 'js'">
+                    <i class="bi bi-filetype-js"></i> JavaScript
+                  </button>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm btn-success fw-bold px-3" @click="runCode">
+                    <i class="bi bi-play-fill"></i> Exécuter
+                  </button>
+                </div>
+              </div>
+
+              <div class="playground-body">
+                <div class="editor-pane">
+                  <div class="code-editor-box">
+                    <pre class="editor-highlight-layer" aria-hidden="true"><code :class="'language-' + (activeTab === 'html' ? 'xml' : activeTab)" v-html="highlightedCode"></code></pre>
+                    <textarea v-show="activeTab === 'html'" v-model="htmlCode" @input="handleCodeInput" @scroll="syncScroll" @keydown="handleKeyDown" class="code-textarea" spellcheck="false" placeholder="Code HTML5..."></textarea>
+                    <textarea v-show="activeTab === 'css'" v-model="cssCode" @input="handleCodeInput" @scroll="syncScroll" @keydown="handleKeyDown" class="code-textarea" spellcheck="false" placeholder="Code CSS3..."></textarea>
+                    <textarea v-show="activeTab === 'js'" v-model="jsCode" @input="handleCodeInput" @scroll="syncScroll" @keydown="handleKeyDown" class="code-textarea" spellcheck="false" placeholder="Code JavaScript..."></textarea>
+                  </div>
+                </div>
+                <div class="preview-pane">
+                  <div class="preview-header">
+                    <span><i class="bi bi-window"></i> Rendu Web en direct</span>
+                    <span class="badge bg-success-subtle text-success">Live Frame</span>
+                  </div>
+                  <iframe id="preview-frame" class="preview-iframe"></iframe>
+                  <div class="console-output-box">
+                    <div class="small fw-bold text-muted mb-1"><i class="bi bi-terminal"></i> Console Logs :</div>
+                    <div v-if="logs.length === 0" class="text-muted small">Aucun log.</div>
+                    <div v-for="(log, idx) in logs" :key="idx">{{ log }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 1 -->
+          <article class="course-section" id="ch1-intro-integration">
+            <h2><i class="bi bi-filetype-js text-warning"></i> Chapitre 1 : Introduction, Intégration et Syntaxe de Base</h2>
+            
+            <h3>1. Rôle du Langage JavaScript</h3>
+            <p>
+              <strong>JavaScript (JS)</strong> est un langage de script exécuté côté client par le navigateur web. Il apporte le <strong>dynamisme et l'interactivité</strong> en permettant de :
+            </p>
+            <div class="p-3 bg-body-tertiary rounded-3 border mb-3">
+              <ul class="mb-0">
+                <li>Réagir aux actions de l'utilisateur (clics, frappes au clavier, sélection dans une liste).</li>
+                <li>Valider et contrôler les données saisies dans les formulaires avant leur envoi au serveur.</li>
+                <li>Modifier dynamiquement le contenu HTML et les styles CSS du document via le <strong>DOM</strong> (<em>Document Object Model</em>).</li>
+              </ul>
+            </div>
+
+            <h3>2. Modes d'Intégration dans une Page Web</h3>
+            <div class="row g-3 my-3">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-primary-subtle">
+                  <h4 class="h6 fw-bold text-primary"><i class="bi bi-file-earmark-code me-1"></i> 1. Script externe (Recommandé)</h4>
+                  <p class="small text-muted mb-2">Code placé dans un fichier <code>.js</code> relié via la balise <code>&lt;script&gt;</code> :</p>
+                  <pre class="mb-0 small"><code class="language-html">&lt;script src="traitement.js" type="text/javascript"&gt;&lt;/script&gt;</code></pre>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-success-subtle">
+                  <h4 class="h6 fw-bold text-success"><i class="bi bi-code-slash me-1"></i> 2. Script interne</h4>
+                  <p class="small text-muted mb-2">Code écrit directement entre les balises <code>&lt;script&gt;</code> :</p>
+                  <pre class="mb-0 small"><code class="language-html">&lt;script&gt;
+  function saluer() {
+    alert("Bienvenue en 3ème Sciences de l'Informatique !");
+  }
+&lt;/script&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 2 -->
+          <article class="course-section" id="ch2-variables-types-portee">
+            <h2><i class="bi bi-box text-primary"></i> Chapitre 2 : Variables, Constantes, Types et Portée</h2>
+            
+            <h3>1. Déclaration des Variables et Constantes</h3>
+            <div class="row g-3 my-3">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-primary">Variable modifiable : <code>let</code></h4>
+                  <p class="small text-muted mb-2">Déclare une variable avec une <strong>portée de bloc</strong> <code>{ ... }</code> :</p>
+                  <pre class="mb-0"><code class="language-javascript">let score = 10;
+score = 15; // Valide</code></pre>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-danger">Constante fixe : <code>const</code></h4>
+                  <p class="small text-muted mb-2">Déclare une valeur constante non réaffectable :</p>
+                  <pre class="mb-0"><code class="language-javascript">const PI = 3.14159;
+// PI = 3.14; // Erreur d'exécution !</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <h3>2. Types de Données Primitifs</h3>
+            <p>JavaScript est un langage à typage dynamique (le type est déduit automatiquement de la valeur) :</p>
+            <ul>
+              <li><strong><code>number</code> :</strong> Nombres entiers ou réels (ex. <code>25</code>, <code>-3.14</code>).</li>
+              <li><strong><code>string</code> :</strong> Chaînes de caractères entre guillemets simples ou doubles (ex. <code>"STI"</code>, <code>'Tunisie'</code>).</li>
+              <li><strong><code>boolean</code> :</strong> Valeurs logiques (<code>true</code> ou <code>false</code>).</li>
+              <li><strong><code>array</code> :</strong> Tableaux indexés (ex. <code>let matieres = ["STI", "Maths", "Algo"];</code>).</li>
+              <li><strong><code>date</code> :</strong> Objets représentant une date et une heure calendaires.</li>
+            </ul>
+
+            <h3>3. Portée des Variables (<em>Scope</em>)</h3>
+            <div class="p-3 bg-body-tertiary rounded-3 border my-3">
+              <ul class="mb-0 small text-muted">
+                <li><strong>Portée globale :</strong> Une variable déclarée en dehors de toute fonction est accessible dans tout le script.</li>
+                <li><strong>Portée locale (de bloc) :</strong> Une variable déclarée avec <code>let</code> ou <code>const</code> à l'intérieur d'un bloc ou d'une fonction n'existe qu'à l'intérieur de celui-ci.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 3 -->
+          <article class="course-section" id="ch3-operateurs-es-conversions">
+            <h2><i class="bi bi-calculator text-success"></i> Chapitre 3 : Opérateurs, Entrées/Sorties et Conversions</h2>
+            
+            <h3>1. Les Opérateurs</h3>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Catégorie</th><th>Opérateurs</th><th>Description et Exemple</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Arithmétiques</strong></td>
+                    <td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td>
+                    <td>Addition/Concaténation, soustraction, multiplication, division réelle, modulo (reste division).<br><code>let r = 10 % 3; // r vaut 1</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Comparaison</strong></td>
+                    <td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td>
+                    <td>Test d'égalité, différence, comparaisons numériques (retourne un booléen).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Logiques</strong></td>
+                    <td><code>&amp;&amp;</code> (ET), <code>||</code> (OU), <code>!</code> (NON)</td>
+                    <td>Combinaison de conditions logiques.<br><code>if (age &gt;= 14 &amp;&amp; age &lt;= 20) { ... }</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Instructions d'Entrée / Sortie</h3>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Méthode / Propriété</th><th>Rôle et Description</th><th>Exemple de code</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>prompt(message)</code></td>
+                    <td>Affiche une boîte de dialogue modale avec zone de saisie texte.</td>
+                    <td><code>let nom = prompt("Entrez votre nom :");</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>alert(message)</code></td>
+                    <td>Affiche un message d'information dans une boîte modale.</td>
+                    <td><code>alert("Opération réussie !");</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>document.write()</code></td>
+                    <td>Écrit directement du contenu ou du code HTML dans la page.</td>
+                    <td><code>document.write("&lt;h2&gt;Résultat&lt;/h2&gt;");</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>.innerHTML</code></td>
+                    <td>Lit ou modifie le contenu HTML interne d'un élément sélectionné.</td>
+                    <td><code>document.getElementById("zone").innerHTML = "&lt;b&gt;Admis&lt;/b&gt;";</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Fonctions de Conversion et Vérification Numérique</h3>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Fonction</th><th>Description</th><th>Exemple et Résultat</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>Number(ch)</code></td>
+                    <td>Convertit une chaîne en nombre (entier ou réel).</td>
+                    <td><code>Number("42") &rarr; 42</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>parseInt(ch, [base])</code></td>
+                    <td>Extrait un nombre entier selon la base (décimale, binaire, hexadécimale).</td>
+                    <td><code>parseInt("1010", 2) &rarr; 10</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>parseFloat(ch)</code></td>
+                    <td>Convertit une chaîne en nombre réel à virgule flottante.</td>
+                    <td><code>parseFloat("15.75") &rarr; 15.75</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>isNaN(valeur)</code></td>
+                    <td>Retourne <code>true</code> si la valeur <strong>n'est pas</strong> un nombre valide (<em>Not a Number</em>).</td>
+                    <td><code>isNaN("ABC") &rarr; true</code>, <code>isNaN("2026") &rarr; false</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>n.toString()</code></td>
+                    <td>Convertit une valeur numérique en chaîne de caractères.</td>
+                    <td><code>(42).toString() &rarr; "42"</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 4 -->
+          <article class="course-section" id="ch4-objets-predefinis">
+            <h2><i class="bi bi-boxes text-info"></i> Chapitre 4 : Objets Prédéfinis et Méthodes Standards</h2>
+            
+            <h3>1. L'Objet Chaîne de Caractères (<code>String</code>)</h3>
+            <p>Soit la variable <code>let ch = "Sciences de l'Informatique";</code> :</p>
+            
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Méthode / Propriété</th><th>Description</th><th>Exemple et Résultat</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>ch.length</code></td><td>Longueur totale (nombre de caractères).</td><td><code>"STI".length &rarr; 3</code></td></tr>
+                  <tr><td><code>ch.charAt(p)</code> ou <code>ch[p]</code></td><td>Caractère à la position $p$ (de $0$ à $\text{length}-1$).</td><td><code>"Bonjour".charAt(1) &rarr; "o"</code></td></tr>
+                  <tr><td><code>ch.indexOf(motif, [p])</code></td><td>Première position du motif (retourne <code>-1</code> si absent).</td><td><code>"informatique".indexOf("for") &rarr; 2</code></td></tr>
+                  <tr><td><code>ch.lastIndexOf(motif)</code></td><td>Dernière position du motif dans la chaîne.</td><td><code>"ananas".lastIndexOf("a") &rarr; 4</code></td></tr>
+                  <tr><td><code>ch.substring(d, f)</code></td><td>Extrait de l'indice $d$ inclus à l'indice $f$ <strong>exclu</strong>.</td><td><code>"Informatique".substring(2, 6) &rarr; "form"</code></td></tr>
+                  <tr><td><code>ch.replace(ch1, ch2)</code></td><td>Remplace la 1ère occurrence de <code>ch1</code> par <code>ch2</code>.</td><td><code>"bonjour".replace("jour", "soir") &rarr; "bonsoir"</code></td></tr>
+                  <tr><td><code>ch.toLowerCase()</code></td><td>Convertit toute la chaîne en minuscules.</td><td><code>"STI".toLowerCase() &rarr; "sti"</code></td></tr>
+                  <tr><td><code>ch.toUpperCase()</code></td><td>Convertit toute la chaîne en majuscules.</td><td><code>"tunis".toUpperCase() &rarr; "TUNIS"</code></td></tr>
+                  <tr><td><code>ch.trim()</code></td><td>Supprime les espaces superflus au début et à la fin.</td><td><code>"  test  ".trim() &rarr; "test"</code></td></tr>
+                  <tr><td><code>ch.charCodeAt(p)</code></td><td>Code ASCII décimal du caractère à la position $p$.</td><td><code>"A".charCodeAt(0) &rarr; 65</code></td></tr>
+                  <tr><td><code>String.fromCharCode(n)</code></td><td>Construit un caractère à partir de son code ASCII.</td><td><code>String.fromCharCode(65) &rarr; "A"</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. L'Objet Mathématique (<code>Math</code>)</h3>
+            <div class="table-responsive my-3">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Méthode</th><th>Description</th><th>Exemple</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Math.abs(x)</code></td><td>Valeur absolue d'un nombre.</td><td><code>Math.abs(-7) &rarr; 7</code></td></tr>
+                  <tr><td><code>Math.sqrt(x)</code></td><td>Racine carrée d'un nombre positif.</td><td><code>Math.sqrt(25) &rarr; 5</code></td></tr>
+                  <tr><td><code>Math.round(x)</code></td><td>Arrondi à l'entier le plus proche.</td><td><code>Math.round(4.6) &rarr; 5</code></td></tr>
+                  <tr><td><code>Math.trunc(x)</code></td><td>Supprime les décimales (partie entière).</td><td><code>Math.trunc(4.9) &rarr; 4</code></td></tr>
+                  <tr><td><code>Math.random()</code></td><td>Nombre réel pseudo-aléatoire dans $[0, 1[$.</td><td><code>Math.random() &rarr; 0.7341...</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3 bg-body-tertiary rounded-3 border text-center font-monospace fw-bold text-success my-3">
+              Entier aléatoire [Min, Max] = Math.trunc(Math.random() * (Max - Min + 1)) + Min
+            </div>
+
+            <h3>3. L'Objet Temporel (<code>Date</code>)</h3>
+            <ul>
+              <li><code>let d = new Date();</code> : Initialisé avec la date et l'heure actuelles du système.</li>
+              <li><code>d.getDate()</code> : Jour du mois (entier de <strong>1 à 31</strong>).</li>
+              <li><code>d.getMonth()</code> : Mois de l'année (entier de <strong>0 à 11</strong> : 0 = Janvier, 11 = Décembre).</li>
+              <li><code>d.getFullYear()</code> : Année sur 4 chiffres (ex. <code>2026</code>).</li>
+              <li><code>d.toString()</code> : Convertit l'objet Date en chaîne textuelle complète.</li>
+            </ul>
+
+            <h3>4. L'Objet Tableau (<code>Array</code>)</h3>
+            <ul>
+              <li><strong>Déclaration :</strong> <code>let notes = [14.5, 18, 12, 16.5];</code></li>
+              <li><strong>Taille :</strong> <code>notes.length</code> (retourne le nombre d'éléments, ici <code>4</code>).</li>
+              <li><strong>Accès indexé :</strong> <code>notes[0]</code> vaut <code>14.5</code>, <code>notes[notes.length - 1]</code> donne le dernier élément.</li>
+            </ul>
+          </article>
+
+          <!-- CHAPITRE 5 -->
+          <article class="course-section" id="ch5-structures-fonctions">
+            <h2><i class="bi bi-diagram-2-fill text-danger"></i> Chapitre 5 : Structures de Contrôle et Fonctions</h2>
+            
+            <h3>1. Les Structures Conditionnelles</h3>
+            <div class="row g-3 my-3">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-primary">Condition <code>if ... else if ... else</code></h4>
+                  <pre class="mb-0"><code class="language-javascript">let moyenne = 14.5;
+
+if (moyenne >= 16) {
+    mention = "Très Bien";
+} else if (moyenne >= 14) {
+    mention = "Bien";
+} else if (moyenne >= 10) {
+    mention = "Passable";
+} else {
+    mention = "Non Admis";
+}</code></pre>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-success">Choix multiple <code>switch</code></h4>
+                  <pre class="mb-0"><code class="language-javascript">switch (choix) {
+    case 1:
+        msg = "Afficher les mesures";
+        break;
+    case 2:
+        msg = "Activer le moteur";
+        break;
+    default:
+        msg = "Option invalide";
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <h3>2. Les Structures Itératives (Boucles)</h3>
+            <div class="row g-3 my-3">
+              <div class="col-md-4">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-primary">Boucle <code>for</code></h4>
+                  <pre class="mb-0 small"><code class="language-javascript">let somme = 0;
+for (let i = 1; i <= 10; i++) {
+    somme += i;
+}</code></pre>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-success">Boucle <code>while</code></h4>
+                  <pre class="mb-0 small"><code class="language-javascript">let cpt = 0;
+while (cpt < 5) {
+    cpt++;
+}</code></pre>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-warning">Boucle <code>do ... while</code></h4>
+                  <pre class="mb-0 small"><code class="language-javascript">let n;
+do {
+    n = Number(prompt("Nombre :"));
+} while (isNaN(n) || n <= 0);</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <h3>3. Les Fonctions (Modules)</h3>
+            <p>Une fonction regroupe un ensemble d'instructions réutilisables recevant des paramètres et retournant un résultat :</p>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-javascript">function calculerSurface(longueur, largeur) {
+    let surface = longueur * largeur;
+    return surface;
+}
+
+// Appel de la fonction
+let s = calculerSurface(10, 5); // s vaut 50</code></pre>
+            </div>
+          </article>
+
+          <!-- CHAPITRE 6 -->
+          <article class="course-section" id="ch6-dom-formulaires">
+            <h2><i class="bi bi-window-stack text-warning"></i> Chapitre 6 : Manipulation du DOM et Contrôle des Formulaires</h2>
+            
+            <h3>1. Sélection d'Éléments par Identifiant</h3>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-javascript">let element = document.getElementById("identifiant_unique");</code></pre>
+            </div>
+
+            <h3>2. Manipulation du Contenu et des Formulaires</h3>
+            <div class="row g-3 my-3">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-primary"><i class="bi bi-input-cursor me-1"></i> Valeur des Champs de Saisie</h4>
+                  <pre class="mb-0"><code class="language-javascript">// Lecture et écriture de champs input
+let email = document.getElementById("mail").value;
+document.getElementById("age").value = 18;</code></pre>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-success"><i class="bi bi-file-earmark-text me-1"></i> Contenu HTML Interne</h4>
+                  <pre class="mb-0"><code class="language-javascript">// Modifier le texte d'un span, p ou div
+document.getElementById("res").innerHTML = "Saisie &lt;b&gt;valide&lt;/b&gt; !";</code></pre>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-info"><i class="bi bi-check-square me-1"></i> Cases à Cocher &amp; Boutons Radio</h4>
+                  <pre class="mb-0"><code class="language-javascript">// Tester ou cocher un élément
+if (document.getElementById("cgu").checked) {
+    alert("Conditions acceptées");
+}</code></pre>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100">
+                  <h4 class="h6 fw-bold text-warning"><i class="bi bi-menu-button-wide me-1"></i> Listes Déroulantes (<code>&lt;select&gt;</code>)</h4>
+                  <pre class="mb-0"><code class="language-javascript">// Indice de l'option choisie
+let idx = document.getElementById("ville").selectedIndex;
+let valeur = document.getElementById("ville").value;</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <h3>3. Modification Dynamique des Styles CSS</h3>
+            <p>JavaScript peut modifier directement l'apparence et le comportement visuel d'un élément via sa propriété <code>.style</code> :</p>
+            <div class="code-wrapper position-relative my-2">
+              <pre><code class="language-javascript">let champ = document.getElementById("nom");
+
+champ.style.color = "red";
+champ.style.backgroundColor = "#ffcccc";
+champ.style.border = "2px solid red";
+champ.style.fontSize = "16px";
+champ.style.display = "none"; // Masque complètement l'élément</code></pre>
+            </div>
+          </article>
+
+          <!-- Pagination -->
+          <div class="course-pagination">
+            <a href="03-web_css.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Module Précédent : 02. CSS3</a>
+            <a href="03-web_js-exercices.html" class="pagination-btn bg-warning text-dark fw-bold">Passer aux Ateliers JS <i class="bi bi-pencil-square ms-1"></i></a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de Recherche Globale -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content search-modal-content">
+        <div class="search-input-group">
+          <i class="bi bi-search text-muted fs-4"></i>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Rechercher une notion JavaScript...">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton Retour en Haut -->
+  <button id="btn-back-to-top" class="btn-back-to-top" title="Retour en haut"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Pied de page -->
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <p class="small text-muted mb-0">3STI &bull; Développement Web (JavaScript) &bull; Programme Officiel 2024-2025</p>
+    </div>
+  </footer>
+
+  <!-- Scripts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/xml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/css.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  
+  <!-- Scripts JS Dédiés -->
+  <script src="js/common.js"></script>
+  <script src="js/web-editor.js"></script>
+</body>
+</html>

@@ -136,24 +136,78 @@
               </figcaption>
             </figure>
 
-            <h3 id="ch1-composants-reseau">2. Les Composants Matériels d'un Réseau</h3>
-            <ul>
-              <li><strong>Les Équipements Terminaux (Hôtes / Nodes) :</strong> Postes clients, serveurs, imprimantes, cartes ESP32.</li>
-              <li><strong>La Carte Réseau (NIC) :</strong> Interface matérielle possédant une <strong>adresse MAC physique</strong> unique au monde gravée en usine (48 bits / 6 octets hexadécimaux).</li>
-              <li><strong>Les Supports de Transmission :</strong>
-                <ul>
-                  <li><em>Filaire :</em> Câble à paires torsadées avec connecteur <strong>RJ45</strong> (cuivre), Fibre optique (très haut débit).</li>
-                  <li><em>Sans fil :</em> <strong>Wi-Fi</strong> (WLAN), <strong>Bluetooth</strong> (PAN), 4G/5G.</li>
+            <h3>2. Pourquoi utiliser un réseau ? (Objectifs)</h3>
+
+            <!-- Schéma Objectifs et Avantages d'un Réseau -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-objectifs.jpg" alt="Pourquoi utiliser un réseau informatique - Objectifs et Avantages" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-lightbulb text-info me-1"></i> <strong>Figure 2.2</strong> : Les 4 principaux objectifs d'un réseau informatique (Partage matériel, Partage de données/applications, Collaboration, Sécurité centralisée).
+              </figcaption>
+            </figure>
+
+            <div class="row g-3 my-3">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-info-subtle">
+                  <h5 class="h6 fw-bold text-info"><i class="bi bi-printer me-2"></i>Partage de ressources matérielles</h5>
+                  <p class="small text-muted mb-0">Partager des imprimantes, des scanners, des unités de stockage centralisé (NAS).</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-primary-subtle">
+                  <h5 class="h6 fw-bold text-primary"><i class="bi bi-database-check me-2"></i>Partage de données et d'applications</h5>
+                  <p class="small text-muted mb-0">Accéder à des bases de données centrales, des serveurs de fichiers et des applications web.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-success-subtle">
+                  <h5 class="h6 fw-bold text-success"><i class="bi bi-chat-dots me-2"></i>Communication et collaboration</h5>
+                  <p class="small text-muted mb-0">Messagerie instantanée, courriels, vidéoconférences et partage d'informations en temps réel.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-warning-subtle">
+                  <h5 class="h6 fw-bold text-warning"><i class="bi bi-shield-check me-2"></i>Centralisation de l'administration</h5>
+                  <p class="small text-muted mb-0">Gestion centralisée des comptes utilisateurs, des droits d'accès et des politiques de sauvegarde.</p>
+                </div>
+              </div>
+            </div>
+
+            <h3 id="ch1-composants-reseau">3. Les Composants Matériels d'un Réseau</h3>
+
+            <!-- Schéma Composants Matériels Réseau -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-composants-materiels.jpg" alt="Les Composants Matériels d'un Réseau Informatique" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-hdd-network text-info me-1"></i> <strong>Figure 2.3</strong> : Vue d'ensemble des 4 catégories de composants matériels (Terminaux, Carte NIC, Supports de transmission, Interconnexion).
+              </figcaption>
+            </figure>
+
+            <ol class="ps-3">
+              <li class="mb-2">
+                <strong>Les Équipements Terminaux (<em>Hôtes / Nodes</em>) :</strong>
+                <p class="mb-1 text-muted">Ordinateurs de bureau, PC portables, smartphones, serveurs, caméras IP, cartes microcontrôleurs connectées (ex. ESP32).</p>
+              </li>
+              <li class="mb-2">
+                <strong>La Carte Réseau (<em>NIC - Network Interface Card</em>) :</strong>
+                <p class="mb-1 text-muted">Interface matérielle indispensable pour connecter un équipement au réseau. Chaque carte possède une adresse physique unique au monde gravée en usine : l'<strong>adresse MAC</strong>.</p>
+              </li>
+              <li class="mb-2">
+                <strong>Les Supports de Transmission :</strong>
+                <ul class="text-muted">
+                  <li><em>Filaire :</em> Câble à paires torsadées avec connecteur <strong>RJ45</strong> (cuivre), Câble coaxial, Fibre optique (haut débit sur longue distance).</li>
+                  <li><em>Sans fil :</em> Ondes radio (<strong>Wi-Fi</strong>, <strong>Bluetooth</strong>, Zigbee, 4G/5G).</li>
                 </ul>
               </li>
-              <li><strong>Les Équipements d'Interconnexion :</strong>
-                <ul>
-                  <li><strong>Commutateur (<em>Switch</em>) :</strong> Relie les équipements dans un même LAN et achemine les trames selon leur adresse MAC.</li>
-                  <li><strong>Routeur (<em>Passerelle</em>) :</strong> Interconnecte des réseaux différents (ex. LAN vers WAN/Internet) en se basant sur les adresses IP.</li>
-                  <li><strong>Point d'accès sans fil (<em>AP</em>) :</strong> Relie les postes Wi-Fi au réseau local filaire.</li>
+              <li class="mb-2">
+                <strong>Les Équipements d'Interconnexion :</strong>
+                <ul class="text-muted">
+                  <li><strong>Commutateur (<em>Switch</em>) :</strong> Relie plusieurs équipements au sein d'un même réseau local (LAN). Il lit l'adresse MAC de destination pour envoyer les trames uniquement au bon destinataire.</li>
+                  <li><strong>Routeur (<em>Router / Passerelle</em>) :</strong> Relie deux ou plusieurs réseaux différents (ex. relie un réseau local LAN à Internet). Il achemine les paquets en se basant sur les <strong>adresses IP</strong>.</li>
+                  <li><strong>Point d'accès sans fil (<em>Access Point - AP</em>) :</strong> Permet aux équipements Wi-Fi de se connecter au réseau local filaire.</li>
                 </ul>
               </li>
-            </ul>
+            </ol>
           </article>
 
           <!-- Chapitre 2 -->
@@ -161,36 +215,90 @@
             <h2><i class="bi bi-globe text-primary"></i> Chapitre 2 : Typologie et Architectures Réseau</h2>
             
             <h3>1. Classification selon l'étendue géographique</h3>
-            <div class="table-responsive">
+
+            <!-- Schéma Typologie et Étendue Géographique -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-classification-etendue.jpg" alt="Classification des Réseaux selon l'Étendue Géographique (PAN, LAN, WLAN, MAN, WAN)" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-globe text-primary me-1"></i> <strong>Figure 2.4</strong> : Classification selon l'étendue géographique &mdash; de l'échelle personnelle (PAN &lt; 10 m) à l'échelle planétaire (WAN / Internet).
+              </figcaption>
+            </figure>
+
+            <div class="table-responsive my-3">
               <table class="table table-custom">
                 <thead>
-                  <tr><th>Type</th><th>Signification</th><th>Portée</th><th>Exemples</th></tr>
+                  <tr>
+                    <th>Type de Réseau</th>
+                    <th>Signification</th>
+                    <th>Portée / Étendue</th>
+                    <th>Exemples</th>
+                  </tr>
                 </thead>
                 <tbody>
-                  <tr><td><span class="badge bg-secondary">PAN</span></td><td>Personal Area Network</td><td>Quelques mètres</td><td>Bluetooth montre / smartphone</td></tr>
-                  <tr><td><span class="badge bg-primary">LAN</span></td><td>Local Area Network</td><td>Salle, bâtiment, lycée</td><td>Salle d'informatique, réseau du lycée (RJ45 / Wi-Fi)</td></tr>
-                  <tr><td><span class="badge bg-warning text-dark">MAN</span></td><td>Metropolitan Area Network</td><td>Échelle d'une ville</td><td>Réseau reliant des campus universitaires d'une ville</td></tr>
-                  <tr><td><span class="badge bg-danger">WAN</span></td><td>Wide Area Network</td><td>Pays, monde</td><td><strong>Internet</strong>, réseau interbancaire</td></tr>
+                  <tr>
+                    <td><span class="badge bg-secondary">PAN</span></td>
+                    <td><em>Personal Area Network</em></td>
+                    <td>Quelques mètres (autour d'une personne)</td>
+                    <td>Connexion Bluetooth entre un smartphone et une montre connectée ou des écouteurs.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-primary">LAN</span></td>
+                    <td><em>Local Area Network</em></td>
+                    <td>Quelques dizaines de mètres à un bâtiment</td>
+                    <td>Réseau d'une salle d'informatique du lycée, réseau domestique, réseau d'une entreprise.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-info text-dark">WLAN</span></td>
+                    <td><em>Wireless LAN</em></td>
+                    <td>Même portée qu'un LAN mais sans fil</td>
+                    <td>Réseau Wi-Fi du lycée ou de la maison.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-warning text-dark">MAN</span></td>
+                    <td><em>Metropolitan Area Network</em></td>
+                    <td>À l'échelle d'une ville ou d'un campus</td>
+                    <td>Réseau reliant plusieurs campus universitaires d'une même ville.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-danger">WAN</span></td>
+                    <td><em>Wide Area Network</em></td>
+                    <td>À l'échelle d'un pays, d'un continent, du monde</td>
+                    <td><strong>Internet</strong>, réseau d'une banque internationale.</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
 
-            <h3 id="ch2-architectures">2. Les Architectures Logiques</h3>
+            <h3 id="ch2-architectures">2. Les Architectures Logiques de Réseau</h3>
+
+            <!-- Schéma Architectures Logiques : Client/Serveur vs P2P -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-architectures-logiques.jpg" alt="Architectures Logiques de Réseau : Client / Serveur vs Poste à Poste (P2P)" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-hdd-stack text-primary me-1"></i> <strong>Figure 2.5</strong> : Comparaison des architectures logiques &mdash; Centralisation Client / Serveur (requêtes &amp; services) vs Décentralisation Poste à Poste (n&oelig;uds pairs équivalents).
+              </figcaption>
+            </figure>
+
             <div class="row g-3 my-2">
               <div class="col-md-6">
                 <div class="card card-custom p-3 h-100 border-primary-subtle">
-                  <h5 class="h6 fw-bold text-primary"><i class="bi bi-hdd-stack"></i> Modèle Client / Serveur</h5>
-                  <p class="small text-muted mb-0">
-                    Des serveurs dédiés puissants centralisent et fournissent des services (Web, DNS, SQL) aux clients qui émettent des requêtes. Données centralisées et sécurité accrue.
-                  </p>
+                  <h4 class="h6 fw-bold text-primary"><i class="bi bi-hdd-stack me-2"></i>A. Architecture Client / Serveur</h4>
+                  <ul class="small text-muted ps-3 mb-0">
+                    <li><strong>Principe :</strong> Un ou plusieurs ordinateurs puissants et dédiés (<strong>les serveurs</strong>) fournissent des services ou des ressources à d'autres ordinateurs appelés <strong>clients</strong>.</li>
+                    <li><strong>Exemples de services :</strong> Serveur Web (HTTP/HTTPS), Serveur de noms (DNS), Serveur de fichiers, Serveur de bases de données (MySQL).</li>
+                    <li><strong>Avantages :</strong> Données centralisées, sécurité et sauvegardes faciles à gérer, gestion fine des accès.</li>
+                    <li><strong>Inconvénients :</strong> Si le serveur tombe en panne, le service devient indisponible pour tous les clients ; coût élevé.</li>
+                  </ul>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="card card-custom p-3 h-100 border-info-subtle">
-                  <h5 class="h6 fw-bold text-info"><i class="bi bi-people"></i> Poste à Poste (P2P / Peer-to-Peer)</h5>
-                  <p class="small text-muted mb-0">
-                    Chaque ordinateur est simultanément client et serveur. Tous les postes ont des privilèges équivalents et partagent directement des ressources sans serveur central.
-                  </p>
+                  <h4 class="h6 fw-bold text-info"><i class="bi bi-people me-2"></i>B. Architecture Poste à Poste (Peer-to-Peer / P2P)</h4>
+                  <ul class="small text-muted ps-3 mb-0">
+                    <li><strong>Principe :</strong> Chaque ordinateur du réseau est à la fois client et serveur. Tous les postes ont des privilèges équivalents et partagent directement leurs ressources.</li>
+                    <li><strong>Avantages :</strong> Facile et peu coûteux à mettre en place, pas de point de défaillance unique.</li>
+                    <li><strong>Inconvénients :</strong> Sécurité décentralisée et difficile à administrer, performances variables.</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -200,23 +308,137 @@
           <article class="course-section" id="ch3-adressage-ip">
             <h2><i class="bi bi-cpu-fill text-info"></i> Chapitre 3 : Adressage et Paramétrage Réseau</h2>
             
-            <p>Pour communiquer sur un réseau TCP/IP, tout équipement doit posséder 4 paramètres indispensables :</p>
-            <div class="callout callout-info">
-              <ul class="mb-0">
-                <li><strong>1. Adresse IPv4 :</strong> Identifiant logique sur 32 bits (4 octets de 0 à 255, ex. <code>192.168.1.15</code>) avec <strong>Adresse IP = NetID (Réseau) + HostID (Machine)</strong>.</li>
-                <li><strong>2. Masque de sous-réseau :</strong> Délimite la partie Réseau et la partie Hôte (ex. <code>255.255.255.0</code>).</li>
-                <li><strong>3. Passerelle par défaut (Gateway) :</strong> Adresse IP du routeur pour acheminer les paquets hors du réseau local.</li>
-                <li><strong>4. Serveur DNS :</strong> Traduit les noms d'hôtes conviviaux (ex. <code>www.education.tn</code>) en adresses IP numériques.</li>
-              </ul>
+            <p>Pour qu'un équipement puisse communiquer sur un réseau TCP/IP, il doit être correctement paramétré avec quatre informations fondamentales :</p>
+            <div class="card card-custom border-info-subtle p-3 mb-4 bg-body-tertiary">
+              <h5 class="h6 fw-bold text-info mb-2"><i class="bi bi-gear-wide-connected me-2"></i>Paramètres Réseau Indispensables</h5>
+              <div class="row g-2 small">
+                <div class="col-md-6"><span class="badge bg-primary me-2">1</span> <strong>Adresse IP :</strong> <code>192.168.1.15</code> (Identifiant logique sur 32 bits)</div>
+                <div class="col-md-6"><span class="badge bg-info text-dark me-2">2</span> <strong>Masque de sous-réseau :</strong> <code>255.255.255.0</code> (Délimitation NetID / HostID)</div>
+                <div class="col-md-6"><span class="badge bg-warning text-dark me-2">3</span> <strong>Passerelle par défaut :</strong> <code>192.168.1.1</code> (IP du Routeur vers l'extérieur)</div>
+                <div class="col-md-6"><span class="badge bg-success me-2">4</span> <strong>Serveur DNS :</strong> <code>192.168.1.1</code> / <code>8.8.8.8</code> (Résolution de noms de domaine)</div>
+              </div>
             </div>
 
-            <h3>Adresses Privées (RFC 1918) vs Publiques</h3>
+            <h3>1. L'Adresse Physique (Adresse MAC)</h3>
+
+            <!-- Schéma Adresse MAC -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-adresse-mac.jpg" alt="Structure et Anatomie d'une Adresse MAC" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-cpu text-info me-1"></i> <strong>Figure 3.1</strong> : Structure d'une adresse MAC physique (48 bits / 6 octets) &mdash; 3 octets OUI Constructeur et 3 octets Identifiant unique de la carte NIC.
+              </figcaption>
+            </figure>
+
             <ul>
-              <li><strong>Classe A Privée :</strong> <code>10.0.0.0</code> à <code>10.255.255.255</code> (/8)</li>
-              <li><strong>Classe B Privée :</strong> <code>172.16.0.0</code> à <code>172.31.255.255</code> (/12)</li>
-              <li><strong>Classe C Privée :</strong> <code>192.168.0.0</code> à <code>192.168.255.255</code> (/16 ou /24)</li>
-              <li><strong>Boucle Locale (Loopback) :</strong> <code>127.0.0.1</code> (teste la pile TCP/IP interne de la machine).</li>
+              <li><strong>Définition :</strong> Identifiant physique unique attribué en usine à la carte réseau (<em>Media Access Control</em>).</li>
+              <li><strong>Format :</strong> Codée sur <strong>48 bits</strong> (6 octets), généralement écrite en notation hexadécimale séparée par des deux-points ou des tirets.</li>
+              <li><strong>Structure (2 blocs de 24 bits / 3 octets) :</strong>
+                <ul>
+                  <li><strong>OUI (<em>Organizationally Unique Identifier</em>) :</strong> Les 3 premiers octets (24 bits) correspondent au code officiel attribué par l'organisme international <strong>IEEE</strong> pour identifier le fabricant/constructeur (ex. Intel, Cisco, Realtek, Apple).</li>
+                  <li><strong>Numéro de série / Carte :</strong> Les 3 derniers octets (24 bits) constituent l'identifiant propre attribué par le fabricant à chaque carte individuelle pour garantir son unicité mondiale.</li>
+                </ul>
+              </li>
+              <li><strong>Exemple :</strong> <code>00:1A:2B:3C:4D:5E</code> (où <code>00:1A:2B</code> est l'OUI du constructeur et <code>3C:4D:5E</code> est le numéro de série de la carte).</li>
             </ul>
+
+            <h3>2. L'Adresse Logique (Adresse IPv4)</h3>
+            <ul>
+              <li><strong>Définition :</strong> Adresse logique modifiable identifiant un équipement sur un réseau IP.</li>
+              <li><strong>Format :</strong> Codée sur <strong>32 bits</strong> (4 octets), représentée sous forme de 4 nombres décimaux séparés par des points (de 0 à 255).</li>
+              <li><strong>Exemple :</strong> <code>192.168.1.10</code></li>
+              <li><strong>Structure :</strong> Une adresse IP se décompose en deux parties :</li>
+            </ul>
+            <div class="p-3 bg-body-tertiary rounded-3 text-center my-3 border font-monospace fw-bold text-primary">
+              Adresse IP = Partie Réseau (NetID) + Partie Hôte / Machine (HostID)
+            </div>
+
+            <h3>3. Le Masque de Sous-Réseau (<em>Subnet Mask</em>)</h3>
+
+            <!-- Schéma IPv4 et Masque -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-ipv4-masque.jpg" alt="Anatomie d'une Adresse IPv4 et son Masque de Sous-Réseau" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-diagram-2 text-info me-1"></i> <strong>Figure 3.2</strong> : Décomposition d'une adresse IPv4 (32 bits), conversion binaire (NetID vs HostID) et adresses particulières du sous-réseau.
+              </figcaption>
+            </figure>
+
+            <ul>
+              <li><strong>Rôle :</strong> Permet de délimiter avec précision où s'arrête la partie Réseau (<em>NetID</em>) et où commence la partie Hôte (<em>HostID</em>).</li>
+              <li><strong>Exemple :</strong> Si IP = <code>192.168.1.10</code> et Masque = <code>255.255.255.0</code> :
+                <ul>
+                  <li>Les trois premiers octets (<code>255.255.255</code>) indiquent le Réseau : <code>192.168.1.0</code></li>
+                  <li>Le dernier octet (<code>0</code>) identifie la machine : <code>.10</code></li>
+                </ul>
+              </li>
+              <li><strong>Adresses particulières dans un sous-réseau :</strong>
+                <ul>
+                  <li><strong>Adresse du réseau :</strong> Tous les bits de la partie hôte sont à 0 (ex. <code>192.168.1.0</code>). <em>Non attribuable à un poste.</em></li>
+                  <li><strong>Adresse de diffusion (<em>Broadcast</em>) :</strong> Tous les bits de la partie hôte sont à 1 / 255 (ex. <code>192.168.1.255</code>). Sert à envoyer un message à tous les postes du réseau. <em>Non attribuable à un poste.</em></li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3>4. Adresses Privées vs Adresses Publiques</h3>
+
+            <!-- Schéma Adresses Privées vs Publiques -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-ip-privees-publiques.jpg" alt="Adresses IPv4 Privées RFC 1918 vs Adresses Publiques" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-shield-check text-info me-1"></i> <strong>Figure 3.3</strong> : Plages d'adresses privées (RFC 1918 Classes A, B, C) au sein du LAN et conversion vers adresse publique unique via Passerelle NAT.
+              </figcaption>
+            </figure>
+
+            <ul>
+              <li><strong>Adresses Privées (RFC 1918 - utilisées uniquement à l'intérieur d'un réseau local) :</strong>
+                <ul>
+                  <li><strong>Classe A Privée :</strong> <code>10.0.0.0</code> à <code>10.255.255.255</code> (/8)</li>
+                  <li><strong>Classe B Privée :</strong> <code>172.16.0.0</code> à <code>172.31.255.255</code> (/12)</li>
+                  <li><strong>Classe C Privée :</strong> <code>192.168.0.0</code> à <code>192.168.255.255</code> (/16 ou /24)</li>
+                </ul>
+              </li>
+              <li><strong>Adresses Publiques :</strong> Uniques au monde, routables sur Internet (attribuées par les fournisseurs d'accès FAI).</li>
+              <li><strong>Boucle Locale (<em>Loopback</em>) :</strong> <code>127.0.0.1</code> (teste la pile TCP/IP interne de la machine sans envoyer de paquets sur le réseau).</li>
+            </ul>
+
+            <h3>5. Rôle de la Passerelle par Défaut et du DNS</h3>
+
+            <!-- Schéma Passerelle et Serveur DNS -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-passerelle-dns.jpg" alt="Rôle de la Passerelle par Défaut et du Serveur DNS" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-hdd-network text-info me-1"></i> <strong>Figure 3.4</strong> : Rôle de la Passerelle par Défaut (acheminement LAN &rarr; WAN) et Résolution de noms de domaine par le Serveur DNS.
+              </figcaption>
+            </figure>
+
+            <ul>
+              <li><strong>Passerelle par défaut (<em>Default Gateway</em>) :</strong> Adresse IP de l'interface locale du routeur. Lorsqu'un ordinateur veut envoyer un paquet vers une machine située <strong>hors de son réseau local</strong>, il l'envoie à la passerelle.</li>
+              <li><strong>Serveur DNS (<em>Domain Name System</em>) :</strong> Agit comme l'annuaire d'Internet. Il traduit un nom de domaine compréhensible par l'humain (ex. <code>www.education.tn</code>) en adresse IP numérique utilisable par la machine (ex. <code>196.203.241.10</code>).</li>
+            </ul>
+
+            <h3>6. Mode d'attribution de la configuration IP</h3>
+
+            <!-- Schéma Attribution IP : Statique vs DHCP -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-dhcp-vs-statique.jpg" alt="Attribution de la Configuration IP : Statique vs Dynamique DHCP" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-magic text-info me-1"></i> <strong>Figure 3.5</strong> : Attribution Statique (saisie manuelle permanente) vs Attribution Dynamique DHCP (distribution automatique avec bail IP).
+              </figcaption>
+            </figure>
+
+            <div class="row g-3 my-2">
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-secondary-subtle">
+                  <h4 class="h6 fw-bold"><i class="bi bi-pencil me-2 text-secondary"></i>Configuration Statique (Manuelle)</h4>
+                  <p class="small text-muted mb-0">L'administrateur saisit manuellement l'IP, le masque, la passerelle et le DNS sur chaque machine de manière permanente.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card-custom p-3 h-100 border-primary-subtle">
+                  <h4 class="h6 fw-bold text-primary"><i class="bi bi-magic me-2"></i>Configuration Dynamique (DHCP)</h4>
+                  <p class="small text-muted mb-0">Un serveur <strong>DHCP</strong> (<em>Dynamic Host Configuration Protocol</em>) attribue automatiquement et temporairement (bail) tous les paramètres réseau dès que l'équipement se connecte.</p>
+                </div>
+              </div>
+            </div>
           </article>
 
           <!-- OUTIL INTERACTIF : CALCULATEUR IP -->
@@ -276,12 +498,43 @@
           <!-- Chapitre 4 -->
           <article class="course-section" id="ch4-securite-reseau">
             <h2><i class="bi bi-shield-lock-fill text-danger"></i> Chapitre 4 : Sécurité du Réseau Local (Pare-feu et Listes d'Accès)</h2>
+            
+            <h3>1. Le Pare-feu (<em>Firewall</em>)</h3>
             <p>
-              Le <strong>pare-feu (Firewall)</strong> filtre le trafic réseau entrant et sortant selon les adresses IP et les ports de communication (ex: autoriser HTTP <code>80</code>, HTTPS <code>443</code>, bloquer Telnet <code>23</code>).
+              Un pare-feu contrôle et filtre le trafic réseau entrant et sortant en fonction d'un ensemble de règles prédéfinies :
             </p>
+
+            <!-- Schéma Pare-feu / Firewall -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-firewall.jpg" alt="Fonctionnement d'un Pare-feu (Filtrage IP et Filtrage par Port/Protocole)" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-shield-check text-danger me-1"></i> <strong>Figure 4.1</strong> : Fonctionnement d'un Pare-feu (<em>Firewall</em>) &mdash; Filtrage par adresses IP et filtrage par ports/protocoles (Flux autorisés PERMIT vs Bloqués DENY).
+              </figcaption>
+            </figure>
+
+            <ul>
+              <li><strong>Filtrage par adresse IP :</strong> Autoriser ou bloquer les flux provenant d'adresses spécifiques.</li>
+              <li><strong>Filtrage par port / protocole :</strong> Bloquer les ports non utilisés pour éviter les intrusions (ex. autoriser le port HTTP <code>80</code> et HTTPS <code>443</code>, mais bloquer le port Telnet <code>23</code>).</li>
+            </ul>
+
+            <h3>2. Les Listes de Contrôle d'Accès (<strong>ACL</strong> - <em>Access Control Lists</em>)</h3>
             <p>
-              Les <strong>listes de contrôle d'accès (ACL)</strong> sont des règles séquentielles d'autorisation (<code>PERMIT</code>) ou de refus (<code>DENY</code>) appliquées sur les routeurs ou commutateurs.
+              Une ACL est une liste séquentielle de règles d'autorisation (<strong>Permit</strong>) ou de refus (<strong>Deny</strong>) appliquées aux interfaces d'un routeur, d'un commutateur ou d'un pare-feu :
             </p>
+
+            <!-- Schéma ACL / Access Control Lists -->
+            <figure class="figure-custom my-4">
+              <img src="img/02-reseaux/reseaux-acl.jpg" alt="Fonctionnement Séquentiel d'une Liste de Contrôle d'Accès ACL" class="img-fluid rounded-3 shadow-sm border">
+              <figcaption class="text-center text-muted small mt-2">
+                <i class="bi bi-list-check text-danger me-1"></i> <strong>Figure 4.2</strong> : Évaluation séquentielle de haut en bas d'une Liste de Contrôle d'Accès (ACL) avec règle implicite <em>Deny All</em>.
+              </figcaption>
+            </figure>
+
+            <div class="card card-custom p-3 border-danger-subtle bg-body-tertiary font-monospace small mb-3">
+              <div><span class="badge bg-success me-2">Règle 1</span> PERMIT IP 192.168.1.10 -&gt; ANY <span class="text-muted">(Autoriser le PC du professeur)</span></div>
+              <div class="my-1"><span class="badge bg-danger me-2">Règle 2</span> DENY TCP ANY -&gt; ANY PORT 80 <span class="text-muted">(Bloquer l'accès Web pour tous les autres)</span></div>
+              <div><span class="badge bg-secondary me-2">Règle 3</span> DENY ANY -&gt; ANY <span class="text-muted">(Refus implicite de tout le reste)</span></div>
+            </div>
           </article>
 
           <!-- Pagination -->

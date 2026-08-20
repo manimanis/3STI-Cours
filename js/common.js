@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTableOfContents();
   initBackToTop();
   initGlobalSearch();
+  initImageLightbox();
 });
 
 // 1. Gestion du Thème Clair / Sombre
@@ -314,3 +315,98 @@ window.openOSModal = function(osKey) {
   const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
   bsModal.show();
 };
+
+// 6. Gestion du Zoom d'images et Figures dans une Modale Lightbox
+function initImageLightbox() {
+  // Créer dynamiquement la modale Lightbox si elle n'existe pas
+  let modalEl = document.getElementById('imageLightboxModal');
+  if (!modalEl) {
+    const modalHtml = `
+      <div class="modal fade modal-lightbox" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+          <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between align-items-center">
+              <div class="d-flex align-items-center gap-2 overflow-hidden me-2">
+                <i class="bi bi-zoom-in text-info fs-5"></i>
+                <h5 class="modal-title fs-6 fw-bold text-truncate" id="lightboxTitle">Aperçu de l'illustration</h5>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <a id="lightboxDirectLink" href="#" target="_blank" class="btn btn-sm btn-outline-info rounded-pill px-3" title="Ouvrir le fichier original dans un nouvel onglet">
+                  <i class="bi bi-box-arrow-up-right me-1"></i> Plein écran
+                </a>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+              </div>
+            </div>
+            <div class="modal-body text-center">
+              <img id="lightboxImg" src="" alt="Illustration agrandie" class="lightbox-img img-fluid">
+            </div>
+            <div class="modal-footer justify-content-center text-center">
+              <div id="lightboxCaption" class="lightbox-caption mb-0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    modalEl = document.getElementById('imageLightboxModal');
+  }
+
+  const titleEl = document.getElementById('lightboxTitle');
+  const imgEl = document.getElementById('lightboxImg');
+  const captionEl = document.getElementById('lightboxCaption');
+  const directLinkEl = document.getElementById('lightboxDirectLink');
+  
+  if (!modalEl || !titleEl || !imgEl) return;
+
+  // Sélectionner toutes les figures et images du contenu pédagogique
+  const figures = document.querySelectorAll('.figure-custom, .course-content figure');
+  
+  figures.forEach(figure => {
+    const img = figure.querySelector('img');
+    if (!img) return;
+
+    // Ajouter le badge indicateur "Agrandir"
+    if (!figure.querySelector('.lightbox-zoom-hint')) {
+      const hint = document.createElement('div');
+      hint.className = 'lightbox-zoom-hint';
+      hint.innerHTML = '<i class="bi bi-zoom-in me-1"></i> Agrandir';
+      figure.appendChild(hint);
+    }
+
+    figure.addEventListener('click', (e) => {
+      // Éviter si l'utilisateur clique sur un lien externe éventuel
+      if (e.target.closest('a') && !e.target.closest('.figure-custom') && !e.target.closest('figure')) return;
+      
+      const figcaption = figure.querySelector('figcaption');
+      const captionText = figcaption ? figcaption.innerHTML : (img.alt || '');
+      const cleanTitle = img.alt || (figcaption ? figcaption.textContent.trim() : "Illustration agrandie");
+
+      imgEl.src = img.src;
+      imgEl.alt = cleanTitle;
+      titleEl.textContent = cleanTitle;
+      if (captionEl) captionEl.innerHTML = captionText;
+      if (directLinkEl) directLinkEl.href = img.src;
+
+      const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      bsModal.show();
+    });
+  });
+
+  // Gérer également les images directes dans le contenu qui ne sont pas dans une figure
+  document.querySelectorAll('.course-content img:not(.no-lightbox)').forEach(img => {
+    if (img.closest('.figure-custom') || img.closest('figure') || img.closest('.modal')) return;
+    
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', () => {
+      const cleanTitle = img.alt || "Illustration agrandie";
+      imgEl.src = img.src;
+      imgEl.alt = cleanTitle;
+      titleEl.textContent = cleanTitle;
+      if (captionEl) captionEl.textContent = img.alt || '';
+      if (directLinkEl) directLinkEl.href = img.src;
+
+      const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      bsModal.show();
+    });
+  });
+}
