@@ -175,10 +175,20 @@ const COURSE_SEARCH_INDEX = [
   { title: "Outil : Calculateur de Sous-Réseau IPv4", url: "02-reseaux.html#calculateur-ip", category: "Réseaux", keywords: "calculateur outil sous reseau cidr binaire broadcast plage hotes ip" },
   { title: "Exercices & Ateliers : Réseaux (20 QCM, Calculs)", url: "02-reseaux-exercices.html#ex1-qcm20-reseau", category: "Réseaux", keywords: "exercices reseaux qcm 20 questions calculs ip ping tracert nslookup packet tracer serveur python" },
   
-  // Web
-  { title: "Cours : Développement Web (HTML5, CSS3, JS)", url: "03-web.html#html5-cours", category: "Développement Web", keywords: "html5 balises semantiques formulaires css3 box model animations javascript dom variables prompt alert" },
-  { title: "Outil : Live Web Playground", url: "03-web.html#web-playground", category: "Développement Web", keywords: "editeur playground live tester code web html css javascript rendu direct" },
-  { title: "Exercices : 30 Exercices Corrigés (HTML, CSS, JS)", url: "03-web-exercices.html#ex-html5", category: "Développement Web", keywords: "exercices web 30 exercices corriges html5 formulaires css3 calcul boite javascript moyenne dom formater" },
+  // Web - 03.1 HTML5
+  { title: "Cours : 03.1 Développement Web - HTML5", url: "03-web_html.html#html5-cours", category: "Web • HTML5", keywords: "html5 balises semantiques conteneurs div span medias audio video figure formulaires text email password select textarea table validation" },
+  { title: "Exercices & Ateliers : 03.1 Web - HTML5 (QCM, Formulaires, Tableaux)", url: "03-web_html-exercices.html#ex-theorie-html5", category: "Web • HTML5", keywords: "exercices html5 qcm semantique formulaires inscription club audio video validation iframe tableau" },
+
+  // Web - 03.2 CSS3
+  { title: "Cours : 03.2 Développement Web - CSS3", url: "03-web_css.html#css-intro", category: "Web • CSS3", keywords: "css3 selecteurs cascade box model boite margin padding border position absolute relative fixed sticky flex display transitions keyframes animations" },
+  { title: "Exercices & Ateliers : 03.2 Web - CSS3 (QCM, Box Model, Animations)", url: "03-web_css-exercices.html#ex-theorie-css3", category: "Web • CSS3", keywords: "exercices css3 qcm selecteurs calcul box model mise en page positionnement carte profil animation rotation" },
+
+  // Web - 03.3 JavaScript
+  { title: "Cours : 03.3 Développement Web - JavaScript", url: "03-web_js.html#js-intro", category: "Web • JavaScript", keywords: "javascript js variables let const types string math date array boucles for while conditions if switch fonctions dom getelementbyid innerhtml evenements onclick oninput" },
+  { title: "Exercices & Ateliers : 03.3 Web - JavaScript (QCM, Algorithmes, DOM)", url: "03-web_js-exercices.html#ex-theorie-js", category: "Web • JavaScript", keywords: "exercices javascript qcm algorithmes table multiplication chaine palindrome moyenne dom saisie dynamique validation" },
+
+  // Outil Web Playground
+  { title: "Outil : Live Web Playground (HTML5 / CSS3 / JavaScript)", url: "03-web_html.html#web-playground", category: "Développement Web", keywords: "editeur playground live tester code web html css javascript rendu direct console editeur interactif" },
   
   // BDR & SQL
   { title: "Cours : Bases de Données & SQL (MySQL)", url: "04-bd.html#ch1-concepts-bdr", category: "Bases de Données", keywords: "base de donnees bdr relationnel sgbdr mysql table champ primary key foreign key check cascade ldd lmd select" },

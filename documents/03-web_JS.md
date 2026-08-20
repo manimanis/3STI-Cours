@@ -19,7 +19,7 @@
 1. **Script externe (Méthode recommandée) :**
 Le code est placé dans un fichier d'extension `.js`, relié dans la page HTML via la balise `<script>` :
 ```html
-<script src="traitement.js" type="text/javascript"></script>
+<script src="traitement.js"></script>
 
 ```
 

@@ -37,8 +37,24 @@
                 class="bi bi-motherboard"></i> SE</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i
                 class="bi bi-diagram-3"></i> Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i>
-              Web</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle" href="#" id="navbarWebDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-code-slash"></i> Web
+            </a>
+            <ul class="dropdown-menu dropdown-menu-custom shadow-lg" aria-labelledby="navbarWebDropdown">
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-html text-danger me-1"></i> 03.1 HTML5</h6></li>
+              <li><a class="dropdown-item" href="03-web_html.html"><i class="bi bi-journal-text text-danger me-2"></i> Cours HTML5</a></li>
+              <li><a class="dropdown-item" href="03-web_html-exercices.html"><i class="bi bi-pencil-square text-danger me-2"></i> Exercices HTML5</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-css text-primary me-1"></i> 03.2 CSS3</h6></li>
+              <li><a class="dropdown-item" href="03-web_css.html"><i class="bi bi-journal-text text-primary me-2"></i> Cours CSS3</a></li>
+              <li><a class="dropdown-item" href="03-web_css-exercices.html"><i class="bi bi-pencil-square text-primary me-2"></i> Exercices CSS3</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-js text-warning me-1"></i> 03.3 JavaScript</h6></li>
+              <li><a class="dropdown-item" href="03-web_js.html"><i class="bi bi-journal-text text-warning me-2"></i> Cours JavaScript</a></li>
+              <li><a class="dropdown-item" href="03-web_js-exercices.html"><i class="bi bi-pencil-square text-warning me-2"></i> Exercices JavaScript</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i>
               BDR</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom active" href="programme.html"><i
@@ -137,39 +153,64 @@
               <li><strong>Sécurité locale :</strong> Configuration de base du pare-feu et des listes d'accès (ACL) pour sécuriser les postes de travail.</li>
             </ul>
 
-            <h3 id="prog-web">D. Développement Web et Interactivité</h3>
-            <ul>
-              <li><strong>HTML5 (Création et structuration de pages web) :</strong>
-                <ul>
-                  <li><em>Éléments d'en-tête :</em> <code>&lt;title&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;script&gt;</code>.</li>
-                  <li><em>Conteneurs et intégration :</em> <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;iframe&gt;</code>.</li>
-                  <li><em>Balises sémantiques :</em> <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</li>
-                  <li><em>Texte, médias et compléments :</em> <code>&lt;address&gt;</code>, <code>&lt;cite&gt;</code>, <code>&lt;output&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;source&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>.</li>
-                  <li><em>Formulaires :</em> Création et champs d'entrée (<code>text</code>, <code>email</code>, <code>tel</code>, <code>password</code>, <code>number</code>, <code>date</code>, <code>time</code>, <code>range</code>, <code>checkbox</code>, <code>radio</code>, <code>button</code>, <code>submit</code>, <code>reset</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;option&gt;</code>).</li>
-                  <li><em>Événements :</em> <code>onload</code>, <code>onclick</code>, <code>onfocus</code>, <code>onblur</code>, <code>oninput</code>, <code>onchange</code>.</li>
-                </ul>
-              </li>
-              <li><strong>CSS3 (Mise en forme et styles) :</strong>
-                <ul>
-                  <li><em>Sélecteurs :</em> Universel (<code>*</code>), de type/élément, identifiant (<code>#id</code>), classe (<code>.class</code>), groupe, et combiné (<code>element.class</code>).</li>
-                  <li><em>Mise en page et boîte :</em> <code>width</code>, <code>height</code>, <code>margin</code>, <code>padding</code>, <code>display</code>, <code>position</code> (<em>absolute, relative, fixed, static, sticky</em>), <code>float</code>, <code>box-shadow</code>, <code>overflow</code>, <code>opacity</code>.</li>
-                  <li><em>Mise en forme du contenu :</em> Propriétés de texte, d'arrière-plan, bordures, tableaux et listes.</li>
-                  <li><em>Transitions et animations :</em> Effets de transition (<code>transition</code>) et animations basiques (<code>@keyframes</code>, <code>animation</code>).</li>
-                </ul>
-              </li>
-              <li><strong>JavaScript (Interactivité côté client) :</strong>
-                <ul>
-                  <li>Emplacement et liaison du script (intégré ou fichier externe <code>.js</code>).</li>
-                  <li>Instructions d'entrée/sortie : <code>prompt()</code>, <code>alert()</code>, <code>document.write()</code>, propriété <code>innerHTML</code>.</li>
-                  <li>Manipulation du DOM : Accès aux éléments par identifiant (<code>document.getElementById()</code>).</li>
-                  <li>Variables et constantes : Déclaration (<code>let</code>, <code>const</code>), typage et portée (locale / globale).</li>
-                  <li>Types et objets standards : <code>String</code>, <code>Number</code>, <code>Boolean</code>, <code>Array</code>, <code>Date</code>, <code>Math</code>.</li>
-                  <li>Structures de contrôle : Conditionnelles (<code>if</code>, <code>else</code>, <code>else if</code>, <code>switch</code>) et itératives (<code>for</code>, <code>while</code>, <code>do...while</code>).</li>
-                  <li>Fonctions : Déclaration, passage de paramètres et appel.</li>
-                </ul>
-              </li>
-              <li><strong>Validation :</strong> Utilisation des outils de validation HTML5 et CSS3 du W3C.</li>
-            </ul>
+            <h3 id="prog-web">D. Domaine Web et Interactivité</h3>
+
+            <!-- D.1 HTML5 -->
+            <div class="p-3 mb-3 bg-body-tertiary border rounded-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <h4 class="h5 mb-0 text-danger" id="prog-html5"><i class="bi bi-filetype-html me-1"></i> D.1. HTML5 : Création &amp; Structuration de Pages Web</h4>
+                <div class="btn-group">
+                  <a href="03-web_html.html" class="btn btn-sm btn-outline-danger"><i class="bi bi-journal-text me-1"></i> Cours HTML5</a>
+                  <a href="03-web_html-exercices.html" class="btn btn-sm btn-danger"><i class="bi bi-pencil-square me-1"></i> Exercices HTML5</a>
+                </div>
+              </div>
+              <ul class="mb-0">
+                <li><em>Éléments d'en-tête :</em> <code>&lt;title&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;script&gt;</code>.</li>
+                <li><em>Conteneurs et intégration :</em> <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;iframe&gt;</code>.</li>
+                <li><em>Balises sémantiques :</em> <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+                <li><em>Texte, médias et compléments :</em> <code>&lt;address&gt;</code>, <code>&lt;cite&gt;</code>, <code>&lt;output&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;source&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>.</li>
+                <li><em>Formulaires :</em> Création et champs d'entrée (<code>text</code>, <code>email</code>, <code>tel</code>, <code>password</code>, <code>number</code>, <code>date</code>, <code>time</code>, <code>range</code>, <code>checkbox</code>, <code>radio</code>, <code>button</code>, <code>submit</code>, <code>reset</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;datalist&gt;</code>, <code>&lt;option&gt;</code>).</li>
+                <li><em>Validation :</em> Validateur officiel W3C HTML5.</li>
+              </ul>
+            </div>
+
+            <!-- D.2 CSS3 -->
+            <div class="p-3 mb-3 bg-body-tertiary border rounded-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <h4 class="h5 mb-0 text-primary" id="prog-css3"><i class="bi bi-filetype-css me-1"></i> D.2. CSS3 : Mise en Forme &amp; Styles Visuels</h4>
+                <div class="btn-group">
+                  <a href="03-web_css.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-journal-text me-1"></i> Cours CSS3</a>
+                  <a href="03-web_css-exercices.html" class="btn btn-sm btn-primary"><i class="bi bi-pencil-square me-1"></i> Exercices CSS3</a>
+                </div>
+              </div>
+              <ul class="mb-0">
+                <li><em>Sélecteurs :</em> Universel (<code>*</code>), de type/élément, identifiant (<code>#id</code>), classe (<code>.class</code>), groupe, et combiné (<code>element.class</code>).</li>
+                <li><em>Mise en page et boîte :</em> <code>width</code>, <code>height</code>, <code>margin</code>, <code>padding</code>, <code>display</code>, <code>position</code> (<em>absolute, relative, fixed, static, sticky</em>), <code>float</code>, <code>box-shadow</code>, <code>overflow</code>, <code>opacity</code>.</li>
+                <li><em>Mise en forme du contenu :</em> Propriétés de texte, d'arrière-plan, bordures, tableaux et listes.</li>
+                <li><em>Transitions et animations :</em> Effets de transition (<code>transition</code>) et animations basiques (<code>@keyframes</code>, <code>animation</code>).</li>
+                <li><em>Validation :</em> Validateur officiel W3C CSS.</li>
+              </ul>
+            </div>
+
+            <!-- D.3 JavaScript -->
+            <div class="p-3 mb-3 bg-body-tertiary border rounded-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <h4 class="h5 mb-0 text-warning-emphasis" id="prog-js"><i class="bi bi-filetype-js me-1"></i> D.3. JavaScript : Interactivité Côté Client &amp; DOM</h4>
+                <div class="btn-group">
+                  <a href="03-web_js.html" class="btn btn-sm btn-outline-warning text-dark"><i class="bi bi-journal-text me-1"></i> Cours JS</a>
+                  <a href="03-web_js-exercices.html" class="btn btn-sm btn-warning text-dark"><i class="bi bi-pencil-square me-1"></i> Exercices JS</a>
+                </div>
+              </div>
+              <ul class="mb-0">
+                <li><em>Emplacement et liaison :</em> Scripts intégrés et fichiers externes <code>.js</code>.</li>
+                <li><em>Entrée/Sortie :</em> <code>prompt()</code>, <code>alert()</code>, <code>document.write()</code>, propriété <code>innerHTML</code>.</li>
+                <li><em>Manipulation du DOM &amp; Événements :</em> <code>document.getElementById()</code>, <code>onload</code>, <code>onclick</code>, <code>onfocus</code>, <code>onblur</code>, <code>oninput</code>, <code>onchange</code>.</li>
+                <li><em>Variables et typage :</em> Déclaration (<code>let</code>, <code>const</code>), types et portée.</li>
+                <li><em>Objets prédéfinis :</em> <code>String</code>, <code>Number</code>, <code>Boolean</code>, <code>Array</code>, <code>Date</code>, <code>Math</code>.</li>
+                <li><em>Structures de contrôle :</em> Conditions (<code>if</code>, <code>else</code>, <code>else if</code>, <code>switch</code>) et boucles (<code>for</code>, <code>while</code>, <code>do...while</code>).</li>
+                <li><em>Fonctions :</em> Déclaration, paramètres et valeurs de retour.</li>
+              </ul>
+            </div>
           </article>
 
           <!-- SECTION 2 : Domaine 2 -->

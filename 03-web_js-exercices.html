@@ -33,7 +33,24 @@
           <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> SE</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom active" href="03-web.html"><i class="bi bi-code-slash"></i> Web</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle active" href="#" id="navbarWebDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-code-slash"></i> Web
+            </a>
+            <ul class="dropdown-menu dropdown-menu-custom shadow-lg" aria-labelledby="navbarWebDropdown">
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-html text-danger me-1"></i> 03.1 HTML5</h6></li>
+              <li><a class="dropdown-item" href="03-web_html.html"><i class="bi bi-journal-text text-danger me-2"></i> Cours HTML5</a></li>
+              <li><a class="dropdown-item" href="03-web_html-exercices.html"><i class="bi bi-pencil-square text-danger me-2"></i> Exercices HTML5</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-css text-primary me-1"></i> 03.2 CSS3</h6></li>
+              <li><a class="dropdown-item" href="03-web_css.html"><i class="bi bi-journal-text text-primary me-2"></i> Cours CSS3</a></li>
+              <li><a class="dropdown-item" href="03-web_css-exercices.html"><i class="bi bi-pencil-square text-primary me-2"></i> Exercices CSS3</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-js text-warning me-1"></i> 03.3 JavaScript</h6></li>
+              <li><a class="dropdown-item" href="03-web_js.html"><i class="bi bi-journal-text text-warning me-2"></i> Cours JavaScript</a></li>
+              <li><a class="dropdown-item active" href="03-web_js-exercices.html"><i class="bi bi-pencil-square text-warning me-2"></i> Exercices JavaScript</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> BDR</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
@@ -60,17 +77,17 @@
       <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
-          <li class="breadcrumb-item"><a href="03-web_js.html" class="text-decoration-none">03. Développement Web (JS)</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Exercices JavaScript Corrigés</li>
+          <li class="breadcrumb-item"><a href="03-web_js.html" class="text-decoration-none">03.3 Développement Web (JavaScript)</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Exercices Corrigés</li>
         </ol>
       </nav>
 
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
         <div>
-          <span class="badge-domain badge-web mb-2">
-            <i class="bi bi-filetype-js"></i> Exercices Pratiques &bull; JavaScript
+          <span class="badge-domain badge-js mb-2">
+            <i class="bi bi-filetype-js"></i> Domaine 1.D &bull; Exercices JavaScript
           </span>
-          <h1 class="h2 text-heading fw-bold mb-1">03. Exercices &amp; Ateliers JavaScript</h1>
+          <h1 class="h2 text-heading fw-bold mb-1">03.3 Exercices &amp; Ateliers JavaScript</h1>
           <p class="text-muted mb-0">Évaluation théorique (QCM 20 questions, associations, trace d'exécution, détection d'erreurs, vrai/faux) et 10 ateliers pratiques JS intégralement corrigés.</p>
         </div>
 
@@ -118,7 +135,7 @@
               <span class="text-muted small d-none d-md-inline">&bull; Objets String/Math/Date/Array, DOM, Événements & Validation Formulaire</span>
             </div>
             <div class="btn-group">
-              <a href="03-web-exercices.html" class="btn btn-sm btn-outline-danger"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
+              <a href="03-web_html-exercices.html" class="btn btn-sm btn-outline-danger"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
               <a href="03-web_css-exercices.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-filetype-css me-1"></i> 2. CSS3</a>
               <a href="03-web_js-exercices.html" class="btn btn-sm btn-warning text-dark active fw-bold"><i class="bi bi-filetype-js me-1"></i> 3. JavaScript</a>
             </div>
@@ -383,7 +400,7 @@ alert("Valeur extraite : " + resultat);</code></pre>
               <div class="accordion-item">
                 <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jsAt1">Atelier 1 : Calculatrice de Moyenne avec Contrôle Numérique</button></h3>
                 <div id="jsAt1" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Contrôler deux notes ($0 \le \text{note} \le 20$), calculer la moyenne pondérée et afficher la décision.</p>
+                  <p><strong>Objectif :</strong> Contrôler deux notes (comprises entre 0 et 20), calculer la moyenne pondérée et afficher la décision.</p>
                   <pre><code class="language-javascript">function calculerMoyenne() {
     let v_dc = Number(document.getElementById("dc").value);
     let v_ds = Number(document.getElementById("ds").value);

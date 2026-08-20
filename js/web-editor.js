@@ -1,5 +1,5 @@
 /**
- * Module Spécifique : Développement Web (03-web.html, 03-web_css.html, 03-web_js.html)
+ * Module Spécifique : Développement Web (03-web_html.html, 03-web_css.html, 03-web_js.html)
  * Gestion du Live Web Playground avec Coloration Syntaxique en Direct
  */
 

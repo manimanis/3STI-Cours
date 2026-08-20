@@ -38,8 +38,24 @@
                 class="bi bi-motherboard"></i> SE</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i
                 class="bi bi-diagram-3"></i> Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i>
-              Web</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle" href="#" id="navbarWebDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-code-slash"></i> Web
+            </a>
+            <ul class="dropdown-menu dropdown-menu-custom shadow-lg" aria-labelledby="navbarWebDropdown">
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-html text-danger me-1"></i> 03.1 HTML5</h6></li>
+              <li><a class="dropdown-item" href="03-web_html.html"><i class="bi bi-journal-text text-danger me-2"></i> Cours HTML5</a></li>
+              <li><a class="dropdown-item" href="03-web_html-exercices.html"><i class="bi bi-pencil-square text-danger me-2"></i> Exercices HTML5</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-css text-primary me-1"></i> 03.2 CSS3</h6></li>
+              <li><a class="dropdown-item" href="03-web_css.html"><i class="bi bi-journal-text text-primary me-2"></i> Cours CSS3</a></li>
+              <li><a class="dropdown-item" href="03-web_css-exercices.html"><i class="bi bi-pencil-square text-primary me-2"></i> Exercices CSS3</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-js text-warning me-1"></i> 03.3 JavaScript</h6></li>
+              <li><a class="dropdown-item" href="03-web_js.html"><i class="bi bi-journal-text text-warning me-2"></i> Cours JavaScript</a></li>
+              <li><a class="dropdown-item" href="03-web_js-exercices.html"><i class="bi bi-pencil-square text-warning me-2"></i> Exercices JavaScript</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i>
               BDR</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i
@@ -545,20 +561,20 @@
               </div>
               <div class="card-body">
                 <p>
-                  Un capteur à ultrasons HC-SR04 connecté à une carte ESP32 émet une impulsion. Le microcontrôleur mesure un temps de retour de l'écho de $t = 882\,\mu\text{s}$ ($882 \times 10^{-6}\text{ s}$).
-                  La vitesse du son dans l'air est $v = 340\text{ m/s} = 0{,}034\text{ cm/\mu s}$.
+                  Un capteur à ultrasons HC-SR04 connecté à une carte ESP32 émet une impulsion. Le microcontrôleur mesure un temps de retour de l'écho de <strong>t = 882 &mu;s</strong> (882 &times; 10<sup>-6</sup> s).
+                  La vitesse du son dans l'air est <strong>v = 340 m/s = 0,034 cm/&mu;s</strong>.
                 </p>
                 <ol>
-                  <li>Donnez la formule littérale permettant de calculer la distance $D$ en fonction de $v$ et de $t$.</li>
-                  <li>Calculez la distance $D$ séparant le capteur de l'obstacle en centimètres.</li>
-                  <li>Si un obstacle est situé à $10\text{ cm}$, quelle sera la durée $t$ de l'impulsion mesurée sur la broche <code>Echo</code> ?</li>
+                  <li>Donnez la formule littérale permettant de calculer la distance <strong>D</strong> en fonction de <strong>v</strong> et de <strong>t</strong>.</li>
+                  <li>Calculez la distance <strong>D</strong> séparant le capteur de l'obstacle en centimètres.</li>
+                  <li>Si un obstacle est situé à <strong>10 cm</strong>, quelle sera la durée <strong>t</strong> de l'impulsion mesurée sur la broche <code>Echo</code> ?</li>
                 </ol>
                 <details class="p-3 bg-body-tertiary rounded-3 mt-3">
                   <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir la solution détaillée</summary>
                   <div class="mt-2 small">
-                    <p><strong>1. Formule :</strong> $D = \frac{v \times t}{2}$</p>
-                    <p><strong>2. Calcul distance :</strong> $D = \frac{0{,}034\text{ cm/\mu s} \times 882\,\mu\text{s}}{2} = \frac{29{,}988}{2} \approx \mathbf{15\text{ cm}}$.</p>
-                    <p><strong>3. Durée pour 10 cm :</strong> $t = \frac{2 \times D}{v} = \frac{2 \times 10}{0{,}034} \approx \mathbf{588{,}24\,\mu\text{s}}$.</p>
+                    <p><strong>1. Formule :</strong> D = (v &times; t) / 2</p>
+                    <p><strong>2. Calcul distance :</strong> D = (0,034 cm/&mu;s &times; 882 &mu;s) / 2 = 29,988 / 2 &approx; <strong>15 cm</strong>.</p>
+                    <p><strong>3. Durée pour 10 cm :</strong> t = (2 &times; D) / v = (2 &times; 10) / 0,034 &approx; <strong>588,24 &mu;s</strong>.</p>
                   </div>
                 </details>
               </div>
@@ -571,17 +587,17 @@
               </div>
               <div class="card-body">
                 <p>
-                  L'ADC de l'ESP32 possède une résolution de 12 bits (valeurs comprises entre 0 et $2^{12}-1 = 4095$) pour une plage de tension d'entrée de 0 à $3{,}3\text{ V}$.
+                  L'ADC de l'ESP32 possède une résolution de 12 bits (valeurs comprises entre 0 et <strong>2<sup>12</sup> &minus; 1 = 4095</strong>) pour une plage de tension d'entrée de 0 à <strong>3,3 V</strong>.
                 </p>
                 <ol>
-                  <li>Quelle valeur numérique $N$ lira l'ADC si la tension délivrée par le pont diviseur de la LDR est de $1{,}65\text{ V}$ ?</li>
-                  <li>Si le programme lit la valeur numérique $N = 1024$, quelle est la tension correspondante $U$ ?</li>
+                  <li>Quelle valeur numérique <strong>N</strong> lira l'ADC si la tension délivrée par le pont diviseur de la LDR est de <strong>1,65 V</strong> ?</li>
+                  <li>Si le programme lit la valeur numérique <strong>N = 1024</strong>, quelle est la tension correspondante <strong>U</strong> ?</li>
                 </ol>
                 <details class="p-3 bg-body-tertiary rounded-3 mt-3">
                   <summary class="fw-bold text-primary cursor-pointer"><i class="bi bi-eye-fill me-1"></i> Voir la solution détaillée</summary>
                   <div class="mt-2 small">
-                    <p><strong>1. Valeur numérique :</strong> $N = \frac{1{,}65\text{ V}}{3{,}3\text{ V}} \times 4095 = 0{,}5 \times 4095 \approx \mathbf{2047}$ (ou 2048).</p>
-                    <p><strong>2. Tension correspondante :</strong> $U = \frac{1024}{4095} \times 3{,}3\text{ V} \approx \mathbf{0{,}825\text{ V}}$.</p>
+                    <p><strong>1. Valeur numérique :</strong> N = (1,65 V / 3,3 V) &times; 4095 = 0,5 &times; 4095 &approx; <strong>2047</strong> (ou 2048).</p>
+                    <p><strong>2. Tension correspondante :</strong> U = (1024 / 4095) &times; 3,3 V &approx; <strong>0,825 V</strong>.</p>
                   </div>
                 </details>
               </div>

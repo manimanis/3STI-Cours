@@ -34,7 +34,24 @@
           <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> SE</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom active" href="03-web.html"><i class="bi bi-code-slash"></i> Web</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle active" href="#" id="navbarWebDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-code-slash"></i> Web
+            </a>
+            <ul class="dropdown-menu dropdown-menu-custom shadow-lg" aria-labelledby="navbarWebDropdown">
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-html text-danger me-1"></i> 03.1 HTML5</h6></li>
+              <li><a class="dropdown-item" href="03-web_html.html"><i class="bi bi-journal-text text-danger me-2"></i> Cours HTML5</a></li>
+              <li><a class="dropdown-item" href="03-web_html-exercices.html"><i class="bi bi-pencil-square text-danger me-2"></i> Exercices HTML5</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-css text-primary me-1"></i> 03.2 CSS3</h6></li>
+              <li><a class="dropdown-item" href="03-web_css.html"><i class="bi bi-journal-text text-primary me-2"></i> Cours CSS3</a></li>
+              <li><a class="dropdown-item" href="03-web_css-exercices.html"><i class="bi bi-pencil-square text-primary me-2"></i> Exercices CSS3</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-js text-warning me-1"></i> 03.3 JavaScript</h6></li>
+              <li><a class="dropdown-item active" href="03-web_js.html"><i class="bi bi-journal-text text-warning me-2"></i> Cours JavaScript</a></li>
+              <li><a class="dropdown-item" href="03-web_js-exercices.html"><i class="bi bi-pencil-square text-warning me-2"></i> Exercices JavaScript</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> BDR</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
@@ -61,17 +78,17 @@
       <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
-          <li class="breadcrumb-item"><a href="03-web.html" class="text-decoration-none">03. Développement Web</a></li>
-          <li class="breadcrumb-item active" aria-current="page">JavaScript (Cours)</li>
+          <li class="breadcrumb-item"><a href="03-web_html.html" class="text-decoration-none">03.1 Développement Web</a></li>
+          <li class="breadcrumb-item active" aria-current="page">03.3 JavaScript (Cours)</li>
         </ol>
       </nav>
 
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
         <div>
-          <span class="badge-domain badge-web mb-2">
+          <span class="badge-domain badge-js mb-2">
             <i class="bi bi-filetype-js"></i> Domaine 1.D &bull; Dynamisme &amp; Interactivité
           </span>
-          <h1 class="h2 text-heading fw-bold mb-1">03. Développement Web : JavaScript</h1>
+          <h1 class="h2 text-heading fw-bold mb-1">03.3 Développement Web : JavaScript</h1>
           <p class="text-muted mb-0">Cours complet : Syntaxe, types, opérateurs, objets prédéfinis (<code>String</code>, <code>Math</code>, <code>Date</code>, <code>Array</code>), structures de contrôle, fonctions et manipulation du DOM.</p>
         </div>
 
@@ -119,7 +136,7 @@
               <span class="text-muted small d-none d-md-inline">&bull; Interactivité, Objets Standards, Fonctions & Manipulation du DOM</span>
             </div>
             <div class="btn-group">
-              <a href="03-web.html" class="btn btn-sm btn-outline-secondary"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
+              <a href="03-web_html.html" class="btn btn-sm btn-outline-secondary"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
               <a href="03-web_css.html" class="btn btn-sm btn-outline-secondary"><i class="bi bi-filetype-css me-1"></i> 2. CSS3</a>
               <a href="03-web_js.html" class="btn btn-sm btn-warning text-dark active fw-bold"><i class="bi bi-filetype-js me-1"></i> 3. JavaScript</a>
             </div>
@@ -197,7 +214,7 @@
                 <div class="card card-custom p-3 h-100 border-primary-subtle">
                   <h4 class="h6 fw-bold text-primary"><i class="bi bi-file-earmark-code me-1"></i> 1. Script externe (Recommandé)</h4>
                   <p class="small text-muted mb-2">Code placé dans un fichier <code>.js</code> relié via la balise <code>&lt;script&gt;</code> :</p>
-                  <pre class="mb-0 small"><code class="language-html">&lt;script src="traitement.js" type="text/javascript"&gt;&lt;/script&gt;</code></pre>
+                  <pre class="mb-0 small"><code class="language-html">&lt;script src="traitement.js"&gt;&lt;/script&gt;</code></pre>
                 </div>
               </div>
               <div class="col-md-6">
@@ -369,15 +386,15 @@ score = 15; // Valide</code></pre>
                 </thead>
                 <tbody>
                   <tr><td><code>ch.length</code></td><td>Longueur totale (nombre de caractères).</td><td><code>"STI".length &rarr; 3</code></td></tr>
-                  <tr><td><code>ch.charAt(p)</code> ou <code>ch[p]</code></td><td>Caractère à la position $p$ (de $0$ à $\text{length}-1$).</td><td><code>"Bonjour".charAt(1) &rarr; "o"</code></td></tr>
+                  <tr><td><code>ch.charAt(p)</code> ou <code>ch[p]</code></td><td>Caractère à la position <code>p</code> (de <code>0</code> à <code>length - 1</code>).</td><td><code>"Bonjour".charAt(1) &rarr; "o"</code></td></tr>
                   <tr><td><code>ch.indexOf(motif, [p])</code></td><td>Première position du motif (retourne <code>-1</code> si absent).</td><td><code>"informatique".indexOf("for") &rarr; 2</code></td></tr>
                   <tr><td><code>ch.lastIndexOf(motif)</code></td><td>Dernière position du motif dans la chaîne.</td><td><code>"ananas".lastIndexOf("a") &rarr; 4</code></td></tr>
-                  <tr><td><code>ch.substring(d, f)</code></td><td>Extrait de l'indice $d$ inclus à l'indice $f$ <strong>exclu</strong>.</td><td><code>"Informatique".substring(2, 6) &rarr; "form"</code></td></tr>
+                  <tr><td><code>ch.substring(d, f)</code></td><td>Extrait de l'indice <code>d</code> inclus à l'indice <code>f</code> <strong>exclu</strong>.</td><td><code>"Informatique".substring(2, 6) &rarr; "form"</code></td></tr>
                   <tr><td><code>ch.replace(ch1, ch2)</code></td><td>Remplace la 1ère occurrence de <code>ch1</code> par <code>ch2</code>.</td><td><code>"bonjour".replace("jour", "soir") &rarr; "bonsoir"</code></td></tr>
                   <tr><td><code>ch.toLowerCase()</code></td><td>Convertit toute la chaîne en minuscules.</td><td><code>"STI".toLowerCase() &rarr; "sti"</code></td></tr>
                   <tr><td><code>ch.toUpperCase()</code></td><td>Convertit toute la chaîne en majuscules.</td><td><code>"tunis".toUpperCase() &rarr; "TUNIS"</code></td></tr>
                   <tr><td><code>ch.trim()</code></td><td>Supprime les espaces superflus au début et à la fin.</td><td><code>"  test  ".trim() &rarr; "test"</code></td></tr>
-                  <tr><td><code>ch.charCodeAt(p)</code></td><td>Code ASCII décimal du caractère à la position $p$.</td><td><code>"A".charCodeAt(0) &rarr; 65</code></td></tr>
+                  <tr><td><code>ch.charCodeAt(p)</code></td><td>Code ASCII décimal du caractère à la position <code>p</code>.</td><td><code>"A".charCodeAt(0) &rarr; 65</code></td></tr>
                   <tr><td><code>String.fromCharCode(n)</code></td><td>Construit un caractère à partir de son code ASCII.</td><td><code>String.fromCharCode(65) &rarr; "A"</code></td></tr>
                 </tbody>
               </table>
@@ -394,7 +411,7 @@ score = 15; // Valide</code></pre>
                   <tr><td><code>Math.sqrt(x)</code></td><td>Racine carrée d'un nombre positif.</td><td><code>Math.sqrt(25) &rarr; 5</code></td></tr>
                   <tr><td><code>Math.round(x)</code></td><td>Arrondi à l'entier le plus proche.</td><td><code>Math.round(4.6) &rarr; 5</code></td></tr>
                   <tr><td><code>Math.trunc(x)</code></td><td>Supprime les décimales (partie entière).</td><td><code>Math.trunc(4.9) &rarr; 4</code></td></tr>
-                  <tr><td><code>Math.random()</code></td><td>Nombre réel pseudo-aléatoire dans $[0, 1[$.</td><td><code>Math.random() &rarr; 0.7341...</code></td></tr>
+                  <tr><td><code>Math.random()</code></td><td>Nombre réel pseudo-aléatoire dans [0, 1[ (0 inclus, 1 exclu).</td><td><code>Math.random() &rarr; 0.7341...</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -563,8 +580,9 @@ champ.style.display = "none"; // Masque complètement l'élément</code></pre>
 
           <!-- Pagination -->
           <div class="course-pagination">
-            <a href="03-web_css.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Module Précédent : 02. CSS3</a>
+            <a href="03-web_css.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Module Précédent : 03.2 CSS3</a>
             <a href="03-web_js-exercices.html" class="pagination-btn bg-warning text-dark fw-bold">Passer aux Ateliers JS <i class="bi bi-pencil-square ms-1"></i></a>
+            <a href="04-bd.html" class="pagination-btn">Module Suivant : 04. Bases de Données <i class="bi bi-arrow-right ms-1"></i></a>
           </div>
 
         </div>

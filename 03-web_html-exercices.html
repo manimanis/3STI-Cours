@@ -33,7 +33,24 @@
           <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> SE</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom active" href="03-web.html"><i class="bi bi-code-slash"></i> Web</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle active" href="#" id="navbarWebDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-code-slash"></i> Web
+            </a>
+            <ul class="dropdown-menu dropdown-menu-custom shadow-lg" aria-labelledby="navbarWebDropdown">
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-html text-danger me-1"></i> 03.1 HTML5</h6></li>
+              <li><a class="dropdown-item" href="03-web_html.html"><i class="bi bi-journal-text text-danger me-2"></i> Cours HTML5</a></li>
+              <li><a class="dropdown-item active" href="03-web_html-exercices.html"><i class="bi bi-pencil-square text-danger me-2"></i> Exercices HTML5</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-css text-primary me-1"></i> 03.2 CSS3</h6></li>
+              <li><a class="dropdown-item" href="03-web_css.html"><i class="bi bi-journal-text text-primary me-2"></i> Cours CSS3</a></li>
+              <li><a class="dropdown-item" href="03-web_css-exercices.html"><i class="bi bi-pencil-square text-primary me-2"></i> Exercices CSS3</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-js text-warning me-1"></i> 03.3 JavaScript</h6></li>
+              <li><a class="dropdown-item" href="03-web_js.html"><i class="bi bi-journal-text text-warning me-2"></i> Cours JavaScript</a></li>
+              <li><a class="dropdown-item" href="03-web_js-exercices.html"><i class="bi bi-pencil-square text-warning me-2"></i> Exercices JavaScript</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i> BDR</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
@@ -60,26 +77,25 @@
       <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Accueil</a></li>
-          <li class="breadcrumb-item"><a href="03-web.html" class="text-decoration-none">03. Développement Web</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Exercices HTML5 Corrigés</li>
+          <li class="breadcrumb-item"><a href="03-web_html.html" class="text-decoration-none">03.1 Développement Web (HTML5)</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Exercices Corrigés</li>
         </ol>
       </nav>
 
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-        <div>
-          <span class="badge-domain badge-web mb-2">
-            <i class="bi bi-filetype-html"></i> Exercices Pratiques &bull; HTML5
+          <span class="badge-domain badge-html mb-2">
+            <i class="bi bi-filetype-html"></i> Domaine 1.D &bull; Exercices HTML5
           </span>
-          <h1 class="h2 text-heading fw-bold mb-1">03. Exercices &amp; Ateliers HTML5</h1>
-          <p class="text-muted mb-0">Évaluation théorique (QCM 20 questions, associations, détection d'erreurs, vrai/faux) et 10 ateliers pratiques HTML5 intégralement corrigés.</p>
+          <h1 class="h2 text-heading fw-bold mb-1">03.1 Exercices HTML5</h1>
+          <p class="text-muted mb-0">Série officielle des 15 exercices d'application et d'évaluation avec énoncés, codes sources corrigés et projet intégrateur.</p>
         </div>
 
         <!-- Boutons de Bascule Cours / Exercices -->
         <div class="btn-group p-1 bg-body-tertiary rounded-pill border">
-          <a href="03-web.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
+          <a href="03-web_html.html" class="btn btn-sm btn-outline-secondary border-0 rounded-pill px-3 fw-bold">
             <i class="bi bi-journal-text me-1"></i> Cours HTML5
           </a>
-          <a href="03-web-exercices.html" class="btn btn-sm btn-danger rounded-pill px-3 fw-bold">
+          <a href="03-web_html-exercices.html" class="btn btn-sm btn-danger rounded-pill px-3 fw-bold">
             <i class="bi bi-pencil-square me-1"></i> Exercices HTML5
           </a>
         </div>
@@ -101,7 +117,7 @@
             <hr class="my-3">
             <div class="p-3 bg-body-tertiary rounded-3 text-center">
               <div class="small fw-bold text-muted mb-2">Besoin d'un rappel ?</div>
-              <a href="03-web.html" class="btn btn-sm btn-outline-danger w-100 fw-bold">
+              <a href="03-web_html.html" class="btn btn-sm btn-outline-danger w-100 fw-bold">
                 <i class="bi bi-journal-text me-1"></i> Relire le Cours HTML5
               </a>
             </div>
@@ -118,248 +134,275 @@
               <span class="text-muted small d-none d-md-inline">&bull; Structure, Sémantique, Tableaux, Médias & Formulaires</span>
             </div>
             <div class="btn-group">
-              <a href="03-web-exercices.html" class="btn btn-sm btn-danger active fw-bold"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
+              <a href="03-web_html-exercices.html" class="btn btn-sm btn-danger active fw-bold"><i class="bi bi-filetype-html me-1"></i> 1. HTML5</a>
               <a href="03-web_css-exercices.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-filetype-css me-1"></i> 2. CSS3</a>
               <a href="03-web_js-exercices.html" class="btn btn-sm btn-outline-warning text-dark"><i class="bi bi-filetype-js me-1"></i> 3. JavaScript</a>
             </div>
-          </div>
+             <!-- SÉRIE OFFICIELLE DE 15 EXERCICES D'APPLICATION ET D'ÉVALUATION -->
 
-          <!-- PARTIE 2 : EXERCICES THÉORIQUES -->
-          <article class="course-section" id="ex-theorie-html5">
-            <h2><i class="bi bi-patch-question-fill text-danger"></i> Partie 1 : Exercices Théoriques HTML5</h2>
+          <!-- SECTION 1 : STRUCTURE FONDAMENTALE, SÉMANTIQUE & TYPOGRAPHIE -->
+          <article class="course-section" id="ex-partie1-structure-semantique">
+            <h2><i class="bi bi-diagram-3 text-danger"></i> Partie 1 : Structure Fondamentale, Sémantique &amp; Typographie (Ex. 1 à 6)</h2>
 
-            <div class="accordion" id="accordionTheorieHTML">
+            <div class="accordion" id="accordionPartie1">
               
-              <!-- Exercice 1 : QCM -->
+              <!-- Exercice 1 -->
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieQCM">
-                    <span class="badge bg-danger me-2">QCM</span> Exercice 1 : Questionnaire à Choix Multiple (20 Questions)
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex1">
+                    <span class="badge bg-danger me-2">Exercice 1</span> QCM sur la Structure Fondamentale &amp; Sémantique
                   </button>
                 </h3>
-                <div id="theorieQCM" class="accordion-collapse collapse">
+                <div id="ex1" class="accordion-collapse collapse">
                   <div class="accordion-body">
-                    <p class="text-muted small">Cochez la bonne réponse pour chaque question, puis vérifiez avec le corrigé détaillé en fin de section.</p>
+                    <p class="text-muted small"><strong>Énoncé :</strong> Pour chaque question, choisir la seule bonne réponse parmi les propositions.</p>
                     
                     <ol class="list-group list-group-numbered mb-3">
                       <li class="list-group-item">
-                        <strong>Quelle déclaration doit impérativement figurer à la première ligne d'un document HTML5 ?</strong><br>
-                        A. <code>&lt;html&gt;</code> | <strong class="text-success">B. <code>&lt;!DOCTYPE html&gt;</code></strong> | C. <code>&lt;meta charset="utf-8"&gt;</code> | D. <code>&lt;head&gt;</code>
+                        <strong>La déclaration du Doctype en HTML5 s'écrit :</strong><br>
+                        a) <code>&lt;!DOCTYPE HTML5&gt;</code><br>
+                        <strong class="text-success">b) <code>&lt;!DOCTYPE html&gt;</code></strong> &nbsp;<span class="badge bg-success-subtle text-success border">Bonne réponse</span><br>
+                        c) <code>&lt;doctype html5&gt;</code><br>
+                        d) <code>&lt;?xml version="1.0"?&gt;</code>
                       </li>
                       <li class="list-group-item">
-                        <strong>Quelle balise contient les métadonnées et liaisons vers les feuilles de style ?</strong><br>
-                        A. <code>&lt;body&gt;</code> | B. <code>&lt;header&gt;</code> | <strong class="text-success">C. <code>&lt;head&gt;</code></strong> | D. <code>&lt;main&gt;</code>
+                        <strong>Quelle balise représente le contenu central et unique d'une page web ?</strong><br>
+                        a) <code>&lt;section&gt;</code><br>
+                        b) <code>&lt;body&gt;</code><br>
+                        <strong class="text-success">c) <code>&lt;main&gt;</code></strong> &nbsp;<span class="badge bg-success-subtle text-success border">Bonne réponse</span><br>
+                        d) <code>&lt;article&gt;</code>
                       </li>
                       <li class="list-group-item">
-                        <strong>Quelle balise sémantique représente le contenu principal et unique d'une page ?</strong><br>
-                        A. <code>&lt;section&gt;</code> | B. <code>&lt;article&gt;</code> | <strong class="text-success">C. <code>&lt;main&gt;</code></strong> | D. <code>&lt;div&gt;</code>
+                        <strong>Quelle balise permet de créer une zone dépliable/rétractable nativement ?</strong><br>
+                        a) <code>&lt;dropdown&gt;</code><br>
+                        <strong class="text-success">b) <code>&lt;details&gt;</code></strong> &nbsp;<span class="badge bg-success-subtle text-success border">Bonne réponse</span><br>
+                        c) <code>&lt;summary&gt;</code><br>
+                        d) <code>&lt;dialog&gt;</code>
                       </li>
                       <li class="list-group-item">
-                        <strong>Quelle balise permet d'insérer une ligne horizontale de rupture thématique ?</strong><br>
-                        A. <code>&lt;br&gt;</code> | <strong class="text-success">B. <code>&lt;hr&gt;</code></strong> | C. <code>&lt;line&gt;</code> | D. <code>&lt;border&gt;</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Pour ouvrir un lien hypertexte dans un nouvel onglet, quelle valeur de <code>target</code> utilise-t-on ?</strong><br>
-                        A. <code>_self</code> | B. <code>_parent</code> | <strong class="text-success">C. <code>_blank</code></strong> | D. <code>_new</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quel attribut est obligatoire sur <code>&lt;img&gt;</code> pour décrire l'image en cas de non-affichage ?</strong><br>
-                        A. <code>title</code> | <strong class="text-success">B. <code>alt</code></strong> | C. <code>src</code> | D. <code>name</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quel conteneur permet d'associer sémantiquement une image et sa légende ?</strong><br>
-                        A. <code>&lt;aside&gt;</code> et <code>&lt;cite&gt;</code> | <strong class="text-success">B. <code>&lt;figure&gt;</code> et <code>&lt;figcaption&gt;</code></strong> | C. <code>&lt;div&gt;</code> et <code>&lt;p&gt;</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quelle balise permet de créer un bloc interactif dépliable/repliable sans JS ?</strong><br>
-                        A. <code>&lt;output&gt;</code> | <strong class="text-success">B. <code>&lt;details&gt;</code></strong> | C. <code>&lt;address&gt;</code> | D. <code>&lt;mark&gt;</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quelle balise définit une cellule d'en-tête dans un tableau HTML ?</strong><br>
-                        A. <code>&lt;td&gt;</code> | B. <code>&lt;tr&gt;</code> | <strong class="text-success">C. <code>&lt;th&gt;</code></strong> | D. <code>&lt;thead&gt;</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Pour fusionner horizontalement 3 colonnes dans un tableau, on utilise :</strong><br>
-                        A. <code>rowspan="3"</code> | <strong class="text-success">B. <code>colspan="3"</code></strong> | C. <code>span="3"</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Pour créer un groupe de boutons radio à choix exclusif, ils doivent partager :</strong><br>
-                        A. Le même <code>id</code> | <strong class="text-success">B. Le même attribut <code>name</code></strong> | C. La même <code>value</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quel type d'<code>&lt;input&gt;</code> affiche une glissière horizontale pour choisir une valeur numérique ?</strong><br>
-                        A. <code>type="slider"</code> | B. <code>type="number"</code> | <strong class="text-success">C. <code>type="range"</code></strong> | D. <code>type="scroll"</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quel attribut force l'utilisateur à renseigner un champ avant soumission ?</strong><br>
-                        A. <code>validate</code> | <strong class="text-success">B. <code>required</code></strong> | C. <code>mandatory</code> | D. <code>check</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quelle balise encadre un groupe de champs avec bordure et titre dans un formulaire ?</strong><br>
-                        A. <code>&lt;group&gt;</code> | <strong class="text-success">B. <code>&lt;fieldset&gt;</code></strong> | C. <code>&lt;box&gt;</code> | D. <code>&lt;section&gt;</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Dans <code>&lt;ol type="i" start="4"&gt;</code>, le premier élément affichera :</strong><br>
-                        A. <code>1.</code> | B. <code>a.</code> | <strong class="text-success">C. <code>iv.</code></strong> | D. <code>IV.</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quel conteneur permet d'intégrer une page HTML externe à l'intérieur d'un cadre ?</strong><br>
-                        A. <code>&lt;frame&gt;</code> | <strong class="text-success">B. <code>&lt;iframe&gt;</code></strong> | C. <code>&lt;embed&gt;</code> | D. <code>&lt;object&gt;</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quelle méthode d'envoi de formulaire transmet les données dans l'URL ?</strong><br>
-                        A. <code>method="post"</code> | <strong class="text-success">B. <code>method="get"</code></strong> | C. <code>method="url"</code> | D. <code>method="send"</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quel attribut associe sémantiquement une balise <code>&lt;label&gt;</code> à son champ ?</strong><br>
-                        A. <code>name</code> | <strong class="text-success">B. <code>for</code></strong> (égal à l'<code>id</code> du champ) | C. <code>to</code> | D. <code>target</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quelle balise met en surbrillance un mot comme un feutre surligneur jaune ?</strong><br>
-                        A. <code>&lt;em&gt;</code> | <strong class="text-success">B. <code>&lt;mark&gt;</code></strong> | C. <code>&lt;strong&gt;</code> | D. <code>&lt;highlight&gt;</code>
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Quel événement HTML natif se déclenche lorsque l'utilisateur modifie la saisie d'un champ ?</strong><br>
-                        A. <code>onclick</code> | B. <code>onload</code> | <strong class="text-success">C. <code>oninput</code></strong> (ou <code>onchange</code>) | D. <code>onhover</code>
+                        <strong>Quelle balise doit être utilisée pour afficher le titre d'une œuvre (ex. titre d'un livre) ?</strong><br>
+                        <strong class="text-success">a) <code>&lt;cite&gt;</code></strong> &nbsp;<span class="badge bg-success-subtle text-success border">Bonne réponse</span><br>
+                        b) <code>&lt;q&gt;</code><br>
+                        c) <code>&lt;address&gt;</code><br>
+                        d) <code>&lt;em&gt;</code>
                       </li>
                     </ol>
 
                     <div class="p-3 bg-success-subtle border border-success rounded-3">
-                      <strong><i class="bi bi-check-circle-fill text-success me-1"></i> Grille de correction du QCM :</strong><br>
-                      <code>1:B | 2:C | 3:C | 4:B | 5:C | 6:B | 7:B | 8:B | 9:C | 10:B | 11:B | 12:C | 13:B | 14:B | 15:C | 16:B | 17:B | 18:B | 19:B | 20:C</code>
+                      <strong><i class="bi bi-check-circle-fill text-success me-1"></i> Synthèse de la correction :</strong>
+                      <p class="small text-muted mb-0">1 &rarr; <strong>b</strong> (standard HTML5 insensible à la casse mais conventionnellement en minuscules) | 2 &rarr; <strong>c</strong> (<code>&lt;main&gt;</code> est unique par page) | 3 &rarr; <strong>b</strong> (<code>&lt;details&gt;</code> encapsule <code>&lt;summary&gt;</code>) | 4 &rarr; <strong>a</strong> (<code>&lt;cite&gt;</code> est dédié aux références d'œuvres).</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Exercice 2 : Associations -->
+              <!-- Exercice 2 -->
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieAssoc">
-                    <span class="badge bg-primary me-2">Associations</span> Exercice 2 : Exercices d'Association par Correspondance
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex2">
+                    <span class="badge bg-warning text-dark me-2">Exercice 2</span> Analyse et Détection d'Erreurs de Syntaxe (5 Erreurs)
                   </button>
                 </h3>
-                <div id="theorieAssoc" class="accordion-collapse collapse">
+                <div id="ex2" class="accordion-collapse collapse">
                   <div class="accordion-body">
-                    <h5 class="fw-bold">Association A : Balises sémantiques et rôles</h5>
-                    <div class="table-responsive my-2">
-                      <table class="table table-custom">
-                        <thead><tr><th>Balise</th><th>Rôle sémantique</th></tr></thead>
-                        <tbody>
-                          <tr><td><strong>1. <code>&lt;header&gt;</code></strong></td><td>Zone d'en-tête (logo, titre de document). (1 &rarr; c)</td></tr>
-                          <tr><td><strong>2. <code>&lt;nav&gt;</code></strong></td><td>Regroupement de liens de navigation principale. (2 &rarr; d)</td></tr>
-                          <tr><td><strong>3. <code>&lt;aside&gt;</code></strong></td><td>Contenu périphérique complémentaire (barre latérale). (3 &rarr; e)</td></tr>
-                          <tr><td><strong>4. <code>&lt;footer&gt;</code></strong></td><td>Pied de page (droits d'auteur, contacts). (4 &rarr; a)</td></tr>
-                          <tr><td><strong>5. <code>&lt;article&gt;</code></strong></td><td>Contenu autonome réutilisable (actualité, billet). (5 &rarr; b)</td></tr>
-                        </tbody>
-                      </table>
+                    <p><strong>Énoncé :</strong> Le fragment de code HTML suivant comporte <strong>5 erreurs</strong>. Identifiez-les et donnez la version corrigée.</p>
+                    
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-danger">Code erroné</span></div>
+                      <pre><code class="language-html">&lt;HEAD&gt;
+  &lt;meta charset=UTF-8&gt;
+  &lt;title&gt;Ma Page Web
+  &lt;link rel="style" href="style.css"&gt;
+&lt;/HEAD&gt;
+&lt;body&gt;
+  &lt;h1&gt;Bienvenue sur mon site&lt;/h1&gt;
+  &lt;img source="images/logo.png"&gt;
+  &lt;p&gt;Consultez la &lt;a href="cours.html" target="new_page"&gt;documentation&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
                     </div>
 
-                    <h5 class="fw-bold mt-4">Association B : Types d'<code>&lt;input&gt;</code> et fonctions</h5>
-                    <div class="table-responsive my-2">
-                      <table class="table table-custom">
-                        <thead><tr><th>Type d'input</th><th>Fonction</th></tr></thead>
-                        <tbody>
-                          <tr><td><strong>1. <code>password</code></strong></td><td>Masque les caractères saisis pour préserver la confidentialité. (1 &rarr; b)</td></tr>
-                          <tr><td><strong>2. <code>number</code></strong></td><td>Saisie de valeurs numériques avec bornes <code>min</code>/<code>max</code>. (2 &rarr; d)</td></tr>
-                          <tr><td><strong>3. <code>radio</code></strong></td><td>Choix exclusif parmi plusieurs options mutuellement exclusives. (3 &rarr; a)</td></tr>
-                          <tr><td><strong>4. <code>reset</code></strong></td><td>Réinitialise tous les champs du formulaire aux valeurs initiales. (4 &rarr; e)</td></tr>
-                          <tr><td><strong>5. <code>submit</code></strong></td><td>Déclenche la soumission des données saisies vers l'URL d'action. (5 &rarr; c)</td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Exercice 3 : Interprétation Tableau & Formulaire -->
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieInterp">
-                    <span class="badge bg-warning text-dark me-2">Analyse</span> Exercice 3 : Interprétation de Tableau et Formulaire
-                  </button>
-                </h3>
-                <div id="theorieInterp" class="accordion-collapse collapse">
-                  <div class="accordion-body">
-                    <h5 class="fw-bold">1. Analyse du code d'un tableau HTML :</h5>
-                    <pre><code class="language-html">&lt;table border="1"&gt;
-  &lt;tr&gt;
-    &lt;th colspan="2"&gt;Période&lt;/th&gt;
-    &lt;th rowspan="2"&gt;Salle&lt;/th&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-    &lt;td&gt;Matin&lt;/td&gt;
-    &lt;td&gt;Après-midi&lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/table&gt;</code></pre>
-                    <div class="p-3 bg-body-tertiary rounded-3 border">
-                      <strong>Questions & Réponses :</strong>
-                      <ul>
-                        <li><strong>Combien de colonnes ce tableau comporte-t-il au total ?</strong> Il comporte <strong>3 colonnes</strong> (Période occupe 2 colonnes + Salle occupe 1 colonne).</li>
-                        <li><strong>Quel effet produit l'attribut <code>rowspan="2"</code> sur la cellule « Salle » ?</strong> Elle fusionne verticalement les 2 lignes du tableau pour cette colonne.</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Exercice 4 : Détection d'erreurs -->
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieErreurs">
-                    <span class="badge bg-danger me-2">Débogage</span> Exercice 4 : Détection et Correction d'Anomalies HTML5
-                  </button>
-                </h3>
-                <div id="theorieErreurs" class="accordion-collapse collapse">
-                  <div class="accordion-body">
-                    <p>Soit le code défectueux suivant :</p>
-                    <pre><code class="language-html">&lt;img "logo.png"&gt;
-&lt;a href="page.html" target="new"&gt;&lt;p&gt;Lien&lt;/a&gt;&lt;/p&gt;
-&lt;input type="texte" id="age" required="yes"&gt;</code></pre>
-                    <div class="p-3 bg-danger-subtle border border-danger rounded-3">
-                      <strong>Corrigé des 4 anomalies identifiées :</strong>
-                      <ol class="mb-0">
-                        <li>Sur <code>&lt;img&gt;</code>, l'attribut <code>src="logo.png"</code> était manquant et l'attribut obligatoire <code>alt="Description"</code> doit être ajouté : <code>&lt;img src="logo.png" alt="Logo de l'école"&gt;</code>.</li>
-                        <li>L'attribut <code>target</code> prend la valeur <code>_blank</code> (et non <code>new</code>).</li>
-                        <li>Chevauchement incorrect de balises : <code>&lt;p&gt;</code> ouvert avant <code>&lt;a&gt;</code> doit être fermé après : <code>&lt;p&gt;&lt;a href="page.html" target="_blank"&gt;Lien&lt;/a&gt;&lt;/p&gt;</code>.</li>
-                        <li>Le type s'écrit en anglais <code>type="text"</code> (et non <code>texte</code>), et l'attribut booléen s'écrit simplement <code>required</code> sans valeur.</li>
+                    <div class="p-3 bg-body-tertiary rounded-3 border my-3">
+                      <h5 class="h6 fw-bold text-danger mb-2"><i class="bi bi-bug me-1"></i> Identification détaillée des erreurs :</h5>
+                      <ol class="small text-muted mb-0 ps-3">
+                        <li><strong>Balises en majuscules :</strong> <code>&lt;HEAD&gt;</code> et <code>&lt;/HEAD&gt;</code> doivent être écrites en minuscules (<code>&lt;head&gt;</code>, <code>&lt;/head&gt;</code>).</li>
+                        <li><strong>Valeur d'attribut sans guillemets :</strong> <code>charset=UTF-8</code> doit s'écrire <code>charset="UTF-8"</code>.</li>
+                        <li><strong>Balise non fermée :</strong> La balise <code>&lt;title&gt;</code> n'est pas fermée par <code>&lt;/title&gt;</code>.</li>
+                        <li><strong>Valeur d'attribut incorrecte sur <code>&lt;link&gt;</code> :</strong> <code>rel="style"</code> doit être <code>rel="stylesheet"</code>.</li>
+                        <li><strong>Attribut erroné sur <code>&lt;img&gt;</code> :</strong> <code>source="..."</code> n'existe pas pour une image, il faut <code>src="images/logo.png"</code>, et l'attribut <code>alt="..."</code> est obligatoire.</li>
+                        <li><em>(Remarque additionnelle) :</em> Pour ouvrir un lien dans un nouvel onglet, <code>target="_blank"</code> est la valeur standard (au lieu de <code>new_page</code>).</li>
                       </ol>
                     </div>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Version corrigée et validée</span></div>
+                      <pre><code class="language-html">&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Ma Page Web&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Bienvenue sur mon site&lt;/h1&gt;
+  &lt;img src="images/logo.png" alt="Logo du site"&gt;
+  &lt;p&gt;Consultez la &lt;a href="cours.html" target="_blank"&gt;documentation&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Exercice 5 : Vrai / Faux -->
+              <!-- Exercice 3 -->
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#theorieVraiFaux">
-                    <span class="badge bg-secondary me-2">Vrai / Faux</span> Exercice 5 : Questions d'Évaluation Vrai / Faux
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex3">
+                    <span class="badge bg-primary me-2">Exercice 3</span> Hiérarchie &amp; Structuration Sémantique d'un Article
                   </button>
                 </h3>
-                <div id="theorieVraiFaux" class="accordion-collapse collapse">
+                <div id="ex3" class="accordion-collapse collapse">
                   <div class="accordion-body">
-                    <ol class="list-group list-group-numbered">
-                      <li class="list-group-item">
-                        <strong>L'élément <code>&lt;title&gt;</code> est visible directement dans le corps de la page web.</strong><br>
-                        <span class="text-danger fw-bold">Faux.</span> Il s'affiche uniquement dans l'onglet du navigateur ou dans les résultats des moteurs de recherche.
-                      </li>
-                      <li class="list-group-item">
-                        <strong>L'attribut <code>alt</code> est obligatoire pour la conformité W3C de la balise <code>&lt;img&gt;</code>.</strong><br>
-                        <span class="text-success fw-bold">Vrai.</span> Il garantit l'accessibilité aux malvoyants et décrit l'image en cas d'erreur de chargement.
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Un tableau HTML peut contenir plusieurs balises <code>&lt;tbody&gt;</code>.</strong><br>
-                        <span class="text-success fw-bold">Vrai.</span> C'est autorisé par la spécification HTML5 pour structurer de longs jeux de données.
-                      </li>
-                      <li class="list-group-item">
-                        <strong>Deux balises HTML différentes peuvent posséder le même attribut <code>id</code> dans la même page.</strong><br>
-                        <span class="text-danger fw-bold">Faux.</span> L'identifiant <code>id</code> doit être strictement unique sur toute la page.
-                      </li>
-                      <li class="list-group-item">
-                        <strong>La balise <code>&lt;details&gt;</code> nécessite obligatoirement du JavaScript pour s'ouvrir et se fermer.</strong><br>
-                        <span class="text-danger fw-bold">Faux.</span> Le comportement d'ouverture/fermeture est géré de façon 100% native par le navigateur HTML5.
-                      </li>
+                    <p><strong>Énoncé :</strong> Rédiger le code HTML correspondant à la structure d'un article de blog technologique :</p>
+                    <ul class="small text-muted">
+                      <li>Un article (<code>&lt;article&gt;</code>)</li>
+                      <li>Un en-tête d'article (<code>&lt;header&gt;</code>) comprenant un titre de niveau 2 : <em>"L'Internet des Objets (IoT)"</em> et la date de publication.</li>
+                      <li>Deux paragraphes de contenu expliquant l'architecture des objets connectés.</li>
+                      <li>Un pied d'article (<code>&lt;footer&gt;</code>) contenant les coordonnées de l'auteur via la balise <code>&lt;address&gt;</code>.</li>
+                    </ul>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;article&gt;
+  &lt;header&gt;
+    &lt;h2&gt;L'Internet des Objets (IoT)&lt;/h2&gt;
+    &lt;p&gt;Publié le &lt;time datetime="2026-03-15"&gt;15 Mars 2026&lt;/time&gt;&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;p&gt;
+    L'Internet des Objets repose sur une architecture articulée autour de microcontrôleurs 
+    (tels que l'ESP32) capables de collecter des grandeurs physiques via des capteurs 
+    et de piloter des actionneurs en temps réel.
+  &lt;/p&gt;
+  &lt;p&gt;
+    Ces nœuds d'extrémité communiquent avec des passerelles ou des plateformes cloud via 
+    des protocoles légers et sécurisés comme MQTT ou HTTP.
+  &lt;/p&gt;
+
+  &lt;footer&gt;
+    &lt;address&gt;
+      Rédigé par Mohamed Ben Ali &lt;br&gt;
+      Email : &lt;a href="mailto:m.benali@lycee.tn"&gt;m.benali@lycee.tn&lt;/a&gt;
+    &lt;/address&gt;
+  &lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 4 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex4">
+                    <span class="badge bg-primary me-2">Exercice 4</span> Mise en Page avec Volet Latéral (<code>&lt;aside&gt;</code>)
+                  </button>
+                </h3>
+                <div id="ex4" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Écrire la structure HTML d'une page comprenant :</p>
+                    <ol class="small text-muted">
+                      <li>Une zone de contenu principal (<code>&lt;main&gt;</code>).</li>
+                      <li>À l'intérieur de <code>&lt;main&gt;</code>, une <code>&lt;section&gt;</code> décrivant les caractéristiques de l'ESP32.</li>
+                      <li>Un encart latéral (<code>&lt;aside&gt;</code>) listant les capteurs compatibles sous forme de liste non ordonnée (<code>&lt;ul&gt;</code> : Capteur DHT11, HC-SR04, LDR).</li>
                     </ol>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Caractéristiques du Microcontrôleur ESP32&lt;/h2&gt;
+    &lt;p&gt;
+      L'ESP32 est un microcontrôleur 32 bits dual-core doté d'une connectivité 
+      sans fil Wi-Fi et Bluetooth intégrée, idéal pour les projets domotiques et industriels.
+    &lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;aside&gt;
+    &lt;h3&gt;Capteurs compatibles testés en STI&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Capteur de température &amp; humidité DHT11&lt;/li&gt;
+      &lt;li&gt;Capteur de distance à ultrasons HC-SR04&lt;/li&gt;
+      &lt;li&gt;Capteur de luminosité à photorésistance LDR&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 5 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex5">
+                    <span class="badge bg-secondary me-2">Exercice 5</span> Balisage de Formules &amp; Formatage Spécifique
+                  </button>
+                </h3>
+                <div id="ex5" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Écrire le code HTML permettant d'afficher fidèlement les textes suivants :</p>
+                    <ol class="small text-muted">
+                      <li>L'équation de la relativité restreinte : <strong>E = m &middot; c<sup>2</sup></strong></li>
+                      <li>La molécule d'acide sulfurique : <strong>H<sub>2</sub>SO<sub>4</sub></strong></li>
+                      <li>La phrase : « Le langage HTML5 est standardisé par le <strong>W3C</strong> (<em>World Wide Web Consortium</em>). »</li>
+                    </ol>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;!-- 1. Équation relativiste --&gt;
+&lt;p&gt;L'équation de la relativité restreinte est : &lt;strong&gt;E = m &amp;middot; c&lt;sup&gt;2&lt;/sup&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;!-- 2. Formule chimique --&gt;
+&lt;p&gt;La molécule d'acide sulfurique s'écrit : &lt;strong&gt;H&lt;sub&gt;2&lt;/sub&gt;SO&lt;sub&gt;4&lt;/sub&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;!-- 3. Phrase avec emphase et mise en gras --&gt;
+&lt;p&gt;Le langage HTML5 est standardisé par le &lt;strong&gt;W3C&lt;/strong&gt; (&lt;em&gt;World Wide Web Consortium&lt;/em&gt;).&lt;/p&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 6 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex6">
+                    <span class="badge bg-secondary me-2">Exercice 6</span> Listes Ordonnées Avancées (Attributs <code>type</code> &amp; <code>start</code>)
+                  </button>
+                </h3>
+                <div id="ex6" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Créer une liste ordonnée avec les contraintes suivantes :</p>
+                    <ul class="small text-muted">
+                      <li>Les numéros doivent être des lettres majuscules (<code>A, B, C, ...</code>).</li>
+                      <li>La liste doit démarrer à la lettre <strong>D</strong> (4<sup>e</sup> lettre de l'alphabet).</li>
+                      <li>Éléments : Analyse du problème, Conception algorithmique, Implémentation du code, Phase de test et validation.</li>
+                    </ul>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;ol type="A" start="4"&gt;
+  &lt;li&gt;Analyse du problème&lt;/li&gt;
+  &lt;li&gt;Conception algorithmique&lt;/li&gt;
+  &lt;li&gt;Implémentation du code&lt;/li&gt;
+  &lt;li&gt;Phase de test et validation&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                    </div>
+                    <div class="p-3 bg-light rounded-3 border mt-2">
+                      <strong>Rendu attendu :</strong>
+                      <ol type="A" start="4" class="mb-0">
+                        <li>Analyse du problème</li>
+                        <li>Conception algorithmique</li>
+                        <li>Implémentation du code</li>
+                        <li>Phase de test et validation</li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -367,288 +410,496 @@
             </div>
           </article>
 
-          <!-- PARTIE 3 : 10 ATELIERS PRATIQUES -->
-          <article class="course-section" id="ex-ateliers-html5">
-            <h2><i class="bi bi-tools text-success"></i> Partie 2 : 10 Ateliers Pratiques HTML5 Corrigés</h2>
+          <!-- SECTION 2 : TABLEAUX, MÉDIAS & CADRES INTÉGRÉS -->
+          <article class="course-section" id="ex-partie2-tableaux-medias-iframes">
+            <h2><i class="bi bi-table text-warning"></i> Partie 2 : Tableaux, Médias &amp; Cadres Intégrés (Ex. 7 à 10)</h2>
 
-            <div class="accordion" id="accordionAteliersHTML">
+            <div class="accordion" id="accordionPartie2">
               
-              <!-- Atelier 1 -->
+              <!-- Exercice 7 -->
               <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at1">Atelier 1 : Squelette Standard et Métadonnées</button></h3>
-                <div id="at1" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Créer un document HTML5 complet avec métadonnées conformes (titre, encodage utf-8, viewport).</p>
-                  <pre><code class="language-html">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-&lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;Portail STI - 3ème Sciences de l'Informatique&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;h1&gt;Bienvenue sur le Portail STI&lt;/h1&gt;
-    &lt;p&gt;Ce document valide le squelette minimal HTML5.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-                </div></div>
-              </div>
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex7">
+                    <span class="badge bg-warning text-dark me-2">Exercice 7</span> Tableau Structuré avec En-tête (<code>&lt;thead&gt;</code>) et Pied (<code>&lt;tfoot&gt;</code>)
+                  </button>
+                </h3>
+                <div id="ex7" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Écrire le code HTML d'un tableau représentant le stock de composants d'un laboratoire STI :</p>
+                    <ul class="small text-muted">
+                      <li>Titre : <em>Inventaire des actionneurs</em></li>
+                      <li>En-tête (<code>&lt;thead&gt;</code>) : <em>Composant</em>, <em>Quantité</em>, <em>Prix unitaire (DT)</em></li>
+                      <li>Corps (<code>&lt;tbody&gt;</code>) : Servomoteur SG90 (15 / 8.500), Moteur Pas à Pas (10 / 14.200), Buzzer Piézo (25 / 2.100)</li>
+                      <li>Pied (<code>&lt;tfoot&gt;</code>) : Total composants (50) avec fusion <code>colspan</code>.</li>
+                    </ul>
 
-              <!-- Atelier 2 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at2">Atelier 2 : Page Sémantique Complète</button></h3>
-                <div id="at2" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Structurer une page avec <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> et <code>&lt;footer&gt;</code>.</p>
-                  <pre><code class="language-html">&lt;header&gt;
-    &lt;h1&gt;Magazine des Nouvelles Technologies&lt;/h1&gt;
-    &lt;nav&gt;
-        &lt;ul&gt;
-            &lt;li&gt;&lt;a href="#iot"&gt;IoT&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="#ia"&gt;Intelligence Artificielle&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-    &lt;/nav&gt;
-&lt;/header&gt;
-&lt;main&gt;
-    &lt;section id="iot"&gt;
-        &lt;h2&gt;Actualités Objets Connectés&lt;/h2&gt;
-        &lt;article&gt;
-            &lt;h3&gt;L'essor du microcontrôleur ESP32&lt;/h3&gt;
-            &lt;p&gt;L'ESP32 intègre nativement Wi-Fi et Bluetooth...&lt;/p&gt;
-        &lt;/article&gt;
-    &lt;/section&gt;
-    &lt;aside&gt;
-        &lt;h4&gt;Liens Utiles&lt;/h4&gt;
-        &lt;p&gt;Documentation officielle Espressif.&lt;/p&gt;
-    &lt;/aside&gt;
-&lt;/main&gt;
-&lt;footer&gt;
-    &lt;p&gt;&copy; 2026 Lycée Secondaire - STI.&lt;/p&gt;
-&lt;/footer&gt;</code></pre>
-                </div></div>
-              </div>
-
-              <!-- Atelier 3 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at3">Atelier 3 : Typographie &amp; Bloc Dépliable &lt;details&gt;</button></h3>
-                <div id="at3" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Utiliser <code>&lt;mark&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;sub&gt;</code> et un composant interactif <code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code>.</p>
-                  <pre><code class="language-html">&lt;p&gt;L'équation de l'énergie est E = m &times; c&lt;sup&gt;2&lt;/sup&gt;. La formule de l'eau est H&lt;sub&gt;2&lt;/sub&gt;O.&lt;/p&gt;
-&lt;p&gt;Notion &lt;mark&gt;essentielle&lt;/mark&gt; à mémoriser pour l'épreuve STI.&lt;/p&gt;
-
-&lt;details&gt;
-    &lt;summary&gt;&lt;strong&gt;Cliquez ici pour afficher la définition du protocole MQTT&lt;/strong&gt;&lt;/summary&gt;
-    &lt;p&gt;MQTT est un protocole de messagerie léger basé sur le paradigme Publish / Subscribe.&lt;/p&gt;
-&lt;/details&gt;</code></pre>
-                </div></div>
-              </div>
-
-              <!-- Atelier 4 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at4">Atelier 4 : Hyperliens et Cadre Intégré &lt;iframe&gt;</button></h3>
-                <div id="at4" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Ouvrir des liens internes, un lien externe dans un nouvel onglet et piloter le contenu d'un <code>&lt;iframe&gt;</code>.</p>
-                  <pre><code class="language-html">&lt;p&gt;&lt;a href="https://www.w3.org" target="_blank"&gt;Consulter le site officiel W3C (Nouvel onglet)&lt;/a&gt;&lt;/p&gt;
-
-&lt;p&gt;
-    &lt;a href="page1.html" target="cadre_visionneuse"&gt;Afficher Page 1&lt;/a&gt; | 
-    &lt;a href="page2.html" target="cadre_visionneuse"&gt;Afficher Page 2&lt;/a&gt;
-&lt;/p&gt;
-&lt;iframe name="cadre_visionneuse" src="page1.html" width="100%" height="300"&gt;&lt;/iframe&gt;</code></pre>
-                </div></div>
-              </div>
-
-              <!-- Atelier 5 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at5">Atelier 5 : Médias Riches (&lt;figure&gt;, &lt;audio&gt;, &lt;video&gt;)</button></h3>
-                <div id="at5" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Intégrer une image avec légende et des lecteurs audio/vidéo avec sources multiples de secours.</p>
-                  <pre><code class="language-html">&lt;figure&gt;
-    &lt;img src="img/esp32.jpg" alt="Carte microcontrôleur ESP32 DevKit" width="400"&gt;
-    &lt;figcaption&gt;Figure 1 : Microcontrôleur ESP32 avec Wi-Fi et Bluetooth intégrés.&lt;/figcaption&gt;
-&lt;/figure&gt;
-
-&lt;video controls width="480" poster="img/poster_video.jpg"&gt;
-    &lt;source src="video/cours_iot.mp4" type="video/mp4"&gt;
-    &lt;source src="video/cours_iot.webm" type="video/webm"&gt;
-    Votre navigateur ne prend pas en charge la balise vidéo.
-&lt;/video&gt;</code></pre>
-                </div></div>
-              </div>
-
-              <!-- Atelier 6 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at6">Atelier 6 : Listes Ordonnées &amp; Non Ordonnées Imbriquées</button></h3>
-                <div id="at6" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Créer un sommaire hiérarchisé avec numérotation romaine et puces personnalisées.</p>
-                  <pre><code class="language-html">&lt;ol type="I"&gt;
-    &lt;li&gt;Systèmes Embarqués &amp; IoT
-        &lt;ul&gt;
-            &lt;li&gt;Architecture du microcontrôleur ESP32&lt;/li&gt;
-            &lt;li&gt;Brochage et bus numériques (I2C, SPI)&lt;/li&gt;
-        &lt;/ul&gt;
-    &lt;/li&gt;
-    &lt;li&gt;Réseaux Informatiques
-        &lt;ol type="a" start="1"&gt;
-            &lt;li&gt;Adressage IPv4 et masques de sous-réseau&lt;/li&gt;
-            &lt;li&gt;Sécurité : Pare-feu et ACL&lt;/li&gt;
-        &lt;/ol&gt;
-    &lt;/li&gt;
-&lt;/ol&gt;</code></pre>
-                </div></div>
-              </div>
-
-              <!-- Atelier 7 -->
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at7">Atelier 7 : Tableau Complexe avec &lt;thead&gt;, &lt;tfoot&gt;, Colspan &amp; Rowspan</button></h3>
-                <div id="at7" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Concevoir un relevé de capteurs avec fusion de cellules et pied de tableau récapitulatif.</p>
-                  <pre><code class="language-html">&lt;table border="1"&gt;
-    &lt;caption&gt;Relevé des Mesures des Capteurs IoT de la Serre&lt;/caption&gt;
-    &lt;thead&gt;
-        &lt;tr&gt;
-            &lt;th rowspan="2"&gt;Identifiant Capteur&lt;/th&gt;
-            &lt;th colspan="2"&gt;Grandeurs Mesurées&lt;/th&gt;
-            &lt;th rowspan="2"&gt;État&lt;/th&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-            &lt;th&gt;Température (&deg;C)&lt;/th&gt;
-            &lt;th&gt;Humidité (%)&lt;/th&gt;
-        &lt;/tr&gt;
-    &lt;/thead&gt;
-    &lt;tbody&gt;
-        &lt;tr&gt;
-            &lt;td&gt;DHT11-Zone-Nord&lt;/td&gt;
-            &lt;td&gt;24.5&lt;/td&gt;
-            &lt;td&gt;60&lt;/td&gt;
-            &lt;td&gt;Actif&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-            &lt;td&gt;DHT22-Zone-Sud&lt;/td&gt;
-            &lt;td&gt;26.0&lt;/td&gt;
-            &lt;td&gt;55&lt;/td&gt;
-            &lt;td&gt;Actif&lt;/td&gt;
-        &lt;/tr&gt;
-    &lt;/tbody&gt;
-    &lt;tfoot&gt;
-        &lt;tr&gt;
-            &lt;th colspan="3"&gt;Nombre Total de Capteurs Opérationnels&lt;/th&gt;
-            &lt;th&gt;2&lt;/th&gt;
-        &lt;/tr&gt;
-    &lt;/tfoot&gt;
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;table border="1" class="table"&gt;
+  &lt;caption&gt;Inventaire des actionneurs&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Composant&lt;/th&gt;
+      &lt;th&gt;Quantité&lt;/th&gt;
+      &lt;th&gt;Prix unitaire (DT)&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Servomoteur SG90&lt;/td&gt;
+      &lt;td&gt;15&lt;/td&gt;
+      &lt;td&gt;8.500&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Moteur Pas à Pas&lt;/td&gt;
+      &lt;td&gt;10&lt;/td&gt;
+      &lt;td&gt;14.200&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Buzzer Piézo&lt;/td&gt;
+      &lt;td&gt;25&lt;/td&gt;
+      &lt;td&gt;2.100&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Total composants&lt;/th&gt;
+      &lt;td&gt;50&lt;/td&gt;
+      &lt;td&gt;-&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
 &lt;/table&gt;</code></pre>
-                </div></div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <!-- Atelier 8 -->
+              <!-- Exercice 8 -->
               <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at8">Atelier 8 : Formulaire d'Authentification Sécurisé</button></h3>
-                <div id="at8" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Créer un formulaire de connexion avec méthode POST, labels associés et contraintes HTML5.</p>
-                  <pre><code class="language-html">&lt;form action="authentification.php" method="post"&gt;
-    &lt;fieldset&gt;
-        &lt;legend&gt;Espace Membre - Connexion&lt;/legend&gt;
-        &lt;p&gt;
-            &lt;label for="login"&gt;Adresse E-mail :&lt;/label&gt;&lt;br&gt;
-            &lt;input type="email" id="login" name="login" placeholder="exemple@domaine.tn" required&gt;
-        &lt;/p&gt;
-        &lt;p&gt;
-            &lt;label for="mdp"&gt;Mot de passe :&lt;/label&gt;&lt;br&gt;
-            &lt;input type="password" id="mdp" name="mdp" required&gt;
-        &lt;/p&gt;
-        &lt;p&gt;
-            &lt;input type="submit" value="Se Connecter"&gt;
-            &lt;input type="reset" value="Effacer"&gt;
-        &lt;/p&gt;
-    &lt;/fieldset&gt;
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex8">
+                    <span class="badge bg-success me-2">Exercice 8</span> Intégration d'Images avec Légende (<code>&lt;figure&gt;</code> &amp; <code>&lt;figcaption&gt;</code>)
+                  </button>
+                </h3>
+                <div id="ex8" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Écrire le code HTML permettant d'intégrer une image nommée <code>architecture.png</code> située dans <code>medias/</code> :</p>
+                    <ul class="small text-muted">
+                      <li>Texte alternatif (<code>alt</code>) : <em>"Schéma relationnel de la base de données"</em>.</li>
+                      <li>Encapsulation dans une balise <code>&lt;figure&gt;</code>.</li>
+                      <li>Légende sous l'image : <em>"Figure 2 : Modèle conceptuel des données de gestion des stocks."</em></li>
+                    </ul>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;figure&gt;
+  &lt;img src="medias/architecture.png" alt="Schéma relationnel de la base de données" width="600"&gt;
+  &lt;figcaption&gt;Figure 2 : Modèle conceptuel des données de gestion des stocks.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 9 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex9">
+                    <span class="badge bg-info text-dark me-2">Exercice 9</span> Lecteurs Multimédias Multi-Sources (Audio &amp; Vidéo)
+                  </button>
+                </h3>
+                <div id="ex9" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong></p>
+                    <ol class="small text-muted">
+                      <li>Insérer un lecteur audio affichant la barre de contrôle (<code>controls</code>) avec deux sources : <code>podcast.mp3</code> (type <code>audio/mpeg</code>) et <code>podcast.ogg</code> (type <code>audio/ogg</code>).</li>
+                      <li>Insérer une vidéo <code>demonstration.mp4</code> (type <code>video/mp4</code>) de dimensions 640 &times; 360 pixels avec contrôles.</li>
+                    </ol>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;!-- 1. Lecteur Audio Multi-Sources --&gt;
+&lt;audio controls&gt;
+  &lt;source src="podcast.mp3" type="audio/mpeg"&gt;
+  &lt;source src="podcast.ogg" type="audio/ogg"&gt;
+  Votre navigateur ne prend pas en charge l'élément audio.
+&lt;/audio&gt;
+
+&lt;!-- 2. Lecteur Vidéo avec Dimensions Fixes --&gt;
+&lt;video controls width="640" height="360"&gt;
+  &lt;source src="demonstration.mp4" type="video/mp4"&gt;
+  Votre navigateur ne supporte pas la lecture de vidéo HTML5.
+&lt;/video&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 10 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex10">
+                    <span class="badge bg-info text-dark me-2">Exercice 10</span> Cadres en Ligne (<code>&lt;iframe&gt;</code>) et Cibles de Liens
+                  </button>
+                </h3>
+                <div id="ex10" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Sur une page <code>index.html</code> :</p>
+                    <ol class="small text-muted">
+                      <li>Créer un cadre <code>&lt;iframe&gt;</code> nommé <code>fenetre_contenu</code>, largeur <code>800px</code>, hauteur <code>500px</code>, chargeant <code>accueil.html</code>.</li>
+                      <li>Créer une liste de deux liens : <em>"Consulter le cours"</em> (<code>cours.html</code>) et <em>"Consulter les exercices"</em> (<code>exercices.html</code>).</li>
+                      <li>Configurer les liens pour qu'ils s'ouvrent <strong>dans le cadre</strong> au clic.</li>
+                    </ol>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;!-- Navigation ciblant l'iframe --&gt;
+&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="cours.html" target="fenetre_contenu"&gt;Consulter le cours&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="exercices.html" target="fenetre_contenu"&gt;Consulter les exercices&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;!-- Cadre récepteur --&gt;
+&lt;iframe name="fenetre_contenu" src="accueil.html" width="800" height="500"&gt;
+  Votre navigateur ne supporte pas les cadres intégrés.
+&lt;/iframe&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- SECTION 3 : FORMULAIRES INTERACTIFS, ÉVÉNEMENTS & PROJET INTÉGRATEUR -->
+          <article class="course-section" id="ex-partie3-formulaires-evenements-projet">
+            <h2><i class="bi bi-input-cursor-text text-danger"></i> Partie 3 : Formulaires Interactifs, Événements &amp; Projet Intégrateur (Ex. 11 à 15)</h2>
+
+            <div class="accordion" id="accordionPartie3">
+              
+              <!-- Exercice 11 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex11">
+                    <span class="badge bg-danger me-2">Exercice 11</span> Formulaire de Connexion Sécurisé (Méthode <code>POST</code>)
+                  </button>
+                </h3>
+                <div id="ex11" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Créer le formulaire d'authentification d'un élève :</p>
+                    <ul class="small text-muted">
+                      <li>Méthode : <code>post</code> | Destination : <code>authentifier.php</code> | Légende <code>&lt;fieldset&gt;</code> : <em>"Espace Élève"</em></li>
+                      <li>Champ Email obligatoire (<code>required</code>) avec filigrane <em>"nom@domaine.tn"</em></li>
+                      <li>Champ Mot de passe (type <code>password</code>, <code>required</code>)</li>
+                      <li>Boutons <em>"Se connecter"</em> (submit) et <em>"Annuler"</em> (reset)</li>
+                    </ul>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;form action="authentifier.php" method="post"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Espace Élève&lt;/legend&gt;
+
+    &lt;p&gt;
+      &lt;label for="identifiant"&gt;Identifiant / Email :&lt;/label&gt;&lt;br&gt;
+      &lt;input type="email" id="identifiant" name="identifiant" 
+             placeholder="nom@domaine.tn" required&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      &lt;label for="motdepasse"&gt;Mot de passe :&lt;/label&gt;&lt;br&gt;
+      &lt;input type="password" id="motdepasse" name="motdepasse" required&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      &lt;input type="submit" value="Se connecter"&gt;
+      &lt;input type="reset" value="Annuler"&gt;
+    &lt;/p&gt;
+  &lt;/fieldset&gt;
 &lt;/form&gt;</code></pre>
-                </div></div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <!-- Atelier 9 -->
+              <!-- Exercice 12 -->
               <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at9">Atelier 9 : Fiche Complète avec Types d'Input Avancés</button></h3>
-                <div id="at9" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Exploiter <code>number</code>, <code>range</code>, <code>date</code>, <code>tel</code>, <code>checkbox</code> et <code>radio</code>.</p>
-                  <pre><code class="language-html">&lt;form action="enregistrer.php" method="post"&gt;
-    &lt;fieldset&gt;
-        &lt;legend&gt;Paramétrage du Capteur IoT&lt;/legend&gt;
-        &lt;p&gt;
-            &lt;label for="seuil"&gt;Seuil de température (°C) :&lt;/label&gt;
-            &lt;input type="number" id="seuil" name="seuil" min="0" max="50" step="0.5" value="25"&gt;
-        &lt;/p&gt;
-        &lt;p&gt;
-            &lt;label for="luminosite"&gt;Sensibilité capteur LDR (0 à 100) :&lt;/label&gt;
-            &lt;input type="range" id="luminosite" name="luminosite" min="0" max="100" value="50"&gt;
-        &lt;/p&gt;
-        &lt;p&gt;
-            Mode de communication :&lt;br&gt;
-            &lt;input type="radio" id="com_wifi" name="mode_com" value="wifi" checked&gt;
-            &lt;label for="com_wifi"&gt;Wi-Fi 802.11 b/g/n&lt;/label&gt;&lt;br&gt;
-            &lt;input type="radio" id="com_ble" name="mode_com" value="ble"&gt;
-            &lt;label for="com_ble"&gt;Bluetooth Low Energy (BLE)&lt;/label&gt;
-        &lt;/p&gt;
-        &lt;p&gt;
-            &lt;input type="checkbox" id="alerte_sms" name="alerte_sms" value="1"&gt;
-            &lt;label for="alerte_sms"&gt;Recevoir des alertes par SMS&lt;/label&gt;
-        &lt;/p&gt;
-        &lt;p&gt;&lt;input type="submit" value="Sauvegarder la configuration"&gt;&lt;/p&gt;
-    &lt;/fieldset&gt;
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex12">
+                    <span class="badge bg-warning text-dark me-2">Exercice 12</span> Formulaire avec Champs Numériques, Dates et Curseur
+                  </button>
+                </h3>
+                <div id="ex12" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Écrire le formulaire HTML selon les spécifications :</p>
+                    <ul class="small text-muted">
+                      <li>Titre de groupe : <em>"Paramètres de l'expérience physique"</em></li>
+                      <li>Date de l'essai (type <code>date</code>) et Heure de début (type <code>time</code>)</li>
+                      <li>Température (&deg;C) : type <code>number</code>, min <code>-10</code>, max <code>100</code>, défaut <code>25</code></li>
+                      <li>Humidité (%) : type <code>range</code>, min <code>0</code>, max <code>100</code></li>
+                      <li>Type de capteur : boutons radio exclusifs (<em>DHT11</em>, <em>DHT22</em> sélectionné par défaut, <em>BME280</em>)</li>
+                    </ul>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;form action="enregistrer_essai.php" method="post"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Paramètres de l'expérience physique&lt;/legend&gt;
+
+    &lt;p&gt;
+      &lt;label for="date_essai"&gt;Date de l'essai :&lt;/label&gt;
+      &lt;input type="date" id="date_essai" name="date_essai"&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      &lt;label for="heure_debut"&gt;Heure de début :&lt;/label&gt;
+      &lt;input type="time" id="heure_debut" name="heure_debut"&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      &lt;label for="temperature"&gt;Température (&amp;deg;C) :&lt;/label&gt;
+      &lt;input type="number" id="temperature" name="temperature" min="-10" max="100" value="25"&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      &lt;label for="humidite"&gt;Niveau d'humidité (%) :&lt;/label&gt;
+      &lt;input type="range" id="humidite" name="humidite" min="0" max="100" value="50"&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      Type de capteur :&lt;br&gt;
+      &lt;input type="radio" id="dht11" name="type_capteur" value="DHT11"&gt;
+      &lt;label for="dht11"&gt;DHT11&lt;/label&gt;&lt;br&gt;
+      &lt;input type="radio" id="dht22" name="type_capteur" value="DHT22" checked&gt;
+      &lt;label for="dht22"&gt;DHT22&lt;/label&gt;&lt;br&gt;
+      &lt;input type="radio" id="bme280" name="type_capteur" value="BME280"&gt;
+      &lt;label for="bme280"&gt;BME280&lt;/label&gt;
+    &lt;/p&gt;
+  &lt;/fieldset&gt;
 &lt;/form&gt;</code></pre>
-                </div></div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <!-- Atelier 10 -->
+              <!-- Exercice 13 -->
               <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#at10">Atelier 10 : Projet Intégrateur — Portail d'Inscription Club Robotique</button></h3>
-                <div id="at10" class="accordion-collapse collapse"><div class="accordion-body">
-                  <p><strong>Objectif :</strong> Projet web intégrant la structure sémantique, un tableau des tarifs, un média et un formulaire complet.</p>
-                  <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex13">
+                    <span class="badge bg-primary me-2">Exercice 13</span> Formulaire de Feedback, Listes &amp; Zones Multilignes
+                  </button>
+                </h3>
+                <div id="ex13" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Rédiger le code d'un formulaire de feedback comprenant :</p>
+                    <ol class="small text-muted">
+                      <li>Liste déroulante <code>&lt;select&gt;</code> nommée <code>classe</code> (3<sup>e</sup> Informatique 1, 2, et 3 sélectionnée par défaut).</li>
+                      <li>Cases à cocher <code>checkbox</code> pour les modules appréciés (Développement Web, Algorithmique &amp; Prog, SE &amp; IoT).</li>
+                      <li>Zone multiligne <code>&lt;textarea&gt;</code> (5 lignes, 50 colonnes) avec filigrane <em>"Rédigez votre avis ici..."</em>.</li>
+                    </ol>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;form action="envoyer_avis.php" method="post"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Formulaire d'Évaluation des Modules&lt;/legend&gt;
+
+    &lt;p&gt;
+      &lt;label for="classe"&gt;Votre classe :&lt;/label&gt;
+      &lt;select id="classe" name="classe"&gt;
+        &lt;option value="3SI1"&gt;3ᵉ Informatique 1&lt;/option&gt;
+        &lt;option value="3SI2"&gt;3ᵉ Informatique 2&lt;/option&gt;
+        &lt;option value="3SI3" selected&gt;3ᵉ Informatique 3&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      Modules appréciés :&lt;br&gt;
+      &lt;input type="checkbox" id="mod_web" name="modules[]" value="web"&gt;
+      &lt;label for="mod_web"&gt;Développement Web&lt;/label&gt;&lt;br&gt;
+      &lt;input type="checkbox" id="mod_algo" name="modules[]" value="algo"&gt;
+      &lt;label for="mod_algo"&gt;Algorithmique &amp; Programmation&lt;/label&gt;&lt;br&gt;
+      &lt;input type="checkbox" id="mod_se_iot" name="modules[]" value="se_iot"&gt;
+      &lt;label for="mod_se_iot"&gt;Systèmes d'exploitation &amp; IoT&lt;/label&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      &lt;label for="avis"&gt;Votre avis détaillé :&lt;/label&gt;&lt;br&gt;
+      &lt;textarea id="avis" name="avis" rows="5" cols="50" placeholder="Rédigez votre avis ici..."&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      &lt;input type="submit" value="Envoyer mon avis"&gt;
+    &lt;/p&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 14 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex14">
+                    <span class="badge bg-warning text-dark me-2">Exercice 14</span> Gestion des Événements HTML5 (<code>onfocus</code>, <code>onblur</code>, <code>oninput</code>)
+                  </button>
+                </h3>
+                <div id="ex14" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Soit la balise de saisie suivante :</p>
+                    <pre><code class="language-html">&lt;input type="text" id="code_acces" name="code_acces"&gt;</code></pre>
+                    <p class="small text-muted">Compléter cette balise avec les attributs d'événements nécessaires pour :</p>
+                    <ol class="small text-muted">
+                      <li>Changer la couleur de fond en bleu ciel (<code>#e0f7fa</code>) lors de la prise de focus (<code>onfocus</code>).</li>
+                      <li>Rétablir la couleur de fond en blanc (<code>white</code>) lors de la perte de focus (<code>onblur</code>).</li>
+                      <li>Afficher une alerte <em>"Saisie en cours..."</em> à chaque frappe de touche (<code>oninput</code>).</li>
+                    </ol>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5</span></div>
+                      <pre><code class="language-html">&lt;input type="text" id="code_acces" name="code_acces"
+       onfocus="this.style.background='#e0f7fa';"
+       onblur="this.style.background='white';"
+       oninput="alert('Saisie en cours...');"&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercice 15 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex15">
+                    <span class="badge bg-danger me-2">Exercice 15</span> Projet Synthétique — Page Complète d'Inscription à un Club Robotique
+                  </button>
+                </h3>
+                <div id="ex15" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p><strong>Énoncé :</strong> Rédiger le code HTML5 complet et validé (de <code>&lt;!DOCTYPE html&gt;</code> à <code>&lt;/html&gt;</code>) d'une page intitulée <em>"Club Robotique &amp; IoT 3e SI"</em> :</p>
+                    <ul class="small text-muted">
+                      <li><strong>En-tête (<code>&lt;head&gt;</code>) :</strong> Encodage UTF-8, liaison vers <code>style.css</code>.</li>
+                      <li><strong>Corps (<code>&lt;body&gt;</code>) :</strong>
+                        <ul>
+                          <li><code>&lt;header&gt;</code> : Titre h1 <em>"Club Robotique &amp; IoT"</em> et sous-titre <em>"Lycée Pilote"</em>.</li>
+                          <li><code>&lt;main&gt;</code> :
+                            <ul>
+                              <li><code>&lt;section&gt;</code> 1 : Présentation, liste d'activités (conception 3D, ESP32, web), image légendée (<code>&lt;figure&gt;</code>).</li>
+                              <li><code>&lt;section&gt;</code> 2 : Formulaire (Nom obligatoire, Téléphone, Email obligatoire, Section en <code>&lt;select&gt;</code>, Date d'adhésion, Radio niveau, boutons).</li>
+                            </ul>
+                          </li>
+                          <li><code>&lt;footer&gt;</code> : Coordonnées via <code>&lt;address&gt;</code> et droits d'auteur.</li>
+                        </ul>
+                      </li>
+                    </ul>
+
+                    <div class="code-wrapper position-relative my-2">
+                      <div class="code-header"><span class="code-lang-tag text-success">Solution HTML5 Intégrale</span></div>
+                      <pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
-&lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;title&gt;Club Robotique &amp; IoT - 3STI&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Club Robotique &amp; IoT 3e SI&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css" type="text/css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- En-tête du site --&gt;
     &lt;header&gt;
-        &lt;h1&gt;Club Scientifique Robotique &amp; Systèmes Connectés&lt;/h1&gt;
+      &lt;h1&gt;Club Robotique &amp; IoT&lt;/h1&gt;
+      &lt;p&gt;&lt;em&gt;Lycée Pilote &amp;bull; Section STI&lt;/em&gt;&lt;/p&gt;
     &lt;/header&gt;
 
+    &lt;!-- Contenu Principal --&gt;
     &lt;main&gt;
-        &lt;section&gt;
-            &lt;h2&gt;Tarifs des Ateliers Annuels&lt;/h2&gt;
-            &lt;table border="1"&gt;
-                &lt;tr&gt;&lt;th&gt;Atelier&lt;/th&gt;&lt;th&gt;Durée&lt;/th&gt;&lt;th&gt;Tarif (DT)&lt;/th&gt;&lt;/tr&gt;
-                &lt;tr&gt;&lt;td&gt;Initiation ESP32&lt;/td&gt;&lt;td&gt;20h&lt;/td&gt;&lt;td&gt;30 DT&lt;/td&gt;&lt;/tr&gt;
-                &lt;tr&gt;&lt;td&gt;Développement Web &amp; IoT&lt;/td&gt;&lt;td&gt;30h&lt;/td&gt;&lt;td&gt;45 DT&lt;/td&gt;&lt;/tr&gt;
-            &lt;/table&gt;
-        &lt;/section&gt;
+      &lt;!-- Section 1 : Présentation du Club --&gt;
+      &lt;section id="presentation"&gt;
+        &lt;h2&gt;Présentation du Club&lt;/h2&gt;
+        &lt;p&gt;Le club offre aux élèves une opportunité pratique d'explorer l'électronique programmable et les technologies web modernes.&lt;/p&gt;
+        
+        &lt;h3&gt;Nos Activités Principales :&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Conception et modélisation 3D&lt;/li&gt;
+          &lt;li&gt;Programmation embarquée sur microcontrôleur ESP32&lt;/li&gt;
+          &lt;li&gt;Développement de tableaux de bord Web de contrôle à distance&lt;/li&gt;
+        &lt;/ul&gt;
 
-        &lt;section&gt;
-            &lt;h2&gt;Formulaire d'Adhésion&lt;/h2&gt;
-            &lt;form action="inscription.php" method="post"&gt;
-                &lt;p&gt;
-                    &lt;label for="nom"&gt;Nom et Prénom :&lt;/label&gt;&lt;br&gt;
-                    &lt;input type="text" id="nom" name="nom" required&gt;
-                &lt;/p&gt;
-                &lt;p&gt;
-                    &lt;label for="filiere"&gt;Classe / Section :&lt;/label&gt;&lt;br&gt;
-                    &lt;select id="filiere" name="filiere"&gt;
-                        &lt;option value="3SI"&gt;3ème Sciences de l'Informatique&lt;/option&gt;
-                        &lt;option value="3TI"&gt;3ème Technologies de l'Informatique&lt;/option&gt;
-                    &lt;/select&gt;
-                &lt;/p&gt;
-                &lt;p&gt;
-                    &lt;input type="submit" value="Valider mon adhésion"&gt;
-                &lt;/p&gt;
-            &lt;/form&gt;
-        &lt;/section&gt;
+        &lt;figure&gt;
+          &lt;img src="images/robot.jpg" alt="Robot suiveur de ligne conçu au club" width="450"&gt;
+          &lt;figcaption&gt;Figure 1 : Prototype de robot mobile autonome piloté par ESP32.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+      &lt;/section&gt;
+
+      &lt;!-- Section 2 : Formulaire d'Adhésion --&gt;
+      &lt;section id="inscription"&gt;
+        &lt;h2&gt;Formulaire de Candidature&lt;/h2&gt;
+        &lt;form action="adhesion.php" method="post"&gt;
+          &lt;fieldset&gt;
+            &lt;legend&gt;Fiche d'Inscription&lt;/legend&gt;
+
+            &lt;p&gt;
+              &lt;label for="nom_prenom"&gt;Nom &amp; Prénom :&lt;/label&gt;&lt;br&gt;
+              &lt;input type="text" id="nom_prenom" name="nom_prenom" placeholder="Ex: Karim Ben Ali" required&gt;
+            &lt;/p&gt;
+
+            &lt;p&gt;
+              &lt;label for="tel"&gt;Numéro de téléphone :&lt;/label&gt;&lt;br&gt;
+              &lt;input type="tel" id="tel" name="tel" placeholder="20 123 456"&gt;
+            &lt;/p&gt;
+
+            &lt;p&gt;
+              &lt;label for="email"&gt;Adresse E-mail :&lt;/label&gt;&lt;br&gt;
+              &lt;input type="email" id="email" name="email" placeholder="karim@domaine.tn" required&gt;
+            &lt;/p&gt;
+
+            &lt;p&gt;
+              &lt;label for="section"&gt;Section / Classe :&lt;/label&gt;&lt;br&gt;
+              &lt;select id="section" name="section"&gt;
+                &lt;option value="3SI"&gt;3e Sciences de l'Informatique&lt;/option&gt;
+                &lt;option value="3M"&gt;3e Mathématiques&lt;/option&gt;
+                &lt;option value="3T"&gt;3e Technique&lt;/option&gt;
+              &lt;/select&gt;
+            &lt;/p&gt;
+
+            &lt;p&gt;
+              &lt;label for="date_adh"&gt;Date d'adhésion souhaitée :&lt;/label&gt;&lt;br&gt;
+              &lt;input type="date" id="date_adh" name="date_adh"&gt;
+            &lt;/p&gt;
+
+            &lt;p&gt;
+              Niveau en programmation :&lt;br&gt;
+              &lt;input type="radio" id="niv_deb" name="niveau" value="debutant" checked&gt;
+              &lt;label for="niv_deb"&gt;Débutant&lt;/label&gt;
+              &lt;input type="radio" id="niv_int" name="niveau" value="intermediaire"&gt;
+              &lt;label for="niv_int"&gt;Intermédiaire&lt;/label&gt;
+              &lt;input type="radio" id="niv_av" name="niveau" value="avance"&gt;
+              &lt;label for="niv_av"&gt;Avancé&lt;/label&gt;
+            &lt;/p&gt;
+
+            &lt;p&gt;
+              &lt;input type="submit" value="Envoyer ma candidature"&gt;
+              &lt;input type="reset" value="Réinitialiser"&gt;
+            &lt;/p&gt;
+          &lt;/fieldset&gt;
+        &lt;/form&gt;
+      &lt;/section&gt;
     &lt;/main&gt;
 
+    &lt;!-- Pied de page --&gt;
     &lt;footer&gt;
-        &lt;p&gt;&copy; 2026 Club Robotique Lycée - Section STI.&lt;/p&gt;
+      &lt;address&gt;
+        Responsable : Professeur STI &amp;bull; Laboratoire d'Informatique &lt;br&gt;
+        Contact : &lt;a href="mailto:club.robotique@lycee.tn"&gt;club.robotique@lycee.tn&lt;/a&gt;
+      &lt;/address&gt;
+      &lt;p&gt;&amp;copy; 2026 Club Robotique &amp;amp; IoT &amp;bull; Tous droits réservés.&lt;/p&gt;
     &lt;/footer&gt;
-&lt;/body&gt;
+  &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-                </div></div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
             </div>
@@ -656,7 +907,7 @@
 
           <!-- Pagination -->
           <div class="course-pagination">
-            <a href="03-web.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Revenir au Cours HTML5</a>
+            <a href="03-web_html.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Revenir au Cours HTML5</a>
             <a href="03-web_css-exercices.html" class="pagination-btn bg-primary text-white fw-bold">Passer aux Exercices CSS3 <i class="bi bi-arrow-right ms-1"></i></a>
           </div>
 

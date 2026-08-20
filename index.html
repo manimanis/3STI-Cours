@@ -37,8 +37,24 @@
                 class="bi bi-motherboard"></i> SE</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i
                 class="bi bi-diagram-3"></i> Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i>
-              Web</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle" href="#" id="navbarWebDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-code-slash"></i> Web
+            </a>
+            <ul class="dropdown-menu dropdown-menu-custom shadow-lg" aria-labelledby="navbarWebDropdown">
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-html text-danger me-1"></i> 03.1 HTML5</h6></li>
+              <li><a class="dropdown-item" href="03-web_html.html"><i class="bi bi-journal-text text-danger me-2"></i> Cours HTML5</a></li>
+              <li><a class="dropdown-item" href="03-web_html-exercices.html"><i class="bi bi-pencil-square text-danger me-2"></i> Exercices HTML5</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-css text-primary me-1"></i> 03.2 CSS3</h6></li>
+              <li><a class="dropdown-item" href="03-web_css.html"><i class="bi bi-journal-text text-primary me-2"></i> Cours CSS3</a></li>
+              <li><a class="dropdown-item" href="03-web_css-exercices.html"><i class="bi bi-pencil-square text-primary me-2"></i> Exercices CSS3</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-js text-warning me-1"></i> 03.3 JavaScript</h6></li>
+              <li><a class="dropdown-item" href="03-web_js.html"><i class="bi bi-journal-text text-warning me-2"></i> Cours JavaScript</a></li>
+              <li><a class="dropdown-item" href="03-web_js-exercices.html"><i class="bi bi-pencil-square text-warning me-2"></i> Exercices JavaScript</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="04-bd.html"><i class="bi bi-database"></i>
               BDR</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i
@@ -172,27 +188,81 @@
           </div>
         </div>
 
-        <!-- Module 3: Web HTML/CSS/JS -->
+        <!-- Module 3.1: Web HTML5 -->
         <div class="col-md-6 col-lg-6">
           <div class="card card-custom h-100 d-flex flex-column">
             <div class="card-thumb-wrapper">
-              <img src="img/03-web/03-web.jpg" alt="Développement Web HTML5, CSS3, JavaScript" class="card-thumb-img">
-              <span class="badge-domain badge-web card-thumb-badge">
-                <i class="bi bi-code-slash"></i> Domaine 1.D
+              <img src="img/03-web/web-html5-structure.jpg" alt="Développement Web HTML5 Structuration et Formulaires" class="card-thumb-img">
+              <span class="badge-domain badge-html card-thumb-badge">
+                <i class="bi bi-filetype-html"></i> Domaine 1.D &bull; HTML5
               </span>
-              <span class="card-thumb-duration"><i class="bi bi-clock me-1"></i> ~8 semaines</span>
+              <span class="card-thumb-duration"><i class="bi bi-clock me-1"></i> ~2.5 semaines</span>
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
-              <h3 class="h4 mb-2">03. Développement Web & Interactivité</h3>
+              <h3 class="h4 mb-2">03.1 Développement Web : HTML5</h3>
               <p class="text-muted mb-4">
-                Structure sémantique HTML5, formulaires riches, mise en forme CSS3 (boîtes, position, animations) et programmation JavaScript côté client (DOM, événements).
+                Structure sémantique HTML5 (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>), médias intégrés (<code>&lt;figure&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>), tableaux structurés et formulaires interactifs enrichis avec validation native.
               </p>
               <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <a href="03-web.html" class="btn btn-sm btn-outline-warning fw-bold">
-                  <i class="bi bi-journal-text me-1"></i> Cours
+                <a href="03-web_html.html" class="btn btn-sm btn-outline-danger fw-bold">
+                  <i class="bi bi-journal-text me-1"></i> Cours HTML5
                 </a>
-                <a href="03-web-exercices.html" class="btn btn-sm btn-warning text-dark fw-bold">
-                  <i class="bi bi-pencil-square me-1"></i> 30 Exercices
+                <a href="03-web_html-exercices.html" class="btn btn-sm btn-danger fw-bold">
+                  <i class="bi bi-pencil-square me-1"></i> Exercices &amp; Ateliers
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 3.2: Web CSS3 -->
+        <div class="col-md-6 col-lg-6">
+          <div class="card card-custom h-100 d-flex flex-column">
+            <div class="card-thumb-wrapper">
+              <img src="img/03-web/web-box-model.jpg" alt="Développement Web CSS3 Box Model et Mise en Page" class="card-thumb-img">
+              <span class="badge-domain badge-css card-thumb-badge">
+                <i class="bi bi-filetype-css"></i> Domaine 1.D &bull; CSS3
+              </span>
+              <span class="card-thumb-duration"><i class="bi bi-clock me-1"></i> ~2.5 semaines</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <h3 class="h4 mb-2">03.2 Développement Web : CSS3</h3>
+              <p class="text-muted mb-4">
+                Sélecteurs avancés, modèle de boîte complet (<em>Box Model</em> : margin, padding, border), modes de positionnement (relative, absolute, fixed, sticky), effets de transition fluides et animations dynamiques <code>@keyframes</code>.
+              </p>
+              <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <a href="03-web_css.html" class="btn btn-sm btn-outline-primary fw-bold">
+                  <i class="bi bi-journal-text me-1"></i> Cours CSS3
+                </a>
+                <a href="03-web_css-exercices.html" class="btn btn-sm btn-primary fw-bold">
+                  <i class="bi bi-pencil-square me-1"></i> Exercices &amp; Ateliers
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 3.3: Web JavaScript -->
+        <div class="col-md-6 col-lg-6">
+          <div class="card card-custom h-100 d-flex flex-column">
+            <div class="card-thumb-wrapper">
+              <img src="img/03-web/03-web.jpg" alt="Développement Web JavaScript Programmation Client et DOM" class="card-thumb-img">
+              <span class="badge-domain badge-js card-thumb-badge">
+                <i class="bi bi-filetype-js"></i> Domaine 1.D &bull; JavaScript
+              </span>
+              <span class="card-thumb-duration"><i class="bi bi-clock me-1"></i> ~3 semaines</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <h3 class="h4 mb-2">03.3 Développement Web : JavaScript</h3>
+              <p class="text-muted mb-4">
+                Syntaxe moderne (<code>let</code>, <code>const</code>), typage dynamique, manipulation des objets prédéfinis (<code>String</code>, <code>Math</code>, <code>Date</code>, <code>Array</code>), structures algorithmiques conditionnelles et itératives, fonctions et manipulation interactive du DOM.
+              </p>
+              <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <a href="03-web_js.html" class="btn btn-sm btn-outline-warning text-dark fw-bold">
+                  <i class="bi bi-journal-text me-1"></i> Cours JavaScript
+                </a>
+                <a href="03-web_js-exercices.html" class="btn btn-sm btn-warning text-dark fw-bold">
+                  <i class="bi bi-pencil-square me-1"></i> Exercices &amp; Ateliers
                 </a>
               </div>
             </div>

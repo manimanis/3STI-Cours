@@ -34,7 +34,24 @@
           <li class="nav-item"><a class="nav-link nav-link-custom" href="01-iot.html"><i class="bi bi-wifi"></i> IoT</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="01-se.html"><i class="bi bi-motherboard"></i> SE</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="02-reseaux.html"><i class="bi bi-diagram-3"></i> Réseaux</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="03-web.html"><i class="bi bi-code-slash"></i> Web</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle" href="#" id="navbarWebDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-code-slash"></i> Web
+            </a>
+            <ul class="dropdown-menu dropdown-menu-custom shadow-lg" aria-labelledby="navbarWebDropdown">
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-html text-danger me-1"></i> 03.1 HTML5</h6></li>
+              <li><a class="dropdown-item" href="03-web_html.html"><i class="bi bi-journal-text text-danger me-2"></i> Cours HTML5</a></li>
+              <li><a class="dropdown-item" href="03-web_html-exercices.html"><i class="bi bi-pencil-square text-danger me-2"></i> Exercices HTML5</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-css text-primary me-1"></i> 03.2 CSS3</h6></li>
+              <li><a class="dropdown-item" href="03-web_css.html"><i class="bi bi-journal-text text-primary me-2"></i> Cours CSS3</a></li>
+              <li><a class="dropdown-item" href="03-web_css-exercices.html"><i class="bi bi-pencil-square text-primary me-2"></i> Exercices CSS3</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header text-uppercase fw-bold"><i class="bi bi-filetype-js text-warning me-1"></i> 03.3 JavaScript</h6></li>
+              <li><a class="dropdown-item" href="03-web_js.html"><i class="bi bi-journal-text text-warning me-2"></i> Cours JavaScript</a></li>
+              <li><a class="dropdown-item" href="03-web_js-exercices.html"><i class="bi bi-pencil-square text-warning me-2"></i> Exercices JavaScript</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link nav-link-custom active" href="04-bd.html"><i class="bi bi-database"></i> BDR</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="programme.html"><i class="bi bi-journal-bookmark"></i> Programme</a></li>
         </ul>
@@ -245,19 +262,19 @@
               <div class="col-md-4">
                 <div class="card card-custom p-3 h-100">
                   <h4 class="h6 fw-bold text-primary"><i class="bi bi-arrow-left-right me-1"></i> 1. Un à Un (1 : 1)</h4>
-                  <p class="small text-muted mb-0">À un enregistrement de A correspond au maximum un enregistrement de B (ex. <em>Citoyen $\leftrightarrow$ Passeport</em>).</p>
+                  <p class="small text-muted mb-0">À un enregistrement de A correspond au maximum un enregistrement de B (ex. <em>Citoyen &harr; Passeport</em>).</p>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="card card-custom p-3 h-100">
                   <h4 class="h6 fw-bold text-success"><i class="bi bi-diagram-3 me-1"></i> 2. Un à Plusieurs (1 : N)</h4>
-                  <p class="small text-muted mb-0">À un enregistrement de A correspondent plusieurs de B, mais B n'a qu'un seul A (ex. <em>Classe $(1) \leftrightarrow (N)$ Élèves</em>).</p>
+                  <p class="small text-muted mb-0">À un enregistrement de A correspondent plusieurs de B, mais B n'a qu'un seul A (ex. <em>Classe (1) &harr; (N) Élèves</em>).</p>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="card card-custom p-3 h-100">
                   <h4 class="h6 fw-bold text-warning"><i class="bi bi-shuffle me-1"></i> 3. Plusieurs à Plusieurs (N : N)</h4>
-                  <p class="small text-muted mb-0">Nécessite la création d'une <strong>table intermédiaire</strong> de liaison (ex. <em>Élève $(N) \leftrightarrow (N)$ Matière</em> via la table <code>Note</code>).</p>
+                  <p class="small text-muted mb-0">Nécessite la création d'une <strong>table intermédiaire</strong> de liaison (ex. <em>Élève (N) &harr; (N) Matière</em> via la table <code>Note</code>).</p>
                 </div>
               </div>
             </div>
@@ -334,9 +351,9 @@
                 <thead><tr><th>Type SQL</th><th>Description</th><th>Exemple d'utilisation</th></tr></thead>
                 <tbody>
                   <tr><td><code>INT</code></td><td>Nombre entier signé.</td><td><code>NumEleve INT</code>, <code>Niveau INT</code></td></tr>
-                  <tr><td><code>DECIMAL(p, s)</code></td><td>Nombre réel à précision fixe : $p$ chiffres au total, dont $s$ décimales.</td><td><code>Moyenne DECIMAL(4,2)</code> (ex: 15.75)</td></tr>
-                  <tr><td><code>CHAR(n)</code></td><td>Chaîne de caractères de <strong>longueur fixe</strong> $n$.</td><td><code>CodeCl CHAR(5)</code></td></tr>
-                  <tr><td><code>VARCHAR(n)</code></td><td>Chaîne de caractères de <strong>longueur variable</strong> (max $n$).</td><td><code>Nom VARCHAR(30)</code></td></tr>
+                  <tr><td><code>DECIMAL(p, s)</code></td><td>Nombre réel à précision fixe : <strong>p</strong> chiffres au total, dont <strong>s</strong> décimales.</td><td><code>Moyenne DECIMAL(4,2)</code> (ex: 15.75)</td></tr>
+                  <tr><td><code>CHAR(n)</code></td><td>Chaîne de caractères de <strong>longueur fixe</strong> (taille <code>n</code>).</td><td><code>CodeCl CHAR(5)</code></td></tr>
+                  <tr><td><code>VARCHAR(n)</code></td><td>Chaîne de caractères de <strong>longueur variable</strong> (max <code>n</code>).</td><td><code>Nom VARCHAR(30)</code></td></tr>
                   <tr><td><code>TEXT</code></td><td>Texte long non limité à une taille courte.</td><td><code>Commentaire TEXT</code></td></tr>
                   <tr><td><code>DATE</code></td><td>Date calendaire au format standard <code>'AAAA-MM-JJ'</code>.</td><td><code>DateNais DATE</code> (ex: '2008-05-14')</td></tr>
                   <tr><td><code>TIME</code></td><td>Heure au format <code>'HH:MM:SS'</code>.</td><td><code>HeureDebut TIME</code> (ex: '08:30:00')</td></tr>
@@ -446,8 +463,8 @@ FROM table
                   <ul>
                     <li><code>NOW()</code> : Date et heure actuelles du système.</li>
                     <li><code>DAY(d)</code>, <code>MONTH(d)</code>, <code>YEAR(d)</code> : Extraction jour, mois, année.</li>
-                    <li><code>DATEDIFF(d1, d2)</code> : Différence en jours ($d1 - d2$).</li>
-                    <li><code>ADDDATE(d, INTERVAL n DAY)</code> : Ajoute $n$ jours à la date $d$.</li>
+                    <li><code>DATEDIFF(d1, d2)</code> : Différence en jours (<code>d1 &minus; d2</code>).</li>
+                    <li><code>ADDDATE(d, INTERVAL n DAY)</code> : Ajoute <code>n</code> jours à la date <code>d</code>.</li>
                   </ul>
                 </div>
               </div>
@@ -475,7 +492,7 @@ FROM ELEVE;</code></pre>
 
           <!-- Pagination -->
           <div class="course-pagination">
-            <a href="03-web_js.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Précédent : 03. Développement Web (JS)</a>
+            <a href="03-web_js.html" class="pagination-btn"><i class="bi bi-arrow-left"></i> Précédent : 03.3 Web - JavaScript</a>
             <a href="04-bd-exercices.html" class="pagination-btn bg-primary text-white fw-bold">Passer aux 10 Exercices SQL <i class="bi bi-pencil-square ms-1"></i></a>
           </div>
 

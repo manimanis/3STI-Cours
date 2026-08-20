@@ -20,8 +20,10 @@ Le projet couvre l'intégralité du programme officiel d'Informatique avec une s
 | **01. Objets Connectés (IoT) & ESP32** | [`01-iot.html`](01-iot.html) | [`01-iot-exercices.html`](01-iot-exercices.html) | Simulateur ESP32 (6 Scénarios MicroPython / C++) |
 | **02. Systèmes d'Exploitation (SE)** | [`01-se.html`](01-se.html) | [`01-se-exercices.html`](01-se-exercices.html) | Simulateur de Processus & Terminal CLI Linux |
 | **03. Réseaux Informatiques & IP** | [`02-reseaux.html`](02-reseaux.html) | [`02-reseaux-exercices.html`](02-reseaux-exercices.html) | Calculateur de Sous-Réseaux IPv4 / CIDR |
-| **04. Développement Web** | [`03-web.html`](03-web.html) | [`03-web-exercices.html`](03-web-exercices.html) | Live Web Playground (HTML/CSS/JS) |
-| **05. Bases de Données & SQL** | [`04-bd.html`](04-bd.html) | [`04-bd-exercices.html`](04-bd-exercices.html) | Console SQL Interactive intégrée (AlaSQL) |
+| **03.1 Web &bull; HTML5** | [`03-web_html.html`](03-web_html.html) | [`03-web_html-exercices.html`](03-web_html-exercices.html) | Live Web Playground (HTML5 / Médias / Formulaires) |
+| **03.2 Web &bull; CSS3** | [`03-web_css.html`](03-web_css.html) | [`03-web_css-exercices.html`](03-web_css-exercices.html) | Live Box Model & Éditeur CSS3 / Keyframes |
+| **03.3 Web &bull; JavaScript** | [`03-web_js.html`](03-web_js.html) | [`03-web_js-exercices.html`](03-web_js-exercices.html) | Live JS Playground (DOM / Console Interactive) |
+| **04. Bases de Données & SQL** | [`04-bd.html`](04-bd.html) | [`04-bd-exercices.html`](04-bd-exercices.html) | Console SQL Interactive intégrée (AlaSQL) |
 
 ---
 
